@@ -47,6 +47,7 @@ html.view-about #about h2{font-size:clamp(32px,4.5vw,44px)}
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero canvas#heroCarCv{pointer-events:none}
 .hero .shade{position:absolute;inset:0;background:radial-gradient(720px 420px at 22% 38%,transparent 0%,rgba(7,11,16,.38) 62%,rgba(7,11,16,.85) 100%)}
 .hero .wrap{position:relative;padding:86px 22px 74px}
 .coord{font-family:var(--mono);font-size:12.5px;color:var(--cyan);letter-spacing:.14em}
@@ -525,6 +526,7 @@ html.js .projPanel + .projPanel{margin-top:0}
 <header class="hero" id="top">
   <canvas id="heroCv" aria-hidden="true"></canvas>
   <div class="shade"></div>
+  <canvas id="heroCarCv" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="coord">DATA ENGINEERING · BACKEND · AUTONOMOUS DRIVING</div>
     <h1>我是 <span class="hl">Will</span></h1>
@@ -1853,11 +1855,104 @@ function pill(ctx,P,x,y,text,color,alpha,leader){
   ctx.restore();
 }
 
-/* ============ hero background: the same lane-level scene, ambient ============ */
-var heroCv=document.getElementById("heroCv"), heroT=0;
+/* ============ hero background: the same lane-level scene, ambient ============
+   A BEV (top-down) car drives the cyan eastbound lane with a perception
+   sector + lidar sweep ahead and trajectory points trailing behind it;
+   one fainter car runs the opposite carriageway and one climbs the ramp.
+   Cars sit on their own layer above the shade but behind the text, clipped
+   out of the elevated deck footprint so they pass underneath it. */
+var heroCv=document.getElementById("heroCv"), heroCarCv=document.getElementById("heroCarCv");
+var heroT=0, heroElapsed=0;
+function heroFade(t){ /* soften loop entry / exit at the route ends */
+  var a=Math.min(t/0.045,(1-t)/0.045,1);
+  return Math.max(0,Math.min(1,a));
+}
+function drawHeroCar(ctx,P,lane,t,color,alpha,scale,hero){
+  var fade=heroFade(t); if(fade<=0.01)return;
+  var c=lanePointAt(lane,t),q=P(c.x,c.y),ang=Math.atan2(c.ty,c.tx);
+  var len=Math.max(26,Math.min(56,P.s*3.4))*scale,wid=len*0.47;
+  ctx.save();ctx.globalAlpha=alpha*fade;
+  if(hero){
+    /* planned trajectory: dotted cyan route ahead of the car */
+    ctx.strokeStyle=color;ctx.lineWidth=2.2;ctx.lineCap="round";ctx.setLineDash([0.1,8]);
+    ctx.globalAlpha=alpha*fade*0.55;ctx.beginPath();
+    for(var s=0;s<=24;s++){
+      var tt=Math.min(1,t+0.30*s/24),cc=lanePointAt(lane,tt),qq=P(cc.x,cc.y);
+      s?ctx.lineTo(qq[0],qq[1]):ctx.moveTo(qq[0],qq[1]);
+    }
+    ctx.stroke();ctx.setLineDash([]);
+    /* perception sector + expanding lidar arcs + sweep line */
+    var R=len*2.35,half=0.58;
+    var grad=ctx.createRadialGradient(q[0],q[1],len*0.3,q[0],q[1],R);
+    grad.addColorStop(0,"rgba(46,230,200,.22)");grad.addColorStop(1,"rgba(46,230,200,0)");
+    ctx.globalAlpha=alpha*fade;ctx.fillStyle=grad;ctx.beginPath();
+    ctx.moveTo(q[0],q[1]);ctx.arc(q[0],q[1],R,ang-half,ang+half);ctx.closePath();ctx.fill();
+    ctx.strokeStyle=color;ctx.lineWidth=1.2;
+    ctx.globalAlpha=alpha*fade*0.35;ctx.beginPath();ctx.arc(q[0],q[1],R,ang-half,ang+half);ctx.stroke();
+    for(var i=0;i<2;i++){
+      var fr=(heroElapsed*0.32+i*0.5)%1;
+      ctx.globalAlpha=alpha*fade*(1-fr)*0.4;ctx.beginPath();
+      ctx.arc(q[0],q[1],len*0.45+fr*(R-len*0.45),ang-half,ang+half);ctx.stroke();
+    }
+    var sweep=ang+Math.sin(heroElapsed*1.5)*half*0.85;
+    ctx.globalAlpha=alpha*fade*0.55;ctx.beginPath();ctx.moveTo(q[0],q[1]);
+    ctx.lineTo(q[0]+Math.cos(sweep)*R*0.97,q[1]+Math.sin(sweep)*R*0.97);ctx.stroke();
+  }
+  /* trajectory points left behind */
+  ctx.fillStyle=color;
+  var trailN=hero?15:8;
+  for(var k=1;k<=trailN;k++){
+    var bt=t-k*(hero?0.0085:0.011); if(bt<0)break;
+    var bc=lanePointAt(lane,bt),bq=P(bc.x,bc.y),bf=1-k/(trailN+1);
+    ctx.globalAlpha=alpha*fade*0.55*bf;ctx.beginPath();
+    ctx.arc(bq[0],bq[1],0.8+1.9*bf,0,7);ctx.fill();
+  }
+  /* BEV car body, nose toward +x in local space */
+  ctx.translate(q[0],q[1]);ctx.rotate(ang);ctx.globalAlpha=alpha*fade;
+  ctx.fillStyle="rgba(0,0,0,.4)";ctx.beginPath(); /* soft shadow */
+  ctx.ellipse(2,3,len*0.52,wid*0.56,0,0,7);ctx.fill();
+  ctx.fillStyle="#0a141f"; /* wheels */
+  [[0.32,-0.5],[0.32,0.5],[-0.32,-0.5],[-0.32,0.5]].forEach(function(w){
+    ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(len*w[0]-len*0.09,wid*w[1]-wid*0.09,len*0.18,wid*0.18,2);
+    else ctx.rect(len*w[0]-len*0.09,wid*w[1]-wid*0.09,len*0.18,wid*0.18);
+    ctx.fill();
+  });
+  ctx.beginPath(); /* body: rounded nose, squarer tail */
+  ctx.moveTo(-len*0.5,-wid*0.34);
+  ctx.quadraticCurveTo(-len*0.5,-wid*0.5,-len*0.34,-wid*0.5);
+  ctx.lineTo(len*0.22,-wid*0.5);
+  ctx.quadraticCurveTo(len*0.5,-wid*0.46,len*0.5,0);
+  ctx.quadraticCurveTo(len*0.5,wid*0.46,len*0.22,wid*0.5);
+  ctx.lineTo(-len*0.34,wid*0.5);
+  ctx.quadraticCurveTo(-len*0.5,wid*0.5,-len*0.5,wid*0.34);
+  ctx.closePath();
+  ctx.fillStyle="rgba(16,40,54,.95)";ctx.fill();
+  ctx.strokeStyle=color;ctx.lineWidth=1.6;ctx.stroke();
+  ctx.beginPath(); /* windshield + cabin glass */
+  if(ctx.roundRect)ctx.roundRect(-len*0.14,-wid*0.36,len*0.42,wid*0.72,wid*0.16);
+  else ctx.rect(-len*0.14,-wid*0.36,len*0.42,wid*0.72);
+  ctx.fillStyle="rgba(56,189,248,.30)";ctx.fill();
+  ctx.strokeStyle="rgba(147,197,253,.55)";ctx.lineWidth=1;ctx.stroke();
+  ctx.beginPath(); /* rear window */
+  if(ctx.roundRect)ctx.roundRect(-len*0.40,-wid*0.32,len*0.14,wid*0.64,wid*0.12);
+  else ctx.rect(-len*0.40,-wid*0.32,len*0.14,wid*0.64);
+  ctx.fillStyle="rgba(56,189,248,.18)";ctx.fill();
+  ctx.beginPath();ctx.arc(-len*0.02,0,Math.max(2.4,wid*0.15),0,7); /* roof lidar puck */
+  ctx.fillStyle=color;ctx.fill();
+  ctx.beginPath();ctx.arc(-len*0.02,0,Math.max(4,wid*0.27),0,7);
+  ctx.strokeStyle=color;ctx.lineWidth=1;ctx.globalAlpha=alpha*fade*0.6;ctx.stroke();
+  ctx.globalAlpha=alpha*fade;
+  ctx.fillStyle="#fef9c3"; /* headlights */
+  [-0.30,0.30].forEach(function(y){ctx.beginPath();ctx.arc(len*0.46,wid*y,1.9,0,7);ctx.fill();});
+  ctx.fillStyle="#fb7185"; /* taillights */
+  [-0.32,0.32].forEach(function(y){ctx.beginPath();ctx.arc(-len*0.48,wid*y,1.7,0,7);ctx.fill();});
+  ctx.restore();
+}
 function drawHero(){
   var f=fitCanvas(heroCv),ctx=f.ctx;ctx.scale(f.dpr,f.dpr);
-  var P=projector(f.w*1.18,f.h*1.42);
+  /* on phones the hero is tall; pull the scene up so the road sits in the first screen */
+  var P=projector(f.w*1.18,f.h*(f.w<640?1.15:1.42));
   drawGrid(ctx,P);
   drawRoads(ctx,P,0.55);
   LANES.forEach(function(lane){
@@ -1879,9 +1974,40 @@ function drawHero(){
       ctx.fillStyle=lane.color;ctx.beginPath();ctx.arc(q[0],q[1],2.4,0,7);ctx.fill();
     }
   });
+  /* traffic layer above the shade (still behind the text): hero car
+     eastbound, fainter opposite + ramp cars; clipped out of the elevated
+     deck footprint so cars pass underneath it */
+  var cf=fitCanvas(heroCarCv),cctx=cf.ctx;cctx.scale(cf.dpr,cf.dpr);
+  var da=P(79.5,1.5);
+  cctx.save();cctx.beginPath();
+  cctx.rect(0,0,cf.w,cf.h);cctx.rect(da[0],da[1],13*P.s,59*P.s);
+  cctx.clip("evenodd");
+  drawHeroCar(cctx,P,LANES[3],(0.45+heroElapsed/19)%1,"#fbbf24",0.5,0.84,false); /* W1 westbound */
+  drawHeroCar(cctx,P,RAMP,(0.25+heroElapsed/11)%1,"#38bdf8",0.55,0.84,false);
+  drawHeroCar(cctx,P,LANES[0],(0.58+heroElapsed/17)%1,"#2ee6c8",0.95,1,true);   /* E1 eastbound */
+  cctx.restore();
 }
-function heroLoop(){heroT++;drawHero();if(!reduce)requestAnimationFrame(heroLoop);}
-heroLoop();
+var heroVisible=true,heroLast=0,heroStart=null;
+if("IntersectionObserver" in window){
+  new IntersectionObserver(function(es){heroVisible=es[0].isIntersecting;})
+    .observe(heroCv);
+}
+function heroLoop(ts){
+  if(!reduce)requestAnimationFrame(heroLoop);
+  if(heroStart===null)heroStart=ts||0;
+  if(ts-heroLast<33)return; /* ~30fps is plenty for ambient traffic */
+  heroLast=ts;
+  if(!heroVisible||document.hidden)return;
+  heroElapsed=((ts||0)-heroStart)/1000;
+  heroT=heroElapsed*60;
+  drawHero();
+}
+if(reduce){
+  drawHero(); /* static frame: hero car mid-route, sector visible */
+  window.addEventListener("resize",drawHero);
+}else{
+  requestAnimationFrame(heroLoop);
+}
 
 /* ============ flagship demo: Point -> lane-level topology, five stages ============ */
 var cv=document.getElementById("demoCv"), slider=document.getElementById("stageSlider");
