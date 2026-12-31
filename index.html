@@ -63,8 +63,8 @@ h1 .hl{color:var(--cyan)}
 .heroMeta .v{font-size:15px;font-weight:700;margin-top:2px}
 /* ---------- sections ---------- */
 section{padding:72px 0 8px}
-.secHead{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:8px}
-.secHead .no{font-family:var(--mono);color:var(--cyan);font-size:14px}
+.secHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.secHead .no{font-family:var(--sans);color:var(--cyan);font-size:30px;font-weight:900;line-height:1}
 h2{font-size:clamp(26px,3.6vw,36px);margin:0;font-weight:900}
 .secSub{color:var(--muted);max-width:740px;margin:6px 0 30px;font-size:15.5px}
 
@@ -160,7 +160,10 @@ input[type=range]{flex:1;accent-color:var(--cyan);height:40px;min-width:0}
 .panelBox h3 .en{font-family:var(--mono);font-weight:400;font-size:12.5px;color:var(--dim);margin-left:8px}
 .panelBox .desc{color:var(--muted);font-size:14px;margin:0 0 16px}
 .panelBox .tags .tag{color:#c3d4de;border-color:var(--line2);font-family:var(--sans);font-size:13.5px;padding:5px 12px}
-.about{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.aboutLead{max-width:920px;font-size:16.5px;line-height:1.85;color:#c3d4de}
+.about{display:grid;grid-template-columns:1fr;gap:16px}
+.aboutTech{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.aboutTech h3{margin:0 0 8px}
 @media(max-width:860px){.about{grid-template-columns:1fr}}
 .about p{color:#c3d4de;font-size:15.5px;margin:0 0 14px}
 .about p:last-child{margin-bottom:0}
@@ -545,7 +548,7 @@ html.js .projPanel + .projPanel{margin-top:0}
 
 <!-- ============ TIMELINE ============ -->
 <section id="timeline">
-  <div class="secHead"><span class="no">01</span><h2>时间线</h2></div>
+  <div class="secHead"><span class="no" aria-hidden="true">·</span><h2>时间线</h2></div>
   <p class="secSub">这些年做过的项目，按时间一个一个整理。目前五个项目已上站，后续项目会陆续补上。</p>
 
   <div class="tl">
@@ -596,14 +599,14 @@ html.js .projPanel + .projPanel{margin-top:0}
       </span>
     </button>
   </div>
-  <p class="tlHint" id="tlHint" role="status"><span class="pulse" aria-hidden="true"></span><span id="tlHintText">点击时间线上的<b>项目节点</b>，展开 02 项目详情 ↓</span></p>
+  <p class="tlHint" id="tlHint" role="status"><span class="pulse" aria-hidden="true"></span><span id="tlHintText">点击时间线上的<b>项目节点</b>，展开 · 项目详情 ↓</span></p>
 </section>
 
 <!-- ============ PROJECT ============ -->
 <section id="projects">
  <div class="projInner">
  <div class="projPanel is-current" id="panel-crowd">
-  <div class="secHead"><span class="no">02</span><h2>众包地图 - 基于车端数据辅助构建道路拓扑结构</h2></div>
+  <div class="secHead"><span class="no" aria-hidden="true">·</span><h2>众包地图 - 基于车端数据辅助构建道路拓扑结构</h2></div>
   <div class="projMeta">
     <span class="chip">2022.10 – 2024.06</span>
     <span class="chip">2022 年 10 月接手</span>
@@ -677,7 +680,7 @@ html.js .projPanel + .projPanel{margin-top:0}
  </div><!-- /panel-crowd -->
 
  <div class="projPanel" id="panel-labeling">
-  <div class="secHead"><span class="no">02</span><h2>BEV 地图提取 - 基于三维重建大图与类高精地图的场景要素提取</h2></div>
+  <div class="secHead"><span class="no" aria-hidden="true">·</span><h2>BEV 地图提取 - 基于三维重建大图与类高精地图的场景要素提取</h2></div>
   <div class="projMeta">
     <span class="chip">2024.06 – 2025.01</span>
     <span class="chip">300m×300m 大图</span>
@@ -847,7 +850,7 @@ html.js .projPanel + .projPanel{margin-top:0}
  </div><!-- /panel-labeling -->
 
  <div class="projPanel" id="panel-platform">
-  <div class="secHead"><span class="no">02</span><h2>视觉三维重建全流程自动化平台</h2></div>
+  <div class="secHead"><span class="no" aria-hidden="true">·</span><h2>视觉三维重建全流程自动化平台</h2></div>
   <div class="projMeta">
     <span class="chip">2025.02 – 2026.02</span>
     <span class="chip">全国 300+ 城市</span>
@@ -1067,7 +1070,7 @@ html.js .projPanel + .projPanel{margin-top:0}
  </div><!-- /panel-platform -->
 
  <div class="projPanel" id="panel-traffic">
-  <div class="secHead"><span class="no">02</span><h2>红绿灯编辑平台 - 复杂路口信号灯与进出点绑定数据生产</h2></div>
+  <div class="secHead"><span class="no" aria-hidden="true">·</span><h2>红绿灯编辑平台 - 复杂路口信号灯与进出点绑定数据生产</h2></div>
   <div class="projMeta">
     <span class="chip">2026.05 – 2026.12</span>
     <span class="chip">已上线量产环境</span>
@@ -1315,7 +1318,7 @@ html.js .projPanel + .projPanel{margin-top:0}
  </div><!-- /panel-traffic -->
 
  <div class="projPanel" id="panel-robotaxi">
-  <div class="secHead"><span class="no">02</span><h2>L4 Robotaxi 导航 - 停车场到停车场的全程路线下发与车辆绑定</h2></div>
+  <div class="secHead"><span class="no" aria-hidden="true">·</span><h2>L4 Robotaxi 导航 - 停车场到停车场的全程路线下发与车辆绑定</h2></div>
   <div class="projMeta">
     <span class="chip">2026.10 – 至今</span>
     <span class="chip">已跑通实车</span>
@@ -1479,7 +1482,7 @@ html.js .projPanel + .projPanel{margin-top:0}
 
 <!-- ============ CAPABILITY ============ -->
 <section id="capability">
-  <div class="secHead"><span class="no">03</span><h2>能力</h2></div>
+  <div class="secHead"><span class="no" aria-hidden="true">·</span><h2>能力</h2></div>
   <div class="capGrid" style="margin-top:22px">
     <div class="panelBox">
       <h3>后端<span class="en">backend</span></h3>
@@ -1506,23 +1509,40 @@ html.js .projPanel + .projPanel{margin-top:0}
 
 <!-- ============ ABOUT ============ -->
 <section id="about">
-  <div class="secHead"><span class="no">04</span><h2>关于我</h2></div>
-  <p class="secSub">从地理信息科学本科、测绘工程硕士，到自动驾驶与高精地图数据生产——空间数据这条线一直没断过。</p>
+  <div class="secHead"><span class="no" aria-hidden="true">·</span><h2>关于我</h2></div>
+  <p class="secSub aboutLead">从地理信息科学本科、测绘工程硕士，到自动驾驶与高精地图数据生产——空间数据这条线一直没断过，目前在头部车企从事自动驾驶与高精地图数据生产相关的数据开发与后端工程工作，方向包括空间数据处理与空间资产管理、自动化数据流水线，以及支撑数据生产的后端系统建设。</p>
   <div class="about">
     <div class="panelBox">
-      <p>我是 <b>Will（张）</b>，数据开发工程师 &amp; 后端工程师。目前在<b>头部车企</b>从事自动驾驶与高精地图数据生产相关的数据开发与后端工程工作，方向包括空间数据处理与空间资产管理、自动化数据流水线，以及支撑数据生产的后端系统建设。</p>
-      <p>经历领域覆盖<b>众包地图与车道级拓扑构建、三维重建平台、信号灯数据平台</b>，以及 <b>L4 Robotaxi</b> 相关数据与系统。2022 年 10 月，我接手了第一个项目——众包地图 - 基于车端数据辅助构建道路拓扑结构，从车端采集轨迹点里长出车道级拓扑，这个项目一直做到 2024 年 6 月；紧接着 2024 年 6 月到 2025 年 1 月，做 BEV 地图提取——把类高精地图 cover 到 300m×300m 三维重建大图上，依据 link、feature_point、lane 等属性提取场景，裁剪出 15m×15m 的带标签训练小图，最终生成超过 40 万张交付下游模型训练；2025 年 2 月到 2026 年 2 月，做视觉三维重建全流程自动化平台——从路网更新任务创建、匹配、重建围栏与围栏组，到数据发送产线生产、重建成果管理，平台已上量产线，覆盖全国 300+ 城市；2026 年 5 月到 12 月，做红绿灯编辑平台——通过人工导入与车端 ADR 打点接入路口与轨迹 dat 包，提取轻图、召回相关 dat 包，把复杂路口的红绿灯与进入 / 退出点绑定，平台已上线量产环境，下游已在使用；2026 年 10 月至今，做 L4 Robotaxi 导航——一辆车从园区 A 停车场到金融城 B 停车场，停车场内自研导航、公开道路接公开道路导航服务，多段拼成一条组合路线，我负责整套后端（路线下发、车辆管理、路线绑定与路线规划），已跑通实车，目前仍在陆续对接下游。上面的时间线会按时间把后续项目一个一个补上。</p>
-      <p>日常工作在 Java 与 Python 双栈上展开：用 Spring Boot、FastAPI、Flask 搭后端服务，用 Kafka、Celery 驱动异步数据流水线，数据落在 PostgreSQL / PostGIS、MySQL 与 Redis 里，服务以 Docker 在 Linux 环境部署。</p>
-      <div class="tags" style="margin-top:16px" aria-label="技术栈">
-        <span class="tag">Java / Spring Boot</span><span class="tag">Python / FastAPI / Flask</span><span class="tag">Kafka</span><span class="tag">Celery</span><span class="tag">PostgreSQL / PostGIS</span><span class="tag">MySQL</span><span class="tag">Redis</span><span class="tag">Docker</span><span class="tag">Linux</span>
+      <h3>项目经历<span class="en">experience</span></h3>
+      <ul class="aboutList">
+        <li>
+          <div class="t">众包地图 - 基于车端数据辅助构建道路拓扑结构 <span class="mono">2022.10 – 2024.06</span></div>
+          <div class="m">2022 年 10 月接手的第一个项目，从车端采集轨迹点里长出车道级拓扑，这个项目一直做到 2024 年 6 月。</div>
+        </li>
+        <li>
+          <div class="t">BEV 地图提取 - 基于三维重建大图与类高精地图的场景要素提取 <span class="mono">2024.06 – 2025.01</span></div>
+          <div class="m">把类高精地图 cover 到 300m×300m 三维重建大图上，依据 link、feature_point、lane 等属性提取场景，裁剪出 15m×15m 的带标签训练小图，最终生成超过 40 万张交付下游模型训练。</div>
+        </li>
+        <li>
+          <div class="t">视觉三维重建全流程自动化平台 <span class="mono">2025.02 – 2026.02</span></div>
+          <div class="m">从路网更新任务创建、匹配、重建围栏与围栏组，到数据发送产线生产、重建成果管理，平台已上量产线，覆盖全国 300+ 城市。</div>
+        </li>
+        <li>
+          <div class="t">红绿灯编辑平台 - 复杂路口信号灯与进出点绑定数据生产 <span class="mono">2026.05 – 2026.12</span></div>
+          <div class="m">通过人工导入与车端 ADR 打点接入路口与轨迹 dat 包，提取轻图、召回相关 dat 包，把复杂路口的红绿灯与进入 / 退出点绑定，平台已上线量产环境，下游已在使用。</div>
+        </li>
+        <li>
+          <div class="t">L4 Robotaxi 导航 - 停车场到停车场的全程路线下发与车辆绑定 <span class="mono">2026.10 – 至今</span></div>
+          <div class="m">一辆车从园区 A 停车场到金融城 B 停车场，停车场内自研导航、公开道路接公开道路导航服务，多段拼成一条组合路线，我负责整套后端（路线下发、车辆管理、路线绑定与路线规划），已跑通实车，目前仍在陆续对接下游。</div>
+        </li>
+      </ul>
+      <div class="aboutTech">
+        <h3>技术栈<span class="en">stack</span></h3>
+        <p>日常工作在 Java 与 Python 双栈上展开：用 Spring Boot、FastAPI、Flask 搭后端服务，用 Kafka、Celery 驱动异步数据流水线，数据落在 PostgreSQL / PostGIS、MySQL 与 Redis 里，服务以 Docker 在 Linux 环境部署。</p>
+        <div class="tags" style="margin-top:16px" aria-label="技术栈">
+          <span class="tag">Java / Spring Boot</span><span class="tag">Python / FastAPI / Flask</span><span class="tag">Kafka</span><span class="tag">Celery</span><span class="tag">PostgreSQL / PostGIS</span><span class="tag">MySQL</span><span class="tag">Redis</span><span class="tag">Docker</span><span class="tag">Linux</span>
+        </div>
       </div>
-    </div>
-    <div class="panelBox facts">
-      <div class="row"><div class="k">CURRENT</div><div class="v">头部车企 · 数据开发工程师 &amp; 后端工程师</div></div>
-      <div class="row"><div class="k">DOMAIN</div><div class="v">自动驾驶 / 高精地图数据生产</div></div>
-      <div class="row"><div class="k">FOCUS</div><div class="v">空间数据与空间资产管理 · 自动化数据流水线 · 后端系统</div></div>
-      <div class="row"><div class="k">AREAS</div><div class="v">众包地图与车道级拓扑 · 三维重建平台 · 信号灯数据平台 · L4 Robotaxi</div></div>
-      <div class="row"><div class="k">GITHUB</div><div class="v mono">coder-will</div></div>
     </div>
   </div>
 
@@ -2660,7 +2680,7 @@ btnUnbind.addEventListener("click",function(){
 renderBind();
 })();
 
-/* ============ timeline (01) -> project detail (02) switch / expand / collapse ============ */
+/* ============ timeline -> project detail switch / expand / collapse ============ */
 var projSec=document.getElementById("projects");
 var tlNodes=[].slice.call(document.querySelectorAll(".tlNode[data-project]"));
 var tlHintText=document.getElementById("tlHintText");
@@ -2678,8 +2698,8 @@ function syncProjUI(){
   });
   Object.keys(panels).forEach(function(k){panels[k].classList.toggle("is-current",k===selected);});
   tlHintText.innerHTML=projOpen
-    ?"02 已展开<b>"+NAMES[selected]+"</b>，点另一个项目可切换，再点同一项目收起 ↑"
-    :"点击时间线上的<b>项目节点</b>，展开 02 项目详情 ↓";
+    ?"· 已展开<b>"+NAMES[selected]+"</b>，点另一个项目可切换，再点同一项目收起 ↑"
+    :"点击时间线上的<b>项目节点</b>，展开 · 项目详情 ↓";
 }
 function scrollToProj(){
   projSec.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
