@@ -1,172 +1,2759 @@
-<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>鸿哲斋414 - 小张技术踩坑内容及最新知识分享</title><meta name="author" content="JingHan Zhang"><meta name="copyright" content="JingHan Zhang"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="工作三年多，把所学所获用文档的方式及代码记录下来，常看常新，多学多练">
-<meta property="og:type" content="website">
-<meta property="og:title" content="鸿哲斋414">
-<meta property="og:url" content="https://coder-will.github.io/index.html">
-<meta property="og:site_name" content="鸿哲斋414">
-<meta property="og:description" content="工作三年多，把所学所获用文档的方式及代码记录下来，常看常新，多学多练">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://coder-will.github.io/img/avatar.jpg">
-<meta property="article:author" content="JingHan Zhang">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://coder-will.github.io/img/avatar.jpg"><link rel="shortcut icon" href="/img/zjh.png"><link rel="canonical" href="https://coder-will.github.io/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><script>
-    (() => {
-      
-    const saveToLocal = {
-      set: (key, value, ttl) => {
-        if (!ttl) return
-        const expiry = Date.now() + ttl * 86400000
-        localStorage.setItem(key, JSON.stringify({ value, expiry }))
-      },
-      get: key => {
-        const itemStr = localStorage.getItem(key)
-        if (!itemStr) return undefined
-        const { value, expiry } = JSON.parse(itemStr)
-        if (Date.now() > expiry) {
-          localStorage.removeItem(key)
-          return undefined
-        }
-        return value
-      }
-    }
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Will · 头部车企软件开发工程师</title>
+<meta name="description" content="Will，头部车企软件开发工程师。西南交通大学硕士学位，工作 4 年，从事自动驾驶与高精地图数据生产，专注空间数据处理、自动化数据流水线与后端系统建设。">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b10; --bg2:#0b1118; --panel:#0e1620; --panel2:#111c28;
+  --line:#1c2b3a; --line2:#2a4156;
+  --ink:#e8f1f5; --muted:#93a7b5; --dim:#5f7484;
+  --cyan:#2ee6c8; --green:#a3e635; --amber:#fbbf24; --red:#fb7185; --blue:#38bdf8; --violet:#c084fc;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button{min-height:40px;font-family:inherit;cursor:pointer}
+a{color:var(--cyan)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.mono{font-family:var(--mono)}
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:20;background:rgba(7,11,16,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:26px;height:56px}
+.logo{font-family:var(--mono);font-weight:600;font-size:15px;letter-spacing:.02em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo b{color:var(--cyan)}
+nav .links{display:flex;gap:22px;margin-left:auto}
+nav .links a{color:var(--muted);text-decoration:none;font-size:14px;padding:8px 2px}
+nav .links a:hover{color:var(--ink)}
+@media(max-width:640px){nav .wrap{gap:16px}nav .links{gap:14px}nav .links a{font-size:13px}}
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .shade{position:absolute;inset:0;background:radial-gradient(720px 420px at 22% 38%,transparent 0%,rgba(7,11,16,.38) 62%,rgba(7,11,16,.85) 100%)}
+.hero .wrap{position:relative;padding:86px 22px 74px}
+.coord{font-family:var(--mono);font-size:12.5px;color:var(--cyan);letter-spacing:.14em}
+h1{font-size:clamp(38px,6.4vw,68px);line-height:1.12;margin:16px 0 18px;font-weight:900;letter-spacing:.01em}
+h1 .hl{color:var(--cyan)}
+.heroList{list-style:none;max-width:860px;margin:0 0 30px;padding:0;text-align:left}
+.heroList li{display:grid;grid-template-columns:1em 1fr;column-gap:.35em;font-size:17px;line-height:1.75;color:#c3d4de;margin:0 0 12px}
+.heroList li:last-child{margin-bottom:0}
+.heroList .dot{color:var(--cyan);font-weight:900;text-align:center}
+.heroList li:first-child{font-size:clamp(20px,3.2vw,28px);font-weight:700;color:var(--cyan);line-height:1.45;letter-spacing:.01em}
+.heroList li:nth-child(2){font-size:clamp(16px,2.2vw,19px);font-weight:600;color:var(--ink)}
+.heroTags{display:flex;gap:8px;flex-wrap:wrap;max-width:820px;margin:0 0 30px}
+.heroTags .tag{font-size:13px;padding:5px 12px;background:rgba(14,22,32,.75)}
+.heroBtns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:8px;font-size:15px;font-weight:500;text-decoration:none;border:1px solid var(--line2);color:var(--ink);background:rgba(14,22,32,.8)}
+.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#04231c;font-weight:700}
+.btn:hover{border-color:var(--cyan)}
+.heroMeta{display:flex;gap:34px;flex-wrap:wrap;margin-top:46px}
+.heroMeta div{border-top:1px solid var(--line2);padding-top:10px;min-width:130px}
+.heroMeta .k{font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:.12em}
+.heroMeta .v{font-size:15px;font-weight:700;margin-top:2px}
+/* ---------- sections ---------- */
+section{padding:72px 0 8px}
+.secHead{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.secHead .no{font-family:var(--mono);color:var(--cyan);font-size:14px}
+h2{font-size:clamp(26px,3.6vw,36px);margin:0;font-weight:900}
+.secSub{color:var(--muted);max-width:740px;margin:6px 0 30px;font-size:15.5px}
 
-    window.btf = {
-      saveToLocal,
-      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
-        const script = document.createElement('script')
-        script.src = url
-        script.async = true
-        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
-        script.onload = script.onreadystatechange = () => {
-          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
-        }
-        script.onerror = reject
-        document.head.appendChild(script)
-      }),
-      getCSS: (url, id) => new Promise((resolve, reject) => {
-        const link = document.createElement('link')
-        link.rel = 'stylesheet'
-        link.href = url
-        if (id) link.id = id
-        link.onload = link.onreadystatechange = () => {
-          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
-        }
-        link.onerror = reject
-        document.head.appendChild(link)
-      }),
-      addGlobalFn: (key, fn, name = false, parent = window) => {
-        if (!false && key.startsWith('pjax')) return
-        const globalFn = parent.globalFn || {}
-        globalFn[key] = globalFn[key] || {}
-        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
-        parent.globalFn = globalFn
-      }
-    }
-  
-      
-      const activateDarkMode = () => {
-        document.documentElement.setAttribute('data-theme', 'dark')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
-        }
-      }
-      const activateLightMode = () => {
-        document.documentElement.setAttribute('data-theme', 'light')
-        if (document.querySelector('meta[name="theme-color"]') !== null) {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
-        }
-      }
+/* ---------- timeline ---------- */
+.tl{position:relative;display:grid;grid-template-columns:1.22fr 1.08fr .96fr 1.05fr 1.08fr;gap:14px;margin-top:36px}
+.tl::before{content:"";position:absolute;top:9px;left:24px;right:24px;height:2px;background:var(--line2)}
+.tl::after{content:"";position:absolute;top:9px;left:24px;width:calc((100% - 48px)*.9);height:2px;background:var(--cyan)}
+.tlNode{position:relative;display:block;padding-top:36px;color:inherit;text-decoration:none}
+.tlNode .dot{position:absolute;top:0;left:22px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px dashed var(--dim);z-index:1}
+.tlNode.active .dot{background:var(--cyan);border:2px solid var(--cyan);box-shadow:0 0 0 5px rgba(46,230,200,.16)}
+.tlCard{height:100%;border:1px dashed var(--line2);border-radius:16px;padding:22px;color:var(--dim);
+  display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;min-height:196px}
+.tlNode.active .tlCard{display:block;text-align:left;color:var(--ink);border:1px solid rgba(46,230,200,.55);
+  background:linear-gradient(160deg,rgba(46,230,200,.09),var(--panel) 55%)}
+a.tlNode.active:hover .tlCard{border-color:var(--cyan)}
+.tlTop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.tlDate{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--cyan);letter-spacing:.04em}
+.tlStatus{font-size:12px;font-weight:700;color:#04231c;background:var(--cyan);border-radius:999px;padding:2px 10px}
+.tlTitle{font-size:20px;font-weight:900;line-height:1.45;margin:0 0 8px}
+.tlNote{font-family:var(--mono);font-size:12.5px;color:var(--amber);margin-bottom:10px}
+.tlDesc{color:var(--muted);font-size:14.5px;margin:0 0 14px}
+.tlCta{color:var(--cyan);font-size:14px;font-weight:700}
+@media(max-width:860px){
+  .tl{grid-template-columns:1fr;gap:14px}
+  .tl::before{top:12px;bottom:12px;left:9px;right:auto;width:2px;height:auto}
+  .tl::after{display:none}
+  .tlNode{padding:0 0 0 42px}
+  .tlNode .dot{left:0;top:24px}
+  .tlCard{min-height:0;padding:18px 20px;justify-content:flex-start;text-align:left}
+}
+.projMeta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+/* ---------- flagship demo ---------- */
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.demoBar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.demoBar .t{font-weight:700;font-size:16px}
+.demoBar .t span{font-family:var(--mono);font-weight:400;color:var(--dim);font-size:13px;margin-left:8px}
+.stageBtns{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.stageBtns button{background:transparent;border:1px solid var(--line2);color:var(--muted);border-radius:999px;padding:7px 13px;font-size:13.5px;white-space:nowrap}
+.stageBtns button.on{background:var(--cyan);border-color:var(--cyan);color:#04231c;font-weight:700}
+.demo canvas{display:block;width:100%;height:510px;background:#081019}
+@media(max-width:640px){.demo canvas{height:390px}}
+.demoFoot{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:16px 20px;border-top:1px solid var(--line);background:var(--bg2)}
+@media(max-width:720px){.demoFoot{grid-template-columns:1fr}}
+#stageDesc{font-size:14.5px;color:#c3d4de;min-height:48px}
+#stageDesc b{color:var(--ink)}
+#stageDesc .mono{color:var(--cyan);font-size:12.5px}
+.sliderRow{display:flex;align-items:center;gap:12px;min-width:min(340px,100%)}
+.sliderRow span{font-family:var(--mono);font-size:11.5px;color:var(--dim);white-space:nowrap}
+input[type=range]{flex:1;accent-color:var(--cyan);height:40px;min-width:0}
+.legend{display:flex;gap:18px;flex-wrap:wrap;padding:0 20px 16px;background:var(--bg2);font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.legend .dot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:middle;margin-right:6px}
+.legend .xmark{color:var(--red);font-weight:700;margin-right:6px}
+/* pipeline */
+.pipe{display:flex;flex-wrap:wrap;margin-top:26px;align-items:stretch}
+.pipe .step{flex:1 1 150px;background:var(--panel);border:1px solid var(--line);padding:14px 16px}
+.pipe .step:first-child{border-radius:12px 0 0 12px}
+.pipe .step:last-child{border-radius:0 12px 12px 0}
+.pipe .step+.step{border-left:none}
+@media(max-width:860px){.pipe .step{flex:1 1 42%;border-radius:0!important}.pipe .step+.step{border-left:1px solid var(--line)}}
+.pipe .idx{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+.pipe .name{font-weight:700;font-size:15px;margin:2px 0 1px}
+.pipe .en{font-family:var(--mono);font-size:11px;color:var(--dim);word-break:break-all}
+.entities{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.entities .lab{font-size:13px;color:var(--muted);margin-right:4px}
+.chip{font-family:var(--mono);font-size:12.5px;border:1px solid var(--line2);border-radius:999px;padding:4px 12px;color:#b9cfdb;background:var(--panel)}
+/* ---------- case detail ---------- */
+.caseGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+@media(max-width:860px){.caseGrid{grid-template-columns:1fr}}
+.caseGrid p{color:var(--muted);font-size:14.5px;margin:0 0 14px}
+.caseGrid p:last-child{margin-bottom:0}
+.caseGrid ul{margin:0;padding-left:18px;color:#c3d4de;font-size:14.5px}
+.caseGrid li{margin:6px 0}
+.flow{font-family:var(--mono);font-size:12.5px;color:#a9c6d4;background:var(--bg2);border:1px solid var(--line);
+  border-radius:8px;padding:10px 14px;line-height:1.8;word-break:break-word;margin-bottom:14px}
+.outcomeBox{grid-column:1/-1;border-color:rgba(46,230,200,.38);
+  background:linear-gradient(150deg,rgba(46,230,200,.08),var(--panel) 58%)}
+.outcomeBox h3 .en{font-family:var(--mono);font-weight:400;font-size:12.5px;color:var(--dim);margin-left:8px}
+.outcomeBox p b{color:var(--ink)}
+.outcomePoints{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+@media(max-width:720px){.outcomePoints{grid-template-columns:1fr}}
+.outcomePoint{border:1px solid var(--line2);border-radius:12px;padding:14px 16px;background:rgba(7,11,16,.45)}
+.outcomePoint .k{font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:.12em}
+.outcomePoint .v{font-size:16px;font-weight:900;margin-top:3px;line-height:1.45}
+.tags{display:flex;gap:7px;flex-wrap:wrap}
+.tag{font-size:12px;color:var(--cyan);border:1px solid rgba(46,230,200,.35);border-radius:6px;padding:2px 9px;font-family:var(--mono)}
+.tag.g{color:var(--green);border-color:rgba(163,230,53,.35)}
+/* ---------- capability / about ---------- */
+.capGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:860px){.capGrid{grid-template-columns:1fr}}
+.panelBox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
+.panelBox h3{margin:0 0 6px;font-size:18px}
+.panelBox h3 .en{font-family:var(--mono);font-weight:400;font-size:12.5px;color:var(--dim);margin-left:8px}
+.panelBox .desc{color:var(--muted);font-size:14px;margin:0 0 16px}
+.panelBox .tags .tag{color:#c3d4de;border-color:var(--line2);font-family:var(--sans);font-size:13.5px;padding:5px 12px}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+.about p{color:#c3d4de;font-size:15.5px;margin:0 0 14px}
+.about p:last-child{margin-bottom:0}
+.about p b{color:var(--ink)}
+.facts{display:flex;flex-direction:column}
+.facts .row{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.facts .row:last-child{border-bottom:none;padding-bottom:2px}
+.facts .k{font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.1em;min-width:86px;padding-top:3px}
+.facts .v{color:var(--ink);font-weight:500}
+.aboutExtra{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:860px){.aboutExtra{grid-template-columns:1fr}}
+.aboutList{list-style:none;margin:4px 0 0;padding:0}
+.aboutList li{padding:13px 0;border-bottom:1px solid var(--line)}
+.aboutList li:first-child{padding-top:2px}
+.aboutList li:last-child{border-bottom:none;padding-bottom:2px}
+.aboutList .t{font-weight:700;font-size:15px;line-height:1.55;color:var(--ink)}
+.aboutList .t .mono{font-weight:400;font-size:12px;color:var(--cyan);white-space:nowrap}
+.aboutList .m{color:var(--muted);font-size:14px;line-height:1.7;margin-top:3px}
+.aboutList .m b{color:#c3d4de;font-weight:600}
+.aboutList .metaRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.aboutList .metaRow .chip{font-size:12px;padding:2px 10px}
+/* ---------- footer ---------- */
+footer{margin-top:84px;border-top:1px solid var(--line);background:var(--bg2)}
+footer .wrap{padding:38px 22px 46px;display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+footer .big{font-size:22px;font-weight:900}
+footer .sub{color:var(--muted);font-size:14px;margin-top:4px}
+footer .right{margin-left:auto;text-align:right;font-family:var(--mono);font-size:13.5px;color:var(--muted);line-height:2}
+footer .right b{color:var(--ink)}
+@media(max-width:640px){footer .right{margin-left:0;text-align:left}}
+/* ---------- timeline -> project expand ---------- */
+button.tlNode{width:100%;background:none;border:none;font:inherit;text-align:left;cursor:pointer}
+button.tlNode:focus-visible{outline:2px solid var(--cyan);outline-offset:4px;border-radius:16px}
+.tlNode.active .tlCard{transition:border-color .25s,background .25s,transform .25s,box-shadow .25s}
+a.tlNode.active:hover .tlCard,button.tlNode.active:hover .tlCard{border-color:var(--cyan);transform:translateY(-2px);box-shadow:0 10px 30px rgba(46,230,200,.10)}
+.tlNode.is-selected .tlCard{border-color:var(--cyan);background:linear-gradient(160deg,rgba(46,230,200,.16),var(--panel) 60%);box-shadow:0 0 0 1px rgba(46,230,200,.35),0 12px 34px rgba(46,230,200,.10)}
+.tlNode.is-selected .dot{box-shadow:0 0 0 7px rgba(46,230,200,.22)}
+.tlHint{display:flex;align-items:center;gap:10px;margin:20px 0 0;color:var(--muted);font-size:14.5px}
+.tlHint .pulse{flex:none;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(46,230,200,.5);animation:tlPulse 1.8s ease-out infinite}
+@keyframes tlPulse{0%{box-shadow:0 0 0 0 rgba(46,230,200,.45)}70%{box-shadow:0 0 0 9px rgba(46,230,200,0)}100%{box-shadow:0 0 0 0 rgba(46,230,200,0)}}
+.tlHint b{color:var(--cyan);font-weight:700}
+html.js #projects:not(.is-open):not(.is-animating){display:none}
+#projects{overflow:hidden;scroll-margin-top:64px}
+#projects.is-animating{transition:height .52s cubic-bezier(.22,.8,.28,1),opacity .42s ease}
+#projects .projInner{transition:transform .52s cubic-bezier(.22,.8,.28,1),opacity .42s ease}
+#projects.is-entering .projInner{transform:translateY(18px);opacity:0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tlHint .pulse{animation:none}#projects.is-animating,#projects .projInner,.tlNode.active .tlCard{transition:none}}
+/* ---------- project switching + labeling demo ---------- */
+html.js .projPanel:not(.is-current){display:none}
+.projPanel + .projPanel{margin-top:64px}
+html.js .projPanel + .projPanel{margin-top:0}
+.tileDemo{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tileBar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.tileBar .t{font-weight:700;font-size:16px}
+.tileBar .t span{font-family:var(--mono);font-weight:400;color:var(--dim);font-size:13px;margin-left:8px}
+.filterChips{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.filterChips button{background:transparent;border:1px solid var(--line2);color:var(--muted);border-radius:999px;padding:7px 13px;font-size:13.5px;white-space:nowrap;min-height:36px}
+.filterChips button.on{background:var(--cyan);border-color:var(--cyan);color:#04231c;font-weight:700}
+.tileGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px;background:#050505;border-top:1px solid var(--line)}
+@media(max-width:720px){.tileGrid{grid-template-columns:repeat(2,1fr);gap:10px;padding:12px}}
+.tile{position:relative;display:block;width:100%;text-align:left;background:#0b141f;border:1px solid var(--line2);border-radius:12px;padding:0;overflow:hidden;color:var(--ink);transition:opacity .3s,border-color .3s,box-shadow .3s}
+.tile svg{display:block;width:100%;height:auto}
+.tile .cap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px 12px;border-top:1px solid var(--line);background:var(--bg2)}
+.tile .cap b{font-size:14px}
+.tile .cap .mono{font-size:11px;color:var(--dim)}
+.tile .miniTags{display:flex;gap:5px;flex-wrap:wrap;width:100%}
+.tile .miniTags span{font-size:11px;color:var(--cyan);border:1px solid rgba(46,230,200,.35);border-radius:5px;padding:1px 7px}
+.tile.is-dim{opacity:.16;filter:saturate(.3)}
+.tile.is-hit{border-color:var(--cyan);box-shadow:0 0 0 1px rgba(46,230,200,.45)}
+.tile.is-picked{border-color:var(--amber);box-shadow:0 0 0 1px rgba(251,191,36,.55)}
+.tileFoot{padding:16px 20px;border-top:1px solid var(--line);background:var(--bg2);font-size:14.5px;color:#c3d4de}
+.tileFoot b{color:var(--ink)}
+.tileFoot .mono{color:var(--cyan);font-size:12.5px}
+.tileFoot .basis{color:var(--muted);margin-top:4px}
+.taxGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+@media(max-width:860px){.taxGrid{grid-template-columns:1fr}}
+.taxBox{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--panel)}
+.taxBox .k{font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:.12em;margin-bottom:10px}
+.taxBox .tags .tag{color:#c3d4de;border-color:var(--line2);font-family:var(--sans);font-size:13px;padding:4px 10px}
+/* big map -> crop demo */
+.cropStage{display:grid;grid-template-columns:1.15fr 1fr;background:#050505}
+@media(max-width:820px){.cropStage{grid-template-columns:1fr}}
+.bigMapWrap{position:relative;line-height:0}
+.bigMapWrap>svg{display:block;width:100%;height:auto}
+.mapSizeTag{position:absolute;left:12px;top:12px;font-family:var(--mono);font-size:12px;color:#e8f1f5;background:rgba(5,5,5,.72);border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:3px 9px;line-height:1.5}
+.cropBox{position:absolute;width:17%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid var(--amber);background:rgba(251,191,36,.10);box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 22px rgba(251,191,36,.35);transition:left .75s cubic-bezier(.22,.8,.28,1),top .75s cubic-bezier(.22,.8,.28,1);pointer-events:none}
+.cropBox .cropTag{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;font-family:var(--mono);font-size:11.5px;font-weight:600;color:#1a1205;background:var(--amber);border-radius:5px;padding:2px 8px;line-height:1.5}
+.cropResult{padding:18px 20px;background:var(--bg2);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+@media(max-width:820px){.cropResult{border-left:none;border-top:1px solid var(--line)}}
+.cropResult .capRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cropResult .capRow .t{font-weight:700;font-size:15px}
+.cropResult .capRow .mono{font-size:11.5px;color:var(--dim)}
+#cropTileSvg{border:1px solid var(--line2);border-radius:12px;overflow:hidden;line-height:0}
+#cropTileSvg svg{display:block;width:100%;height:auto}
+.cropResult .tileFoot{padding:0;border-top:none;background:transparent}
+@media(prefers-reduced-motion:reduce){.cropBox{transition:none}}
+/* ---------- reconstruction platform console demo (synthetic) ---------- */
+.platDemo{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.platBar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.platBar .t{font-weight:700;font-size:16px}
+.platBar .t span{font-family:var(--mono);font-weight:400;color:var(--dim);font-size:13px;margin-left:8px}
+.platMetrics{display:flex;gap:26px;flex-wrap:wrap;margin-left:auto}
+.platMetrics div{text-align:right}
+.platMetrics .k{font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.12em}
+.platMetrics .v{font-size:17px;font-weight:900;color:var(--cyan);line-height:1.3}
+.platMetrics .v.green{color:var(--green)}
+.platBody{display:grid;grid-template-columns:230px 1fr}
+@media(max-width:820px){.platBody{grid-template-columns:1fr}}
+.platFlow{display:flex;flex-direction:column;gap:8px;padding:18px;border-right:1px solid var(--line);background:var(--bg2)}
+@media(max-width:820px){.platFlow{flex-direction:row;flex-wrap:wrap;border-right:none;border-bottom:1px solid var(--line);padding:14px}}
+.platFlow button{display:flex;align-items:center;gap:10px;text-align:left;background:transparent;border:1px solid var(--line2);color:var(--muted);border-radius:10px;padding:10px 12px;font-size:14px;min-height:44px}
+@media(max-width:820px){.platFlow button{flex:1 1 42%}}
+.platFlow button .n{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11.5px}
+.platFlow button.done{color:#c3d4de;border-color:rgba(46,230,200,.45)}
+.platFlow button.done .n{background:rgba(46,230,200,.18);border-color:var(--cyan);color:var(--cyan)}
+.platFlow button.on{background:rgba(46,230,200,.12);border-color:var(--cyan);color:var(--ink);font-weight:700}
+.platFlow button.on .n{background:var(--cyan);border-color:var(--cyan);color:#04231c;font-weight:700}
+.platMapWrap{position:relative;background:#081019;line-height:0;min-height:300px}
+.platMapWrap>svg{display:block;width:100%;height:100%;min-height:300px}
+.fenceGrid{position:absolute;inset:9% 7% 12% 7%;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);gap:5px}
+.fenceTile{border:1.5px dashed rgba(147,167,181,.55);border-radius:5px;background:rgba(147,167,181,.05);transition:background .45s,border-color .45s,box-shadow .45s}
+.fenceTile.s-match{border-style:solid;border-color:rgba(251,191,36,.85);background:rgba(251,191,36,.20)}
+.fenceTile.s-group{border-style:solid;border-color:rgba(192,132,252,.9);background:rgba(192,132,252,.22)}
+.fenceTile.s-prod{border-style:solid;border-color:rgba(56,189,248,.95);background:rgba(56,189,248,.28);box-shadow:0 0 12px rgba(56,189,248,.35)}
+.fenceTile.s-done{border-style:solid;border-color:rgba(163,230,53,.9);background:rgba(163,230,53,.26)}
+.platMapTag{position:absolute;left:12px;top:12px;font-family:var(--mono);font-size:12px;color:#e8f1f5;background:rgba(5,10,16,.78);border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:3px 9px;line-height:1.5}
+.platLegend{display:flex;gap:16px;flex-wrap:wrap;padding:12px 20px;border-top:1px solid var(--line);background:var(--bg2);font-size:12.5px;color:var(--muted)}
+.platLegend i{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1.5px solid}
+.platStageDesc{padding:16px 20px;border-top:1px solid var(--line);background:var(--bg2);font-size:14.5px;color:#c3d4de}
+.platStageDesc b{color:var(--ink)}
+.platStageDesc .mono{color:var(--cyan);font-size:12.5px}
+.platTableWrap{border-top:1px solid var(--line);background:var(--panel)}
+.platTableHead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px 4px;font-weight:700;font-size:15px}
+.platTableHead .mono{font-weight:400;font-size:12px;color:var(--dim)}
+.platRows{padding:10px 14px 16px;display:flex;flex-direction:column;gap:8px}
+.platRow{display:grid;grid-template-columns:1.35fr .8fr 1.1fr .95fr 1fr;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:11px 14px;background:var(--bg2);font-size:13.5px}
+.platRow.head{border:none;background:transparent;padding:2px 14px;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.08em}
+.platRow .gid{font-family:var(--mono);font-size:12.5px;color:#c3d4de;word-break:break-all}
+.platRow .cov{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.platRow .bar{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden;min-width:36px}
+.platRow .bar i{display:block;height:100%;background:var(--cyan);border-radius:3px}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
+.badge.b-match{color:var(--amber);border-color:rgba(251,191,36,.55)}
+.badge.b-group{color:var(--violet);border-color:rgba(192,132,252,.55)}
+.badge.b-prod{color:var(--blue);border-color:rgba(56,189,248,.55)}
+.badge.b-done{color:var(--green);border-color:rgba(163,230,53,.55)}
+.platRow .upd{font-family:var(--mono);font-size:12px;color:var(--dim)}
+@media(max-width:720px){
+  .platRow{grid-template-columns:1fr auto;gap:6px 12px}
+  .platRow.head{display:none}
+  .platRow .city,.platRow .upd{color:var(--muted);font-size:12.5px}
+  .platRow .cov{grid-column:1/-1}
+  .platMetrics{margin-left:0}
+  .platMetrics div{text-align:left}
+}
+.modBox p{color:var(--muted);font-size:13.5px;margin:0;line-height:1.7}
+.modBox .mt{font-weight:700;font-size:15px;margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){.fenceTile{transition:none}}
+/* admin pages (stages 6-8, synthetic) */
+.platAdmin{display:none}
+.platAdmin.is-on{display:grid;grid-template-columns:168px 1fr}
+@media(max-width:820px){.platAdmin.is-on{grid-template-columns:1fr}}
+.adminSide{background:#0a141f;border-right:1px solid var(--line);padding:16px 12px;font-size:13px}
+@media(max-width:820px){.adminSide{border-right:none;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;align-items:center}}
+.adminSide .grp{font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.1em;margin:12px 8px 6px}
+.adminSide .grp:first-child{margin-top:0}
+@media(max-width:820px){.adminSide .grp{width:100%;margin:6px 2px 2px}}
+.adminSide .mi{display:block;padding:7px 10px;border-radius:7px;color:var(--muted)}
+.adminSide .mi.on{background:rgba(46,230,200,.14);color:var(--cyan);font-weight:700}
+.adminMain{padding:16px 18px 18px;min-width:0;background:var(--panel)}
+.adminCrumb{font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-bottom:12px}
+.adminCrumb b{color:var(--cyan);font-weight:600}
+.adminMapStrip{position:relative;border:1px solid var(--line);border-radius:10px;background:#081019;padding:12px;margin-bottom:14px}
+.adminMapStrip .tagLab{font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:8px}
+.stripGrid{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+@media(max-width:560px){.stripGrid{grid-template-columns:repeat(4,1fr)}}
+.stripBlock{height:34px;border:1.5px dashed rgba(147,167,181,.5);border-radius:5px;background:rgba(147,167,181,.06);transition:background .3s,border-color .3s,box-shadow .3s}
+.stripBlock.lit{border-style:solid;border-color:var(--cyan);background:rgba(46,230,200,.28);box-shadow:0 0 14px rgba(46,230,200,.45)}
+.stripBlock.litGroup{border-style:solid;border-color:var(--violet);background:rgba(192,132,252,.30);box-shadow:0 0 14px rgba(192,132,252,.45)}
+.adminFilters{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}
+.adminFilters label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.adminFilters input,.adminFilters select{background:var(--bg2);border:1px solid var(--line2);border-radius:7px;color:var(--ink);padding:8px 10px;font-size:13px;font-family:inherit;min-height:36px;max-width:160px}
+.adminFilters .fbtn{background:var(--cyan);border:1px solid var(--cyan);color:#04231c;font-weight:700;border-radius:7px;padding:8px 16px;font-size:13px;min-height:36px}
+.adminFilters .fbtn.ghost{background:transparent;color:var(--muted);border-color:var(--line2);font-weight:500}
+.adminTableWrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.adminTable{width:100%;min-width:660px;border-collapse:collapse;font-size:13px}
+.adminTable th{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.06em;text-align:left;padding:10px 12px;background:var(--bg2);border-bottom:1px solid var(--line);white-space:nowrap}
+.adminTable td{padding:10px 12px;border-bottom:1px solid var(--line);color:#c3d4de;white-space:nowrap;vertical-align:middle}
+.adminTable tbody tr{cursor:pointer}
+.adminTable tbody tr:hover td{background:rgba(46,230,200,.04)}
+.adminTable tbody tr.sel td{background:rgba(46,230,200,.10)}
+.adminTable tbody tr:last-child td{border-bottom:none}
+.adminTable .id{font-family:var(--mono);font-size:12.5px;color:var(--ink)}
+.adminTable .covBar{display:inline-block;width:52px;height:6px;border-radius:3px;background:var(--line);overflow:hidden;vertical-align:middle;margin-right:7px}
+.adminTable .covBar i{display:block;height:100%;background:var(--cyan)}
+.opBtn{background:none;border:none;color:var(--cyan);font-size:13px;padding:4px 5px;min-height:32px}
+.opBtn:hover{text-decoration:underline}
+.adminPager{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--muted)}
+.adminPager .pg{border:1px solid var(--line2);border-radius:6px;padding:3px 10px;font-family:var(--mono);font-size:12px}
+.adminPager .pg.on{background:var(--cyan);color:#04231c;border-color:var(--cyan);font-weight:700}
+.adminHint{margin-top:10px;font-size:13px;color:var(--muted);min-height:20px}
+.adminHint b{color:var(--ink)}
+.stWait{color:var(--amber);font-weight:700}
+.stRun{color:var(--blue);font-weight:700}
+.stDone{color:var(--green);font-weight:700}
+/* ---------- traffic-light editor demo (synthetic) ---------- */
+.trafDemo{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.trafBody{display:grid;grid-template-columns:216px 1fr 1fr}
+.trafSide{border-right:1px solid var(--line);background:var(--bg2);padding:16px 14px;min-width:0}
+.trafSide h4{margin:0 0 4px;font-size:14.5px}
+.trafSide h4 .en{font-family:var(--mono);font-weight:400;font-size:11px;color:var(--dim);margin-left:6px}
+.trafSide .sub{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.trafSide .sub .mono{color:var(--cyan);font-size:11.5px}
+.dirBtns{display:flex;flex-direction:column;gap:8px}
+.dirBtns button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;border:1px solid var(--line2);color:var(--muted);border-radius:9px;padding:9px 12px;font-size:14px;min-height:42px}
+.dirBtns button .ck{margin-left:auto;color:var(--green);font-weight:700}
+.dirBtns button.on{background:rgba(56,189,248,.20);border-color:var(--blue);color:var(--ink);font-weight:700}
+.datHead{margin:18px 0 8px;font-size:13px;font-weight:700}
+.datHead .mono{font-weight:400;font-size:11px;color:var(--dim)}
+.datList{display:flex;flex-direction:column;gap:7px}
+.datItem{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;border:1px solid var(--line2);color:var(--muted);border-radius:8px;padding:8px 10px;font-family:var(--mono);font-size:12px;min-height:38px;word-break:break-all}
+.datItem.on{border-color:var(--cyan);color:var(--ink);background:rgba(46,230,200,.08)}
+.adrBadge{flex:none;font-family:var(--sans);font-size:10.5px;font-weight:700;color:#1a1205;background:var(--amber);border-radius:4px;padding:1px 6px}
+.srcBadge{flex:none;font-family:var(--sans);font-size:10.5px;font-weight:700;color:var(--muted);border:1px solid var(--line2);border-radius:4px;padding:1px 6px}
+.trafSideHint{margin-top:12px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.trafSideHint b{color:var(--ink)}
+.trafView{padding:14px;min-width:0}
+.trafView+.trafView{border-left:1px solid var(--line)}
+.viewHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:13.5px;font-weight:700}
+.viewHead .mono{font-weight:400;font-size:11.5px;color:var(--dim)}
+.viewHead .frameChip{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--cyan);border:1px solid rgba(46,230,200,.4);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.trafView svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#0a141f}
+.trafCtl{display:flex;align-items:center;gap:12px;margin-top:10px}
+.trafCtl .playBtn{flex:none;background:var(--cyan);border:1px solid var(--cyan);color:#04231c;font-weight:700;border-radius:8px;padding:8px 16px;font-size:13.5px;min-height:40px}
+.trafCtl .timeLab{flex:none;font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.trafCtl .timeLab b{color:var(--cyan)}
+.signArrow path{fill:none;stroke:#38bdf8;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.38}
+.signArrow.on path{stroke:#2ee6c8;opacity:1}
+.frontLight .halo{fill:none;stroke:transparent;stroke-width:2}
+.frontLight.on .halo{stroke:#fbbf24}
+.frontLight .lampR{fill:#3f1d24}.frontLight .lampY{fill:#3a2f14}.frontLight .lampG{fill:#14301f}
+.frontLight[data-state="red"] .lampR{fill:#f43f5e}
+.frontLight[data-state="yellow"] .lampY{fill:#fbbf24}
+.frontLight[data-state="green"] .lampG{fill:#22c55e}
+.frontLight[data-state="dim"] .lampR{fill:#7f1d2d}
+.bevPath{fill:none;stroke:#2ee6c8;stroke-width:3.5;stroke-linecap:round;opacity:.13;transition:opacity .3s}
+.bevPath.on{opacity:1}
+.bevExit circle{fill:#0b1118;stroke:#5f7484;stroke-width:2}
+.bevExit.on circle{fill:rgba(251,191,36,.25);stroke:#fbbf24}
+.bevExit text{fill:#93a7b5;font-size:12px}
+.bevExit.on text{fill:#fbbf24;font-weight:700}
+.bevLight .halo{fill:none;stroke:transparent;stroke-width:2}
+.bevLight.on .halo{stroke:#fbbf24}
+.trafTableWrap{border-top:1px solid var(--line);padding:16px 18px 18px;background:var(--panel)}
+.trafTableHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:15px}
+.trafTableHead .mono{font-weight:400;font-size:12px;color:var(--dim)}
+.dirSummary{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.dirSummary span{font-size:12.5px;color:var(--muted);border:1px solid var(--line2);border-radius:7px;padding:4px 10px;white-space:nowrap}
+.dirSummary b{color:var(--cyan);font-weight:700}
+.trafRows{margin-top:12px}
+.trafRow{display:grid;grid-template-columns:.75fr 1.25fr 1fr .55fr .55fr .7fr .9fr;gap:12px;align-items:center;font-size:13.5px}
+.trafRow.head{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.06em;padding:2px 14px}
+.trafRow:not(.head){border:1px solid var(--line);border-radius:10px;background:var(--bg2);padding:10px 14px;margin-top:8px;color:#c3d4de}
+.trafRow .lid{font-family:var(--mono);font-size:12.5px;color:var(--ink)}
+.trafRow .stOn{color:var(--green);font-weight:700}
+.trafDesc{padding:16px 20px;border-top:1px solid var(--line);background:var(--bg2);font-size:14.5px;color:#c3d4de}
+.trafDesc b{color:var(--ink)}
+.trafDesc .mono{color:var(--cyan);font-size:12.5px}
+@media(max-width:980px){
+  .trafBody{grid-template-columns:1fr 1fr}
+  .trafSide{grid-column:1/-1;border-right:none;border-bottom:1px solid var(--line)}
+  .dirBtns{flex-direction:row;flex-wrap:wrap}
+  .dirBtns button{flex:1 1 150px;width:auto}
+  .datList{flex-direction:row;flex-wrap:wrap}
+  .datItem{flex:1 1 180px;width:auto}
+}
+@media(max-width:640px){
+  .trafBody{grid-template-columns:1fr}
+  .trafView+.trafView{border-left:none;border-top:1px solid var(--line)}
+  .dirSummary{margin-left:0}
+  .trafRow.head{display:none}
+  .trafRow:not(.head){grid-template-columns:1fr 1fr;gap:6px 14px}
+  .trafRow:not(.head)>span::before{content:attr(data-k);display:block;font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.06em}
+}
+@media(prefers-reduced-motion:reduce){.bevPath{transition:none}}
+/* ---------- L4 Robotaxi navigation demo (synthetic) ---------- */
+.naviDemo{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.naviBody{display:grid;grid-template-columns:1.45fr 1fr}
+.naviMap{padding:14px;min-width:0}
+.naviMap svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#08131f}
+.naviSeg{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.32;transition:opacity .3s}
+.naviSeg.on{opacity:1}
+.naviSeg.self{stroke:#2ee6c8}
+.naviSeg.pub{stroke:#38bdf8}
+.segLab{font-size:12.5px;fill:#93a7b5}
+.segLab.on{fill:#e8f1f5;font-weight:700}
+.gateLab{font-family:var(--mono);font-size:11px;fill:#fbbf24}
+.naviCtl{display:flex;align-items:center;gap:12px;margin-top:10px}
+.naviCtl .playBtn{flex:none;background:var(--cyan);border:1px solid var(--cyan);color:#04231c;font-weight:700;border-radius:8px;padding:8px 16px;font-size:13.5px;min-height:40px}
+.naviCtl .srcChip{flex:none;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 12px;border:1px solid rgba(46,230,200,.5);color:var(--cyan);white-space:nowrap}
+.naviCtl .srcChip.pub{border-color:rgba(56,189,248,.55);color:var(--blue)}
+.naviDesc{margin-top:10px;font-size:14px;color:#c3d4de;min-height:44px}
+.naviDesc b{color:var(--ink)}
+.naviDesc .mono{color:var(--cyan);font-size:12px}
+.naviSide{border-left:1px solid var(--line);background:var(--bg2);padding:16px;min-width:0}
+.naviSide h4{margin:0 0 4px;font-size:14.5px}
+.naviSide h4 .en{font-family:var(--mono);font-weight:400;font-size:11px;color:var(--dim);margin-left:6px}
+.naviSide .sub{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.vehList{display:flex;flex-direction:column;gap:8px}
+.vehItem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:1px solid var(--line2);color:var(--muted);border-radius:9px;padding:9px 12px;font-size:13.5px;min-height:44px}
+.vehItem .vid{font-family:var(--mono);font-size:12.5px;color:var(--ink)}
+.vehItem .vst{margin-left:auto}
+.vehItem.on{border-color:var(--cyan);background:rgba(46,230,200,.08);color:var(--ink)}
+.badge.b-none{color:var(--dim)}
+.badge.b-sent{color:var(--blue);border-color:rgba(56,189,248,.55)}
+.badge.b-cur{color:#04231c;background:var(--cyan);border-color:var(--cyan)}
+.bindCard{margin-top:16px;border:1px solid var(--line2);border-radius:12px;padding:14px;background:var(--panel)}
+.bindCard .rt{font-weight:700;font-size:14.5px}
+.bindCard .rt .mono{font-weight:400;font-size:11.5px;color:var(--dim);display:block;margin-top:2px}
+.bindSteps{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.bindSteps span{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.bindSteps span.done{color:var(--cyan);border-color:rgba(46,230,200,.5)}
+.bindBtns{display:flex;gap:8px;flex-wrap:wrap}
+.bindBtns button{border-radius:8px;padding:8px 14px;font-size:13.5px;min-height:40px;border:1px solid var(--line2);background:transparent;color:var(--ink)}
+.bindBtns button.primary{background:var(--cyan);border-color:var(--cyan);color:#04231c;font-weight:700}
+.bindBtns button:disabled{opacity:.38;cursor:not-allowed}
+.bindMsg{margin-top:12px;font-size:13.5px;color:#c3d4de;min-height:42px;line-height:1.6}
+.bindMsg b{color:var(--ink)}
+.bindMsg .mono{color:var(--cyan);font-size:12px}
+@media(max-width:900px){
+  .naviBody{grid-template-columns:1fr}
+  .naviSide{border-left:none;border-top:1px solid var(--line)}
+}
+@media(max-width:560px){
+  .naviCtl{flex-wrap:wrap}
+  .naviCtl input[type=range]{flex:1 1 100%;order:3}
+}
+@media(prefers-reduced-motion:reduce){.naviSeg{transition:none}}
+</style>
+</head>
+<body>
 
-      btf.activateDarkMode = activateDarkMode
-      btf.activateLightMode = activateLightMode
+<nav><div class="wrap">
+  <a class="logo" href="#top">will<b>@</b>map:~$</a>
+  <div class="links">
+    <a href="#timeline">时间线</a>
+    <a href="#projects">项目</a>
+    <a href="#capability">能力</a>
+    <a href="#about">关于</a>
+  </div>
+</div></nav>
 
-      const theme = saveToLocal.get('theme')
-    
-          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
-        
-      
-      const asideStatus = saveToLocal.get('aside-status')
-      if (asideStatus !== undefined) {
-        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
-      }
-    
-      
-    const detectApple = () => {
-      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
-        document.documentElement.classList.add('apple')
-      }
-    }
-    detectApple()
-  
-    })()
-  </script><script>const GLOBAL_CONFIG = {
-  root: '/',
-  algolia: undefined,
-  localSearch: undefined,
-  translate: undefined,
-  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
-  copy: {
-    success: '复制成功',
-    error: '复制失败',
-    noSupport: '浏览器不支持'
-  },
-  relativeDate: {
-    homepage: false,
-    post: false
-  },
-  runtime: '',
-  dateSuffix: {
-    just: '刚刚',
-    min: '分钟前',
-    hour: '小时前',
-    day: '天前',
-    month: '个月前'
-  },
-  copyright: undefined,
-  lightbox: 'null',
-  Snackbar: undefined,
-  infinitegrid: {
-    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
-    buttonText: '加载更多'
-  },
-  isPhotoFigcaption: false,
-  islazyloadPlugin: false,
-  isAnchor: false,
-  percent: {
-    toc: true,
-    rightside: false,
-  },
-  autoDarkmode: false
-}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
-  title: '鸿哲斋414',
-  isHighlightShrink: false,
-  isToc: false,
-  pageType: 'home'
-}</script><meta name="generator" content="Hexo 7.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">3</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">2</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">0</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="full_page" id="page-header" style="background-image: url(/img/backimage/self2.jpg);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><img class="site-icon" src="/img/zjh.png" alt="Logo"><span class="site-name">鸿哲斋414</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="site-info"><h1 id="site-title">鸿哲斋414</h1><div id="site_social_icons"><a class="social-icon" href="https://github.com/coder-will" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:cheerupzjh@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div id="scroll-down"><i class="fas fa-angle-down scroll-down-effects"></i></div></header><main class="layout" id="content-inner"><div class="recent-posts nc" id="recent-posts"><div class="recent-post-items"><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/05/03/%E5%9F%BA%E4%BA%8E%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E6%9E%84%E5%BB%BA%E5%9C%B0%E8%A1%A8%E8%A6%81%E7%B4%A0%E8%AF%86%E5%88%AB%E6%8A%80%E6%9C%AF/" title="基于卷积神经网络构建地表要素识别技术">基于卷积神经网络构建地表要素识别技术</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-05-02T16:30:01.000Z" title="发表于 2025-05-03 00:30:01">2025-05-03</time></span></div><div class="content">    </div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/05/03/%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E6%8F%90%E5%8F%96%E4%BA%A4%E5%8F%89%E5%8F%A3%E8%BD%A6%E9%81%93%E7%BA%BF/" title="图神经网络提取交叉口车道线">图神经网络提取交叉口车道线</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-05-02T16:21:22.000Z" title="发表于 2025-05-03 00:21:22">2025-05-03</time></span></div><div class="content"> 出发点 高精度轨迹采样频率高，位置可靠，同时能够反映车辆在交叉口真实行进路线。因此本方法直接从交叉口轨迹中选取各车道代表性轨迹作为车道线。 从而把交叉口车道线提取问题转化为：交叉口内部轨迹分类问题，轨迹将被分为两类：代表性&#x2F;非代表性轨迹，最终直接将代表性轨迹作为车道线完成提取。 具体是通过将交叉口内部轨迹转化为图结构，再通过图神经网络对图节点进行分类来实现轨迹分类。  workflow ①轨迹关系图构建： 由于交叉口内部轨迹非常复杂，为了提取代表性轨迹，除了考虑轨迹自身特征外，还需要分析轨迹之间的关系。通过将每条轨迹作为一个节点，轨迹之间的关系作为边，从而为每个交叉口构建一个轨迹关系图。 节点特征：轨迹自身特征，如：弯曲度、曲率、方向变化等； 边特征：轨迹之间的距离特征，如：豪斯多夫距离，采样点距离等。 注意一个交叉口内的每个轨迹之间都构建边，因此构建的图为全连接图 ②模型： 使用graph transformer network（torch_geometric.nn.conv.TransformerConv — pytorch_geometric...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/2025/04/30/%E5%9F%BA%E4%BA%8E%E4%BC%97%E5%8C%85%E8%BD%A8%E8%BF%B9%E6%95%B0%E6%8D%AE%E7%9A%84%E9%81%93%E8%B7%AF%E4%BF%A1%E6%81%AF%E6%8F%90%E5%8F%96%E6%8A%80%E6%9C%AF/" title="基于众包轨迹数据的道路信息提取技术">基于众包轨迹数据的道路信息提取技术</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-04-30T07:44:45.000Z" title="发表于 2025-04-30 15:44:45">2025-04-30</time></span></div><div class="content">1 项目背景与研究目标  项目背景  在汽车电动化、智能化、联网化、共享化的产业进化趋势下，自动驾驶汽车 成为全球的重要研究热点和发展趋势。车道级高精度地图是自动驾驶重要的共性 基础技术，具备不可替代的作用。高精度地图蕴含信息丰富，含有道路类型、曲 率、车道线位置等道路信息，以及路边基础设施、障碍物、交通标志等环境对象 信息，同时包括交通流量、红绿灯状态信息等实时动态信息，能够为汽车构建“长 周期记忆”、实现汽车超视感知，并有效提高算法效率和安全冗余。高精度地图 已经成为学术界和工业界竞相争夺的战略制高点。 高精地图因自动驾驶技术需求而诞生，作为自动驾驶汽车先验的知识库与空 间基准，其提供了高精度、高丰富度、高动态性与高可靠性的数据服务。然而， 国内公路里程长，更新频繁，依托专业测量技术难以实现高精地图对上述道路的 全覆盖与高频更新，制约了其在自动驾驶领域的全面落地与应用。   图 1-1 高精地图 传统地图道路信息采集方法一般采用人工测量的方式，耗时长且工程量大， 由于当代城市道路网络更新迅速，人工测量的方式无法满足路网更新的实时性需...</div></div></div></div><nav id="pagination"><div class="pagination"><span class="page-number current">1</span></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">JingHan Zhang</div><div class="author-info-description">工作三年多，把所学所获用文档的方式及代码记录下来，常看常新，多学多练</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">3</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">2</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">0</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/xxxxxx"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/coder-will" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:cheerupzjh@163.com" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">This is my Blog</div></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2025/05/03/%E5%9F%BA%E4%BA%8E%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E6%9E%84%E5%BB%BA%E5%9C%B0%E8%A1%A8%E8%A6%81%E7%B4%A0%E8%AF%86%E5%88%AB%E6%8A%80%E6%9C%AF/" title="基于卷积神经网络构建地表要素识别技术">基于卷积神经网络构建地表要素识别技术</a><time datetime="2025-05-02T16:30:01.000Z" title="发表于 2025-05-03 00:30:01">2025-05-03</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2025/05/03/%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E6%8F%90%E5%8F%96%E4%BA%A4%E5%8F%89%E5%8F%A3%E8%BD%A6%E9%81%93%E7%BA%BF/" title="图神经网络提取交叉口车道线">图神经网络提取交叉口车道线</a><time datetime="2025-05-02T16:21:22.000Z" title="发表于 2025-05-03 00:21:22">2025-05-03</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2025/04/30/%E5%9F%BA%E4%BA%8E%E4%BC%97%E5%8C%85%E8%BD%A8%E8%BF%B9%E6%95%B0%E6%8D%AE%E7%9A%84%E9%81%93%E8%B7%AF%E4%BF%A1%E6%81%AF%E6%8F%90%E5%8F%96%E6%8A%80%E6%9C%AF/" title="基于众包轨迹数据的道路信息提取技术">基于众包轨迹数据的道路信息提取技术</a><time datetime="2025-04-30T07:44:45.000Z" title="发表于 2025-04-30 15:44:45">2025-04-30</time></div></div></div></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>标签</span></div><div class="card-tag-cloud"><a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/" style="font-size: 1.1em; color: #999">深度学习</a> <a href="/tags/Transformer/" style="font-size: 1.1em; color: #999">Transformer</a></div></div><div class="card-widget card-archives">
-    <div class="item-headline">
-      <i class="fas fa-archive"></i>
-      <span>归档</span>
-      
-    </div>
-  
-    <ul class="card-archive-list">
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2025/05/">
-            <span class="card-archive-list-date">
-              五月 2025
-            </span>
-            <span class="card-archive-list-count">2</span>
-          </a>
-        </li>
-      
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/archives/2025/04/">
-            <span class="card-archive-list-date">
-              四月 2025
-            </span>
-            <span class="card-archive-list-count">1</span>
-          </a>
-        </li>
-      
+<header class="hero" id="top">
+  <canvas id="heroCv" aria-hidden="true"></canvas>
+  <div class="shade"></div>
+  <div class="wrap">
+    <div class="coord">DATA ENGINEERING · BACKEND · AUTONOMOUS DRIVING</div>
+    <h1>我是 <span class="hl">Will</span></h1>
+    <ul class="heroList">
+      <li><span class="dot" aria-hidden="true">·</span><span>头部车企软件开发工程师</span></li>
+      <li><span class="dot" aria-hidden="true">·</span><span>西南交通大学硕士学位 · 工作 4 年</span></li>
+      <li><span class="dot" aria-hidden="true">·</span><span>从事自动驾驶与高精地图数据生产，专注空间数据处理、自动化数据流水线与后端系统建设。工作覆盖众包地图与车道级拓扑构建、三维重建平台、信号灯数据平台，以及 L4 Robotaxi 导航；</span></li>
+      <li><span class="dot" aria-hidden="true">·</span><span>习惯把复杂的数据生产流程，做成稳定、可观测、可扩展的工程系统</span></li>
     </ul>
-  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">3</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总浏览量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2025-05-02T16:40:04.969Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(/img/backimage/self2.jpg);"><div id="footer-wrap"><div class="copyright">&copy;2019 - 2025 By JingHan Zhang</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 7.3.0</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.3.5</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
+    <div class="heroTags" aria-label="技术栈">
+      <span class="tag">Java / Spring Boot</span><span class="tag">Python / FastAPI / Flask</span><span class="tag">Kafka</span><span class="tag">Celery</span><span class="tag">PostgreSQL / PostGIS</span><span class="tag">MySQL</span><span class="tag">Redis</span><span class="tag">Docker</span><span class="tag">Linux</span>
+    </div>
+    <div class="heroBtns">
+      <a class="btn primary" href="#timeline">看时间线 ↓</a>
+      <a class="btn" href="#about">关于我</a>
+    </div>
+    <div class="heroMeta">
+      <div><div class="k">EDUCATION</div><div class="v">西南交通大学 · 硕士学位</div></div>
+      <div><div class="k">EXPERIENCE</div><div class="v">工作 4 年</div></div>
+      <div><div class="k">ROLE</div><div class="v">软件开发工程师</div></div>
+      <div><div class="k">DOMAIN</div><div class="v">自动驾驶 · 高精地图</div></div>
+      <div><div class="k">GITHUB</div><div class="v mono" style="font-size:14px">coder-will</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ TIMELINE ============ -->
+<section id="timeline">
+  <div class="secHead"><span class="no">01</span><h2>时间线</h2></div>
+  <p class="secSub">这些年做过的项目，按时间一个一个整理。目前五个项目已上站，后续项目会陆续补上。</p>
+
+  <div class="tl">
+    <button type="button" class="tlNode active" data-project="crowd" aria-expanded="false" aria-controls="projects">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="tlCard">
+        <span class="tlTop"><span class="tlDate">2022.10 – 2024.06</span><span class="tlStatus">点击展开</span></span>
+        <span class="tlTitle" style="display:block">众包地图 - 基于车端数据辅助构建道路拓扑结构</span>
+        <span class="tlNote" style="display:block">2022 年 10 月接手</span>
+        <span class="tlDesc" style="display:block">基于车端采集轨迹点，构建车道级拓扑。</span>
+        <span class="tlCta">查看详情 ↓</span>
+      </span>
+    </button>
+    <button type="button" class="tlNode active" data-project="labeling" aria-expanded="false" aria-controls="projects">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="tlCard">
+        <span class="tlTop"><span class="tlDate">2024.06 – 2025.01</span><span class="tlStatus">点击展开</span></span>
+        <span class="tlTitle" style="display:block">BEV 地图提取 - 基于三维重建大图与类高精地图的场景要素提取</span>
+        <span class="tlDesc" style="display:block">把 300m×300m 三维重建大图按场景裁成 15m×15m 训练小图，生成超过 40 万张。</span>
+        <span class="tlCta">查看详情 ↓</span>
+      </span>
+    </button>
+    <button type="button" class="tlNode active" data-project="platform" aria-expanded="false" aria-controls="projects">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="tlCard">
+        <span class="tlTop"><span class="tlDate">2025.02 – 2026.02</span><span class="tlStatus">点击展开</span></span>
+        <span class="tlTitle" style="display:block">视觉三维重建全流程自动化平台</span>
+        <span class="tlDesc" style="display:block">从路网更新到成果管理的全流程自动化，已上量产线，覆盖全国 300+ 城市。</span>
+        <span class="tlCta">查看详情 ↓</span>
+      </span>
+    </button>
+    <button type="button" class="tlNode active" data-project="traffic" aria-expanded="false" aria-controls="projects">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="tlCard">
+        <span class="tlTop"><span class="tlDate">2026.05 – 2026.12</span><span class="tlStatus">点击展开</span></span>
+        <span class="tlTitle" style="display:block">红绿灯编辑平台 - 复杂路口信号灯与进出点绑定数据生产</span>
+        <span class="tlDesc" style="display:block">把红绿灯坐标与路口进入 / 退出点绑定，已上线量产环境，下游已在使用。</span>
+        <span class="tlCta">查看详情 ↓</span>
+      </span>
+    </button>
+    <button type="button" class="tlNode active" data-project="robotaxi" aria-expanded="false" aria-controls="projects">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="tlCard">
+        <span class="tlTop"><span class="tlDate">2026.10 – 至今</span><span class="tlStatus">点击展开</span></span>
+        <span class="tlTitle" style="display:block">L4 Robotaxi 导航 - 停车场到停车场的全程路线下发与车辆绑定</span>
+        <span class="tlDesc" style="display:block">停车场内自研导航、公开道路第三方导航，拼成全程不断档的一条路线；已跑通实车。</span>
+        <span class="tlCta">查看详情 ↓</span>
+      </span>
+    </button>
+  </div>
+  <p class="tlHint" id="tlHint" role="status"><span class="pulse" aria-hidden="true"></span><span id="tlHintText">点击时间线上的<b>项目节点</b>，展开 02 项目详情 ↓</span></p>
+</section>
+
+<!-- ============ PROJECT ============ -->
+<section id="projects">
+ <div class="projInner">
+ <div class="projPanel is-current" id="panel-crowd">
+  <div class="secHead"><span class="no">02</span><h2>众包地图 - 基于车端数据辅助构建道路拓扑结构</h2></div>
+  <div class="projMeta">
+    <span class="chip">2022.10 – 2024.06</span>
+    <span class="chip">2022 年 10 月接手</span>
+    <span class="chip">车道级拓扑</span>
+  </div>
+  <p class="secSub">我最早接手的项目：一套基于车端采集轨迹点构建<b>车道级拓扑</b>的系统——粒度从头到尾都是车道，不是道路中心线。场景是一条双向多车道道路（同向 3 车道 + 对向 2 车道），一端是平面路口，另一侧有匝道汇入、立交跨线。拖动滑杆或点阶段按钮，看轨迹点如何一步步长成车道级拓扑。</p>
+
+  <div class="demo">
+    <div class="demoBar">
+      <div class="t">交互演示<span>Point → lane topology</span></div>
+      <div class="stageBtns" role="group" aria-label="演示阶段">
+        <button data-stage="0" class="on">① 原始采集点</button>
+        <button data-stage="1">② 清洗</button>
+        <button data-stage="2">③ 车道级聚类</button>
+        <button data-stage="3">④ 结构识别</button>
+        <button data-stage="4">⑤ 车道级拓扑</button>
+      </div>
+    </div>
+    <canvas id="demoCv" aria-label="采集轨迹点经清洗、车道级聚类与结构识别构建车道级拓扑的示意动画"></canvas>
+    <div class="demoFoot">
+      <div id="stageDesc"></div>
+      <div class="sliderRow"><span>POINT</span><input id="stageSlider" type="range" min="0" max="1000" value="0" aria-label="处理进度"><span>LANE TOPOLOGY</span></div>
+    </div>
+    <div class="legend" id="demoLegend"></div>
+  </div>
+
+  <div class="pipe" aria-label="项目数据流水线">
+    <div class="step"><div class="idx">S1</div><div class="name">数据接入</div><div class="en">data-ingestion · Point</div></div>
+    <div class="step"><div class="idx">S2</div><div class="name">轨迹点清洗</div><div class="en">去停车点 / 失锁点</div></div>
+    <div class="step"><div class="idx">S3</div><div class="name">车道级聚类</div><div class="en">每车道一类 · 含方向</div></div>
+    <div class="step"><div class="idx">S4</div><div class="name">结构识别</div><div class="en">路口 / 立交 / 匝道</div></div>
+    <div class="step"><div class="idx">S5</div><div class="name">车道级拓扑构建</div><div class="en">lane topology · 有向边</div></div>
+    <div class="step"><div class="idx">S6</div><div class="name">语义与更新</div><div class="en">semantic cleaning · data update</div></div>
+  </div>
+
+  <div class="entities">
+    <span class="lab">核心实体</span>
+    <span class="chip">trajectory_point (Point)</span><span class="chip">lane</span><span class="chip">lane_node</span>
+    <span class="chip">intersection</span><span class="chip">interchange</span><span class="chip">ramp</span>
+    <span class="chip">intersection_connection</span><span class="chip">semantic</span>
+  </div>
+
+  <div class="caseGrid">
+    <div class="panelBox">
+      <h3>解决的问题</h3>
+      <p>车端采集回传的全部是轨迹点（Point），混着停车点、失锁飞点与定位抖动；一条道路上有多个车道、两个方向，点云不清洗、不按车道聚类，就长不出可用于导航与计算的车道级拓扑。</p>
+      <div class="flow">轨迹点接入 → 清洗（去停车 / 失锁）→ 车道级聚类（含方向）→ 路口 / 立交 / 匝道识别 → 车道级拓扑构建 → 语义与更新</div>
+      <div class="tags"><span class="tag">轨迹点清洗</span><span class="tag">车道级聚类</span><span class="tag g">车道级拓扑</span><span class="tag">结构识别</span></div>
+    </div>
+    <div class="panelBox">
+      <h3>我的工作</h3>
+      <ul>
+        <li>2022 年 10 月接手这个项目，做到 2024 年 6 月。</li>
+        <li>设计数据流水线：轨迹点接入、清洗（去停车点与失锁点），让点云平滑成带。</li>
+        <li>车道级聚类：每个车道是一类、方向参与聚类，同向与对向车道严格分开。</li>
+        <li>在拓扑构建前识别平面路口、立交与匝道，判定层级与连通关系，跨线不误连。</li>
+        <li>构建车道级拓扑：车道有向边、路口内转向连接（intersection_connection）、匝道汇入连接，支撑语义清洗与增量更新。</li>
+      </ul>
+    </div>
+    <div class="panelBox outcomeBox">
+      <h3>项目成果<span class="en">outcome</span></h3>
+      <p>这套系统最终走出了离线验证阶段，成功搭载到<b>量产车</b>上。车端持续采集的轨迹点数据，经过清洗、车道级聚类、路口 / 立交 / 匝道结构识别与拓扑构建，形成可供车端使用的车道级拓扑数据；在精度上达到了<b>行业较高水平</b>，能够支撑量产场景对数据质量与稳定性的要求。</p>
+      <p>对我而言，这个项目最重要的成果不只是把算法做出来，而是把一套数据生产方法做成了能长期运行、能进入量产的工程系统——数据质量、拓扑连通性与方向正确性，都要在真实道路的复杂场景里经得起检验。</p>
+      <div class="outcomePoints" aria-label="成果要点">
+        <div class="outcomePoint"><div class="k">PRODUCTION</div><div class="v">量产车搭载</div></div>
+        <div class="outcomePoint"><div class="k">DELIVERABLE</div><div class="v">车道级拓扑成果</div></div>
+        <div class="outcomePoint"><div class="k">ACCURACY</div><div class="v">精度达到行业较高水平</div></div>
+      </div>
+    </div>
+  </div>
+ </div><!-- /panel-crowd -->
+
+ <div class="projPanel" id="panel-labeling">
+  <div class="secHead"><span class="no">02</span><h2>BEV 地图提取 - 基于三维重建大图与类高精地图的场景要素提取</h2></div>
+  <div class="projMeta">
+    <span class="chip">2024.06 – 2025.01</span>
+    <span class="chip">300m×300m 大图</span>
+    <span class="chip">15m×15m 场景小图</span>
+    <span class="chip">超过 40 万张</span>
+    <span class="chip">下游模型训练数据</span>
+  </div>
+  <p class="secSub"><b>把 300m 三维重建大图，按场景裁成模型能学的小图。</b>三维重建生成的是一张约 300m×300m 的大图，要素很多，模型直接学整张大图学不好。本项目把类高精地图 cover 叠加到大图上，依据类高精里的 link、feature_point、lane 等属性，定位并提取每一个需要的场景（路口、大小路口、匝道、分歧合流、停止线、地面箭头等），在大图上以场景为中心裁剪出 15m×15m 的小图并赋上场景标签，交付下游做模型训练——最终生成<b>超过 40 万张</b>训练小图。</p>
+
+  <div class="tileDemo">
+    <div class="tileBar">
+      <div class="t">交互演示 · 大图裁小图<span>300m map + HD cover → 15m scene tiles</span></div>
+      <div class="filterChips" role="group" aria-label="按标签筛选小图">
+        <button type="button" data-filter="all" class="on">全部</button>
+        <button type="button" data-filter="intersection">路口</button>
+        <button type="button" data-filter="ramp">匝道</button>
+        <button type="button" data-filter="roundabout">环岛</button>
+        <button type="button" data-filter="curve">弯道</button>
+        <button type="button" data-filter="waiting">待转区</button>
+        <button type="button" data-filter="lanechange">车道变化</button>
+        <button type="button" data-filter="aux">主辅路</button>
+        <button type="button" data-filter="parking">占道停车</button>
+      </div>
+    </div>
+    <div class="cropStage">
+      <div class="bigMapWrap">
+        <svg viewBox="0 0 400 400" role="img" aria-label="合成示意：300 米乘 300 米三维重建大图，深紫色路面、白色车道线、青色地面箭头、黄色斑马线与黑色无数据区">
+          <defs>
+            <pattern id="zebra" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="7" height="7" fill="#4c0d95"/><rect width="3.5" height="7" fill="#facc15"/>
+            </pattern>
+          </defs>
+          <rect width="400" height="400" fill="#050505"/>
+          <!-- roads: deep purple surface -->
+          <rect x="0" y="168" width="400" height="64" fill="#4c0d95"/>
+          <rect x="148" y="0" width="64" height="400" fill="#4c0d95"/>
+          <rect x="228" y="26" width="172" height="34" fill="#4c0d95"/>
+          <rect x="318" y="60" width="24" height="108" fill="#4c0d95"/>
+          <rect x="212" y="282" width="108" height="30" fill="#4c0d95"/>
+          <rect x="0" y="306" width="148" height="40" fill="#4c0d95"/>
+          <circle cx="74" cy="84" r="40" fill="#4c0d95"/>
+          <rect x="60" y="84" width="28" height="84" fill="#4c0d95"/>
+          <path d="M232 400 C242 322 262 266 306 236" fill="none" stroke="#4c0d95" stroke-width="26"/>
+          <path d="M400 292 C362 306 338 344 332 400" fill="none" stroke="#4c0d95" stroke-width="34"/>
+          <!-- black no-data areas -->
+          <polygon points="0,0 128,0 96,34 0,52" fill="#050505"/>
+          <polygon points="400,120 400,168 356,168 372,128" fill="#050505"/>
+          <polygon points="0,400 0,362 84,346 148,368 148,400" fill="#050505"/>
+          <polygon points="212,400 212,352 268,338 300,400" fill="#050505"/>
+          <circle cx="74" cy="84" r="17" fill="#050505"/>
+          <!-- edge lines -->
+          <g stroke="#ffffff" stroke-width="2" fill="none" opacity=".9">
+            <path d="M0 170H146M214 170H400M0 230H146M214 230H400"/>
+            <path d="M150 0V166M210 0V166M150 234V400M210 234V400"/>
+            <path d="M228 28H400M228 58H316"/>
+          </g>
+          <!-- lane dashes -->
+          <g stroke="#ffffff" stroke-width="1.8" stroke-dasharray="9 8" fill="none" opacity=".85">
+            <path d="M0 186H146M214 186H400M0 214H146M214 214H400"/>
+            <path d="M164 0V166M196 0V166M164 234V400M196 234V400"/>
+            <path d="M228 43H400M330 60V168M212 297H320M0 326H148"/>
+            <circle cx="74" cy="84" r="28" fill="none"/>
+            <path d="M232 400 C242 322 262 266 306 236"/>
+            <path d="M400 292 C362 306 338 344 332 400"/>
+          </g>
+          <!-- crosswalks: yellow zebra -->
+          <rect x="150" y="152" width="60" height="14" fill="url(#zebra)"/>
+          <rect x="150" y="234" width="60" height="14" fill="url(#zebra)"/>
+          <rect x="132" y="170" width="14" height="60" fill="url(#zebra)"/>
+          <rect x="214" y="170" width="14" height="60" fill="url(#zebra)"/>
+          <!-- stop lines: white thick -->
+          <g fill="#ffffff">
+            <rect x="152" y="146" width="26" height="4"/><rect x="182" y="250" width="26" height="4"/>
+            <rect x="126" y="204" width="4" height="26"/><rect x="230" y="170" width="4" height="26"/>
+          </g>
+          <!-- waiting area -->
+          <rect x="156" y="252" width="20" height="34" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="5 4"/>
+          <!-- parking bays -->
+          <g stroke="#ffffff" stroke-width="1.6" fill="none" opacity=".8">
+            <path d="M14 308V330M44 308V330M74 308V330M104 308V330M134 308V330M14 330H134"/>
+          </g>
+          <g fill="#2e1065" stroke="#c4b5fd" stroke-width="1.2">
+            <rect x="19" y="312" width="20" height="13" rx="3"/><rect x="79" y="312" width="20" height="13" rx="3"/>
+          </g>
+          <!-- lane-change taper + red marking -->
+          <path d="M0 182 L96 190" stroke="#ffffff" stroke-width="2"/>
+          <path d="M36 222 L84 216" stroke="#ef4444" stroke-width="3"/>
+          <!-- ground arrows: cyan -->
+          <g fill="#22d3ee">
+            <path transform="translate(262 222) rotate(90)" d="M0 -13 L7 3 L3 3 L3 13 L-3 13 L-3 3 L-7 3 Z"/>
+            <path transform="translate(262 178) rotate(270)" d="M0 -13 L7 3 L3 3 L3 13 L-3 13 L-3 3 L-7 3 Z"/>
+            <path transform="translate(190 108) rotate(180)" d="M0 -13 L7 3 L3 3 L3 13 L-3 13 L-3 3 L-7 3 Z"/>
+            <path transform="translate(170 330)" d="M0 -13 L7 3 L3 3 L3 13 L-3 13 L-3 3 L-7 3 Z"/>
+            <path transform="translate(102 84) rotate(0)" d="M0 -11 L6 2 L2.4 2 L2.4 11 L-2.4 11 L-2.4 2 L-6 2 Z"/>
+            <path transform="translate(282 43) rotate(90)" d="M0 -11 L6 2 L2.4 2 L2.4 11 L-2.4 11 L-2.4 2 L-6 2 Z"/>
+            <path transform="translate(268 297) rotate(90)" d="M0 -11 L6 2 L2.4 2 L2.4 11 L-2.4 11 L-2.4 2 L-6 2 Z"/>
+            <path transform="translate(272 300) rotate(38)" d="M0 -11 L6 2 L2.4 2 L2.4 11 L-2.4 11 L-2.4 2 L-6 2 Z"/>
+            <path transform="translate(362 330) rotate(140)" d="M0 -11 L6 2 L2.4 2 L2.4 11 L-2.4 11 L-2.4 2 L-6 2 Z"/>
+          </g>
+        </svg>
+        <span class="mapSizeTag">三维重建大图 · 300m × 300m</span>
+        <div class="cropBox" id="cropBox" aria-hidden="true"><span class="cropTag">裁剪 15m × 15m</span></div>
+      </div>
+      <div class="cropResult">
+        <div class="capRow"><span class="t">裁出的训练小图</span><span class="mono">15m × 15m · 带场景标签</span></div>
+        <div id="cropTileSvg"></div>
+        <div class="tileFoot" id="tileDetail" role="status"></div>
+      </div>
+    </div>
+    <div class="tileGrid" id="tileGrid"></div>
+  </div>
+
+  <div class="taxGrid" aria-label="标签体系">
+    <div class="taxBox"><div class="k">SCENE · 场景类</div><div class="tags"><span class="tag">路口（大路口 / 小路口）</span><span class="tag">掉头</span><span class="tag">匝道</span><span class="tag">匝道汇入</span><span class="tag">匝道汇出</span><span class="tag">分歧 / 合流</span><span class="tag">环岛</span><span class="tag">弯道</span><span class="tag">待转区</span></div></div>
+    <div class="taxBox"><div class="k">LANE · 车道类</div><div class="tags"><span class="tag">车道变化</span><span class="tag">宽车道</span><span class="tag">变宽车道</span><span class="tag">变窄车道</span><span class="tag">车道提左</span><span class="tag">车道提右</span><span class="tag">主辅路出入口</span><span class="tag">占道停车场</span></div></div>
+    <div class="taxBox"><div class="k">ELEMENT · 要素类</div><div class="tags"><span class="tag">停止线</span><span class="tag">地面箭头</span><span class="tag">等地图要素</span></div></div>
+  </div>
+
+  <div class="pipe" aria-label="项目处理流水线">
+    <div class="step"><div class="idx">S1</div><div class="name">300m 大图输入</div><div class="en">三维重建大图 · 300m×300m</div></div>
+    <div class="step"><div class="idx">S2</div><div class="name">类高精叠加</div><div class="en">类高精地图 cover 到大图</div></div>
+    <div class="step"><div class="idx">S3</div><div class="name">属性定位场景</div><div class="en">link / feature_point / lane</div></div>
+    <div class="step"><div class="idx">S4</div><div class="name">场景提取与裁剪</div><div class="en">以场景为中心裁 15m×15m 小图</div></div>
+    <div class="step"><div class="idx">S5</div><div class="name">标签赋值与统计</div><div class="en">围栏 / Link 匹配汇聚 · 轨迹点赋标签</div></div>
+    <div class="step"><div class="idx">S6</div><div class="name">抽检质检</div><div class="en">抽检 + 人眼解译</div></div>
+    <div class="step"><div class="idx">S7</div><div class="name">交付训练数据</div><div class="en">超过 40 万张带标签小图</div></div>
+  </div>
+
+  <div class="entities">
+    <span class="lab">核心实体</span>
+    <span class="chip">big_map（300m×300m）</span><span class="chip">link</span><span class="chip">feature_point</span>
+    <span class="chip">lane</span><span class="chip">fence（围栏）</span><span class="chip">link_match_result</span>
+    <span class="chip">tile（15m×15m）</span><span class="chip">trajectory_point</span><span class="chip">clip</span>
+  </div>
+
+  <div class="caseGrid">
+    <div class="panelBox">
+      <h3>解决的问题</h3>
+      <p>三维重建生成的是一张约 300m×300m 的大图，包含的要素很多；模型学习场景时，整张大图的要素太多，模型学不好。需要先把大图拆成一张张只含单一场景的小图，并告诉模型每张小图是什么场景。</p>
+      <p>做法是把类高精地图 cover 叠加到大图上，依据类高精里的 link、feature_point、lane 等属性，想办法提取出每一个需要的场景——以路口为例，先由属性定位路口要素，再在大图上以场景为中心裁剪出 15m×15m 的小图，这张小图就是拿去做训练的小图，并带上场景标签。标签赋值侧沿用围栏与 Link 的关联及时间相交匹配：标签区间与 Link 进出时间相交才命中，赋值到 Link 后汇聚到围栏做统计，轨迹点按围栏几何赋标签、支撑真值 Clip 切割；大图侧做多城市标签统计，摸清各类场景分布。</p>
+      <div class="flow">300m×300m 大图 → 类高精 cover 叠加 → link / feature_point / lane 定位场景 → 裁剪 15m×15m 小图 → 标签赋值与统计 → 抽检质检 → 超过 40 万张训练小图</div>
+      <div class="tags"><span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">GeoPandas</span><span class="tag">Shapely</span><span class="tag">SQLAlchemy</span><span class="tag">Pandas</span><span class="tag">Docker</span><span class="tag g">GeoJSON / CSV 交付</span></div>
+    </div>
+    <div class="panelBox">
+      <h3>我的工作</h3>
+      <ul>
+        <li>2024 年 6 月到 2025 年 1 月，负责这套自动标签标注流水线。</li>
+        <li>梳理标签体系与判定口径：场景类、车道类与要素类标签的定义和命中条件。</li>
+        <li>设计场景提取规则：类高精 cover 到 300m 大图后，用 link、feature_point、lane 等属性定位路口、匝道等每一个需要的场景。</li>
+        <li>实现以场景为中心的 15m×15m 小图裁剪与标签赋值，批量生成训练小图。</li>
+        <li>设计围栏、Link 与匹配结果的数据模型，实现时间相交的标签匹配与赋值，并汇聚成围栏级标签与统计。</li>
+        <li>轨迹点按围栏几何赋标签，支撑下游真值 Clip 切割。</li>
+        <li>制定质检标准：抽检方法与人眼解译原则，保证标签口径一致。</li>
+      </ul>
+    </div>
+    <div class="panelBox outcomeBox">
+      <h3>项目成果<span class="en">outcome</span></h3>
+      <p>把要素繁杂的 <b>300m×300m 三维重建大图</b>，转化为模型能学的 <b>15m×15m 场景小图</b>：类高精地图 cover 到大图上，靠 link、feature_point、lane 等属性提取场景、裁剪小图并赋标签，整套流程自动化运行，最终生成<b>超过 40 万张</b>带场景标签的训练小图，持续交付下游模型训练。标签不是凭图像猜测，而是由<b>类高精地图真值</b>经空间与时间匹配推导，判定口径可复现、可追溯。</p>
+      <p>同时建立<b>质检闭环</b>：按 <b>GB/T 2828.1-2012</b> 一般检验水平 Ⅱ 级抽检，以人眼解译原则逐类核对；重建效果差、无法判读的样本跳过不计，保证交付数据的准确性与一致性。</p>
+      <div class="outcomePoints" aria-label="成果要点">
+        <div class="outcomePoint"><div class="k">SCALE</div><div class="v">超过 40 万张训练小图</div></div>
+        <div class="outcomePoint"><div class="k">CROP</div><div class="v">15m 场景小图裁剪</div></div>
+        <div class="outcomePoint"><div class="k">QUALITY</div><div class="v">抽检质检闭环</div></div>
+      </div>
+    </div>
+  </div>
+ </div><!-- /panel-labeling -->
+
+ <div class="projPanel" id="panel-platform">
+  <div class="secHead"><span class="no">02</span><h2>视觉三维重建全流程自动化平台</h2></div>
+  <div class="projMeta">
+    <span class="chip">2025.02 – 2026.02</span>
+    <span class="chip">全国 300+ 城市</span>
+    <span class="chip">已上量产线</span>
+    <span class="chip">全流程自动化</span>
+  </div>
+  <p class="secSub"><b>把三维重建从单点任务，做成覆盖全国 300+ 城市的自动化产线。</b>平台串起完整生产链路：从路网更新任务创建，到数据匹配，到重建围栏与重建围栏组构建，再把数据发到产线上进行生产，最后对重建成果进行管理；围栏与围栏组的管理贯穿全程。平台目前已上量产线，实现了全国 300+ 城市的三维重建生产。</p>
+
+  <div class="platDemo">
+    <div class="platBar">
+      <div class="t">交互演示 · 平台控制台<span>reconstruction pipeline console · 合成示意</span></div>
+      <div class="platMetrics" aria-label="平台指标">
+        <div><div class="k">COVERAGE</div><div class="v">300+ 城市</div></div>
+        <div><div class="k">STAGES</div><div class="v">8 阶段</div></div>
+        <div><div class="k">STATUS</div><div class="v green">量产线运行中</div></div>
+      </div>
+    </div>
+    <div class="platBody">
+      <div class="platFlow" role="group" aria-label="平台流程阶段">
+        <button type="button" data-plat-stage="0" class="on"><span class="n">1</span>路网更新任务创建</button>
+        <button type="button" data-plat-stage="1"><span class="n">2</span>匹配任务</button>
+        <button type="button" data-plat-stage="2"><span class="n">3</span>重建围栏 / 围栏组</button>
+        <button type="button" data-plat-stage="3"><span class="n">4</span>产线生产</button>
+        <button type="button" data-plat-stage="4"><span class="n">5</span>重建成果管理</button>
+        <button type="button" data-plat-stage="5"><span class="n">6</span>围栏管理</button>
+        <button type="button" data-plat-stage="6"><span class="n">7</span>围栏组管理</button>
+        <button type="button" data-plat-stage="7"><span class="n">8</span>覆盖度更新</button>
+      </div>
+      <div class="platRight" style="min-width:0">
+      <div class="platMapWrap" id="platMapWrap">
+        <svg viewBox="0 0 640 360" preserveAspectRatio="none" role="img" aria-label="合成示意地图：深色底图上的道路网络与围栏网格">
+          <rect width="640" height="360" fill="#081019"/>
+          <g stroke="#16324a" stroke-width="10" fill="none" opacity=".8">
+            <path d="M-10 250 C140 210 300 240 650 150"/>
+            <path d="M90 -10 C130 120 110 260 170 370"/>
+            <path d="M330 -10 C310 110 380 230 360 370"/>
+            <path d="M-10 90 C180 70 420 110 650 60"/>
+            <path d="M520 -10 C500 130 560 250 540 370"/>
+          </g>
+          <g stroke="#2a4156" stroke-width="3" fill="none">
+            <path d="M-10 250 C140 210 300 240 650 150"/>
+            <path d="M90 -10 C130 120 110 260 170 370"/>
+            <path d="M330 -10 C310 110 380 230 360 370"/>
+            <path d="M-10 90 C180 70 420 110 650 60"/>
+            <path d="M520 -10 C500 130 560 250 540 370"/>
+            <path d="M-10 320 C200 300 430 330 650 290"/>
+            <path d="M220 -10 C240 120 210 250 260 370"/>
+          </g>
+          <g stroke="#1c2b3a" stroke-width="1.5" fill="none">
+            <path d="M0 160 H640 M0 40 H640 M160 0 V360 M440 0 V360"/>
+          </g>
+        </svg>
+        <span class="platMapTag">示例城市 · 围栏网格（Tile）· 合成示意</span>
+        <div class="fenceGrid" id="fenceGrid" aria-hidden="true"></div>
+      </div>
+
+      <!-- stage 6: fence management (synthetic admin page) -->
+      <div class="platAdmin" id="platAdmin6">
+        <div class="adminSide" aria-hidden="true">
+          <div class="grp">围栏管理平台</div>
+          <span class="mi on">围栏管理</span><span class="mi">围栏组管理</span><span class="mi">Dat 查看</span>
+          <div class="grp">重建流程管理</div>
+          <span class="mi">路网更新任务创建</span><span class="mi">匹配任务创建</span><span class="mi">重建围栏 / 组创建</span><span class="mi">重建任务创建</span><span class="mi">覆盖度更新</span><span class="mi">重建成果管理</span>
+        </div>
+        <div class="adminMain">
+          <div class="adminCrumb">首页 / 围栏管理平台 / <b>围栏管理</b> · 合成示意</div>
+          <div class="adminMapStrip"><div class="tagLab">示例城市 · 围栏分布（点行或「定位」高亮对应围栏）</div><div class="stripGrid" data-strip="fence"></div></div>
+          <div class="adminFilters">
+            <label>围栏 ID<input type="text" placeholder="如 FENCE-001" data-col="1"></label>
+            <label>地区<select data-col="2"><option value="">全部地区</option><option>示例城市</option></select></label>
+            <label>覆盖度<select data-col="3" data-cov-range="1"><option value="">全部覆盖度</option><option value="80:100">≥ 80%</option><option value="60:79">60% – 79%</option><option value="0:59">&lt; 60%</option></select></label>
+            <label>数据源<select data-col="4"><option value="">全部</option><option>数据源A</option><option>数据源B</option></select></label>
+            <label>状态<select data-col="5"><option value="">全部状态</option><option>已完成</option><option>生产中</option><option>待生产</option></select></label>
+            <button type="button" class="fbtn" data-admin-search>搜索</button>
+            <button type="button" class="fbtn ghost" data-admin-reset>重置</button>
+          </div>
+          <div class="adminTableWrap"><table class="adminTable" aria-label="围栏管理合成数据表">
+            <thead><tr><th>序号</th><th>围栏 ID</th><th>地区</th><th>覆盖度</th><th>数据源</th><th>状态</th><th>操作</th></tr></thead>
+            <tbody data-admin-rows="fence"></tbody>
+          </table></div>
+          <div class="adminPager"><span>共 6 条（合成）</span><span class="pg on">1</span><span class="pg">2</span><span class="pg">3</span><span>10 条/页</span></div>
+          <div class="adminHint" data-admin-hint>点任意一行或「定位」，上方地图条会高亮该围栏块。</div>
+        </div>
+      </div>
+
+      <!-- stage 7: fence-group management (synthetic admin page) -->
+      <div class="platAdmin" id="platAdmin7">
+        <div class="adminSide" aria-hidden="true">
+          <div class="grp">围栏管理平台</div>
+          <span class="mi">围栏管理</span><span class="mi on">围栏组管理</span><span class="mi">Dat 查看</span>
+          <div class="grp">重建流程管理</div>
+          <span class="mi">路网更新任务创建</span><span class="mi">匹配任务创建</span><span class="mi">重建围栏 / 组创建</span><span class="mi">重建任务创建</span><span class="mi">覆盖度更新</span><span class="mi">重建成果管理</span>
+        </div>
+        <div class="adminMain">
+          <div class="adminCrumb">首页 / 围栏管理平台 / <b>围栏组管理</b> · 合成示意</div>
+          <div class="adminMapStrip"><div class="tagLab">示例城市 · 围栏组分布（点行高亮该组包含的围栏）</div><div class="stripGrid" data-strip="group"></div></div>
+          <div class="adminFilters">
+            <label>围栏组 ID<input type="text" placeholder="如 GROUP-001" data-col="1"></label>
+            <label>创建时间<select data-col="6"><option value="">全部</option><option>近期创建</option></select></label>
+            <label>更新时间<select data-col="6"><option value="">全部</option><option>近期更新</option></select></label>
+            <label>Tag 分类<select data-col="4"><option value="">全部</option><option>路口组</option><option>Tile 组</option><option>单围栏</option></select></label>
+            <button type="button" class="fbtn" data-admin-search>搜索</button>
+            <button type="button" class="fbtn ghost" data-admin-reset>重置</button>
+          </div>
+          <div class="adminTableWrap"><table class="adminTable" aria-label="围栏组管理合成数据表">
+            <thead><tr><th>序号</th><th>围栏组 ID</th><th>包含围栏数</th><th>地区</th><th>Tag 分类</th><th>状态</th><th>更新</th><th>操作</th></tr></thead>
+            <tbody data-admin-rows="group"></tbody>
+          </table></div>
+          <div class="adminPager"><span>共 6 条（合成）</span><span class="pg on">1</span><span class="pg">2</span><span class="pg">3</span><span>10 条/页</span></div>
+          <div class="adminHint" data-admin-hint>点任意一行，上方地图条会高亮该围栏组包含的围栏。</div>
+        </div>
+      </div>
+
+      <!-- stage 8: coverage update (synthetic admin page) -->
+      <div class="platAdmin" id="platAdmin8">
+        <div class="adminSide" aria-hidden="true">
+          <div class="grp">围栏管理平台</div>
+          <span class="mi">围栏管理</span><span class="mi">围栏组管理</span><span class="mi">Dat 查看</span>
+          <div class="grp">重建流程管理</div>
+          <span class="mi">路网更新任务创建</span><span class="mi">匹配任务创建</span><span class="mi">重建围栏 / 组创建</span><span class="mi">重建任务创建</span><span class="mi on">覆盖度更新</span><span class="mi">重建成果管理</span>
+        </div>
+        <div class="adminMain">
+          <div class="adminCrumb">首页 / 重建流程管理 / <b>覆盖度更新</b> · 合成示意</div>
+          <div class="adminFilters">
+            <label>任务城市<select data-col="1"><option value="">城市选择</option><option>示例城市</option></select></label>
+            <label>围栏组状态<select data-col="4"><option value="">全部</option><option>已完成</option></select></label>
+            <label>路网版本<select data-col="2"><option value="">全部版本</option><option>示例版本</option></select></label>
+            <label>数据源<select data-col="5"><option value="">请选择</option><option>数据源A</option><option>数据源B</option></select></label>
+            <label>匹配切分状态<select data-col="6"><option value="">全部</option><option>等待中</option><option>已完成</option></select></label>
+            <label>覆盖度分析状态<select data-col="7"><option value="">全部</option><option>等待中</option><option>已完成</option></select></label>
+            <button type="button" class="fbtn" data-admin-search>搜索</button>
+            <button type="button" class="fbtn ghost" data-admin-reset>重置</button>
+          </div>
+          <div class="adminTableWrap"><table class="adminTable" aria-label="覆盖度更新合成数据表">
+            <thead><tr><th>序号</th><th>城市名称</th><th>路网版本</th><th>任务 ID</th><th>围栏组状态</th><th>数据源</th><th>匹配切分</th><th>覆盖度分析</th><th>操作</th></tr></thead>
+            <tbody data-admin-rows="coverage"></tbody>
+          </table></div>
+          <div class="adminPager"><span>共 4 条（合成）</span><span class="pg on">1</span><span>10 条/页</span></div>
+          <div class="adminHint" data-admin-hint>点某行「更新覆盖度」，观察匹配切分与覆盖度分析状态推进；完成后再点一次可重置该行。</div>
+        </div>
+      </div>
+      </div><!-- /platRight -->
+    </div>
+    <div class="platLegend" id="platLegend" aria-label="围栏状态图例">
+      <span><i style="border-color:rgba(147,167,181,.7);border-style:dashed"></i>待处理</span>
+      <span><i style="border-color:#fbbf24;background:rgba(251,191,36,.25)"></i>匹配中</span>
+      <span><i style="border-color:#c084fc;background:rgba(192,132,252,.28)"></i>已成组</span>
+      <span><i style="border-color:#38bdf8;background:rgba(56,189,248,.32)"></i>生产中</span>
+      <span><i style="border-color:#a3e635;background:rgba(163,230,53,.3)"></i>已完成</span>
+    </div>
+    <div class="platStageDesc" id="platStageDesc" role="status"></div>
+    <div class="platTableWrap" id="platTableWrap">
+      <div class="platTableHead">围栏组管理<span class="mono">fence groups · 合成数据 · 示例城市</span></div>
+      <div class="platRows" id="platRows">
+        <div class="platRow head" aria-hidden="true"><span>围栏组</span><span>地区</span><span>覆盖度</span><span>状态</span><span>更新时间</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pipe" aria-label="平台全流程">
+    <div class="step"><div class="idx">S1</div><div class="name">路网更新任务创建</div><div class="en">road-network update task</div></div>
+    <div class="step"><div class="idx">S2</div><div class="name">匹配</div><div class="en">matching</div></div>
+    <div class="step"><div class="idx">S3</div><div class="name">重建围栏 / 围栏组</div><div class="en">fence / fence group</div></div>
+    <div class="step"><div class="idx">S4</div><div class="name">产线生产</div><div class="en">production line</div></div>
+    <div class="step"><div class="idx">S5</div><div class="name">重建成果管理</div><div class="en">result management</div></div>
+    <div class="step"><div class="idx">S6</div><div class="name">围栏管理</div><div class="en">fence management</div></div>
+    <div class="step"><div class="idx">S7</div><div class="name">围栏组管理</div><div class="en">fence-group management</div></div>
+    <div class="step"><div class="idx">S8</div><div class="name">覆盖度更新</div><div class="en">coverage update</div></div>
+  </div>
+
+  <div class="taxGrid" aria-label="核心模块">
+    <div class="taxBox modBox"><div class="k">MODULE 01</div><div class="mt">围栏与围栏组管理</div><p>围栏与围栏组的分页、筛选与编辑；按路口、Tile、单围栏等维度分组；覆盖度阈值按数据源配置，围栏组使用全局唯一编码。</p></div>
+    <div class="taxBox modBox"><div class="k">MODULE 02</div><div class="mt">任务与调度</div><p>任务构建入库，以 batch 批次追踪生产进度；工作流版本化管理，支持定时触发，任务状态实时追踪。</p></div>
+    <div class="taxBox modBox"><div class="k">MODULE 03</div><div class="mt">三维重建预处理产线</div><p>路网解析 → 路网更新 → 切分 → 围栏生成 → 围栏组生成，全链路提供自动化接口，减少人工串联。</p></div>
+    <div class="taxBox modBox"><div class="k">MODULE 04</div><div class="mt">制图与重建生产</div><p>按城市、围栏、围栏组、Tile 多种粒度触发生产；一次制图与二次制图共用同一套流程。</p></div>
+    <div class="taxBox modBox"><div class="k">MODULE 05</div><div class="mt">轨迹与重定位数据服务</div><p>轨迹数据包自动同步到对象存储；重定位数据动态解析并增量入库，支撑重建生产的数据供给。</p></div>
+    <div class="taxBox modBox"><div class="k">MODULE 06</div><div class="mt">平台化能力</div><p>采集热力图与物化视图支撑覆盖分析；微服务框架承载各模块，自动化更新监听让路网变化及时进入生产。</p></div>
+  </div>
+
+  <div class="entities">
+    <span class="lab">核心实体</span>
+    <span class="chip">road_network_task</span><span class="chip">match_task</span><span class="chip">fence（围栏）</span>
+    <span class="chip">fence_group（围栏组）</span><span class="chip">tile</span><span class="chip">batch（批次）</span>
+    <span class="chip">workflow_version</span><span class="chip">reconstruction_result</span>
+  </div>
+
+  <div class="caseGrid">
+    <div class="panelBox">
+      <h3>解决的问题</h3>
+      <p>三维重建的生产链路很长：路网更新、数据匹配、围栏与围栏组构建、产线生产、成果管理，环节多、依赖多。靠人工在各环节之间串联，无法支撑全国多城市、多版本持续生产——任务容易漏、状态看不清、版本对不齐。</p>
+      <p>平台把这条链路全流程自动化并统一管理：任务创建后自动进入匹配与围栏构建，围栏成组后发送到产线生产，成果回流统一管理；围栏与围栏组的管理贯穿全程，每一步的状态都可追踪。</p>
+      <div class="flow">路网更新任务创建 → 匹配 → 重建围栏 / 围栏组 → 数据发送产线生产 → 重建成果管理 → 围栏管理 → 围栏组管理 → 覆盖度更新</div>
+      <div class="tags"><span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">微服务</span><span class="tag">对象存储</span><span class="tag">定时调度</span><span class="tag g">空间数据处理</span></div>
+    </div>
+    <div class="panelBox">
+      <h3>我的工作</h3>
+      <ul>
+        <li>2025 年 2 月到 2026 年 2 月，负责平台后端与全流程设计。</li>
+        <li>围栏 / 围栏组管理与任务调度模块：分组规则、覆盖度阈值、批次追踪与状态管理。</li>
+        <li>三维重建预处理产线的自动化接口：路网解析、更新、切分到围栏与围栏组生成。</li>
+        <li>生产触发与状态管理：按城市 / 围栏 / 围栏组 / Tile 触发，一次与二次制图共用流程。</li>
+        <li>数据同步与增量入库服务：轨迹数据包同步对象存储、重定位数据解析与增量入库。</li>
+        <li>多轮版本迭代并上线，平台最终进入量产线持续运行。</li>
+      </ul>
+    </div>
+    <div class="panelBox outcomeBox">
+      <h3>项目成果<span class="en">outcome</span></h3>
+      <p>平台已<b>上量产线</b>，实现<b>全国 300+ 城市</b>的三维重建生产：从路网更新任务创建、匹配、重建围栏与围栏组，到数据发送产线生产、重建成果管理，形成全流程自动化闭环，不再靠人工逐环节串联。</p>
+      <p>在多城市、多版本、多数据源并行生产的条件下，靠<b>覆盖度阈值、批次与工作流版本化、状态实时追踪</b>保证生产可控、可追溯——平台从一个生产工具，变成了三维重建产线的基础设施。</p>
+      <div class="outcomePoints" aria-label="成果要点">
+        <div class="outcomePoint"><div class="k">COVERAGE</div><div class="v">全国 300+ 城市覆盖</div></div>
+        <div class="outcomePoint"><div class="k">PRODUCTION</div><div class="v">已上量产线</div></div>
+        <div class="outcomePoint"><div class="k">PIPELINE</div><div class="v">全流程自动化闭环</div></div>
+      </div>
+    </div>
+  </div>
+ </div><!-- /panel-platform -->
+
+ <div class="projPanel" id="panel-traffic">
+  <div class="secHead"><span class="no">02</span><h2>红绿灯编辑平台 - 复杂路口信号灯与进出点绑定数据生产</h2></div>
+  <div class="projMeta">
+    <span class="chip">2026.05 – 2026.12</span>
+    <span class="chip">已上线量产环境</span>
+    <span class="chip">下游已在使用</span>
+    <span class="chip">复杂路口灯控绑定</span>
+  </div>
+  <p class="secSub"><b>让车在复杂路口知道每个方向该看哪盏灯。</b>Y 型交错、多车道多灯控这类复杂路口，感知很容易把红绿灯匹配错，引发误判闯红灯、异常制动。本平台把<b>红绿灯坐标与路口进入 / 退出点做绑定关联</b>：数据来自人工导入，或车端 ADR 流程——驾驶员开车到有红绿灯的位置打一个点，并给出该点的 dat 包（轨迹行驶路线）；我根据打点与 dat 包提取该位置的<b>轻图</b>，再基于打点召回全部相关 dat 包（复用三维重建的 dat 包），预处理成可编辑任务，作业员在前视视频与 BEV 地图同步的界面里逐盏确认绑定，最终质检发布给下游使用。</p>
+
+  <div class="trafDemo">
+    <div class="platBar">
+      <div class="t">交互演示 · 红绿灯编辑界面<span>traffic-light binding editor · 合成示意</span></div>
+      <div class="platMetrics" aria-label="平台状态">
+        <div><div class="k">SOURCE</div><div class="v">导入 / ADR / DTS</div></div>
+        <div><div class="k">STATUS</div><div class="v green">量产环境运行中</div></div>
+      </div>
+    </div>
+    <div class="trafBody">
+      <div class="trafSide">
+        <h4>路口信息<span class="en">规控 · 合成</span></h4>
+        <p class="sub">示例路口（合成）<br>路口进入点【车道数：3】</p>
+        <div class="dirBtns" role="group" aria-label="路口进入点方向">
+          <button type="button" data-traf-dir="0" class="on" aria-pressed="true">出1-右转<span class="ck" aria-hidden="true">✓</span></button>
+          <button type="button" data-traf-dir="1" aria-pressed="false">出2-直行<span class="ck" aria-hidden="true">✓</span></button>
+          <button type="button" data-traf-dir="2" aria-pressed="false">出3-左掉头<span class="ck" aria-hidden="true">✓</span></button>
+        </div>
+        <div class="datHead">DAT 列表 <span class="mono" id="trafDatMeta">进入点 ENTRY-01 · 退出点 EXIT-01</span></div>
+        <div class="datList" role="group" aria-label="DAT 包列表（合成编号）">
+          <button type="button" class="datItem" data-traf-dat="DAT-SYN-001" data-traf-src="导入">DAT-SYN-001<span class="srcBadge">导入</span></button>
+          <button type="button" class="datItem on" data-traf-dat="DAT-SYN-002" data-traf-src="ADR" aria-pressed="true">DAT-SYN-002<span class="adrBadge">ADR</span></button>
+          <button type="button" class="datItem" data-traf-dat="DAT-SYN-003" data-traf-src="DTS">DAT-SYN-003<span class="srcBadge">DTS</span></button>
+          <button type="button" class="datItem" data-traf-dat="DAT-SYN-004" data-traf-src="ADR">DAT-SYN-004<span class="adrBadge">ADR</span></button>
+        </div>
+        <p class="trafSideHint" id="trafDatHint">已选 <b>DAT-SYN-002</b>（ADR 打点）：轨迹与前视画面时空同步，拖动时间轴可逐帧核对灯组。</p>
+      </div>
+
+      <div class="trafView">
+        <div class="viewHead">前视画面<span class="mono">cam_front · 合成示意，非真实视频</span><span class="frameChip" id="trafFrameChip">FRAME 17.0s / 45s</span></div>
+        <svg viewBox="0 0 480 300" role="img" aria-label="合成前视路口示意：三车道进入点、斑马线、导向箭头牌与左中右三组信号灯">
+          <rect width="480" height="300" fill="#101d29"/>
+          <g fill="#162635">
+            <rect x="18" y="58" width="54" height="112"/><rect x="84" y="36" width="44" height="134"/>
+            <rect x="352" y="42" width="58" height="128"/><rect x="420" y="68" width="44" height="102"/>
+          </g>
+          <g fill="#2ee6c8" opacity=".35">
+            <rect x="30" y="74" width="8" height="6"/><rect x="48" y="92" width="8" height="6"/><rect x="96" y="58" width="8" height="6"/>
+            <rect x="366" y="64" width="8" height="6"/><rect x="388" y="88" width="8" height="6"/><rect x="434" y="86" width="8" height="6"/>
+          </g>
+          <g fill="#14532d">
+            <circle cx="52" cy="176" r="26"/><circle cx="118" cy="162" r="20"/>
+            <circle cx="428" cy="176" r="26"/><circle cx="366" cy="160" r="19"/>
+          </g>
+          <polygon points="0,300 148,168 332,168 480,300" fill="#1a2531"/>
+          <polygon points="0,300 148,168 168,168 60,300" fill="#22303f"/>
+          <polygon points="480,300 332,168 312,168 420,300" fill="#22303f"/>
+          <g stroke="#e5edf2" stroke-width="3" stroke-dasharray="14 12" opacity=".8">
+            <path d="M186 300 L228 172"/><path d="M294 300 L252 172"/>
+          </g>
+          <g fill="#e5edf2" opacity=".85">
+            <polygon points="118,238 146,238 160,212 138,212"/><polygon points="160,238 188,238 196,212 174,212"/>
+            <polygon points="202,238 230,238 232,212 210,212"/><polygon points="244,238 272,238 268,212 246,212"/>
+            <polygon points="286,238 314,238 304,212 282,212"/><polygon points="328,238 356,238 340,212 318,212"/>
+          </g>
+          <polygon points="150,254 330,254 338,262 142,262" fill="#ffffff"/>
+          <g>
+            <rect x="214" y="178" width="52" height="30" rx="7" fill="#334155"/>
+            <rect x="224" y="166" width="32" height="16" rx="5" fill="#475569"/>
+            <circle cx="222" cy="198" r="3.5" fill="#f43f5e"/><circle cx="258" cy="198" r="3.5" fill="#f43f5e"/>
+            <rect x="298" y="188" width="44" height="26" rx="6" fill="#2b3a4a"/>
+            <rect x="307" y="178" width="26" height="13" rx="4" fill="#3d5269"/>
+            <circle cx="305" cy="205" r="3" fill="#f43f5e"/><circle cx="335" cy="205" r="3" fill="#f43f5e"/>
+          </g>
+          <rect x="175" y="10" width="130" height="46" rx="8" fill="rgba(7,13,20,.92)" stroke="#2a4156"/>
+          <g class="signArrow" data-front-arrow="2"><path d="M202 48 V34 a8 8 0 0 1 16 0 V42"/><path d="M211 36 L218 46 L225 36"/></g>
+          <g class="signArrow" data-front-arrow="1"><path d="M240 48 V26"/><path d="M232 34 L240 24 L248 34"/></g>
+          <g class="signArrow" data-front-arrow="0"><path d="M272 48 V36 Q272 27 281 27 H290"/><path d="M283 20 L293 27 L283 34"/></g>
+          <g class="frontLight" data-front-light="2" data-state="dim" transform="translate(102,86)">
+            <line x1="0" y1="28" x2="0" y2="112" stroke="#475569" stroke-width="5"/>
+            <rect class="halo" x="-20" y="-42" width="40" height="76" rx="10"/>
+            <rect x="-13" y="-36" width="26" height="64" rx="6" fill="#0b1118" stroke="#334155"/>
+            <circle class="lampR" cy="-21" r="7.5"/><circle class="lampY" cy="0" r="7.5"/><circle class="lampG" cy="21" r="7.5"/>
+            <text y="130" text-anchor="middle" fill="#93a7b5" font-size="12">左掉头灯组</text>
+          </g>
+          <g class="frontLight" data-front-light="1" data-state="dim" transform="translate(258,92) scale(.88)">
+            <line x1="0" y1="28" x2="0" y2="112" stroke="#475569" stroke-width="5"/>
+            <rect class="halo" x="-20" y="-42" width="40" height="76" rx="10"/>
+            <rect x="-13" y="-36" width="26" height="64" rx="6" fill="#0b1118" stroke="#334155"/>
+            <circle class="lampR" cy="-21" r="7.5"/><circle class="lampY" cy="0" r="7.5"/><circle class="lampG" cy="21" r="7.5"/>
+            <text y="130" text-anchor="middle" fill="#93a7b5" font-size="12">直行灯组</text>
+          </g>
+          <g class="frontLight" data-front-light="0" data-state="red" transform="translate(386,86)">
+            <line x1="0" y1="28" x2="0" y2="112" stroke="#475569" stroke-width="5"/>
+            <rect class="halo" x="-20" y="-42" width="40" height="76" rx="10"/>
+            <rect x="-13" y="-36" width="26" height="64" rx="6" fill="#0b1118" stroke="#334155"/>
+            <circle class="lampR" cy="-21" r="7.5"/><circle class="lampY" cy="0" r="7.5"/><circle class="lampG" cy="21" r="7.5"/>
+            <text y="130" text-anchor="middle" fill="#93a7b5" font-size="12">右转灯组</text>
+          </g>
+        </svg>
+        <div class="trafCtl">
+          <button type="button" class="playBtn" id="trafPlay" aria-label="播放或暂停时间轴">播放</button>
+          <input id="trafSlider" type="range" min="0" max="45" step="0.1" value="17" aria-label="视频与轨迹同步时间轴（秒）">
+          <span class="timeLab"><b id="trafTime">17.0</b> / 45 s</span>
+        </div>
+      </div>
+
+      <div class="trafView">
+        <div class="viewHead">BEV 地图<span class="mono">轻图 link · 进出点 · 轨迹 · 灯组</span><span class="frameChip" id="trafLampChip">当前帧：红灯</span></div>
+        <svg viewBox="0 0 480 320" role="img" aria-label="合成 BEV 路口地图：进入点在南侧，三条方向轨迹分别通向右转、直行与左掉头退出点，灯组标记在路口远端">
+          <rect width="480" height="320" fill="#08131f"/>
+          <g fill="#0d1b29">
+            <rect x="0" y="0" width="190" height="85"/><rect x="290" y="0" width="190" height="85"/>
+            <rect x="0" y="175" width="190" height="145"/><rect x="290" y="175" width="190" height="145"/>
+          </g>
+          <rect x="190" y="0" width="100" height="320" fill="#122334"/>
+          <rect x="0" y="85" width="480" height="90" fill="#122334"/>
+          <g stroke="#2563eb" stroke-width="2" opacity=".5" fill="none">
+            <path d="M214 320 V0"/><path d="M266 320 V0"/>
+            <path d="M0 114 H480"/><path d="M0 156 H480"/>
+            <path d="M252 175 Q252 128 205 128 H0"/><path d="M228 85 Q228 142 275 142 H480"/>
+          </g>
+          <g stroke="#93a7b5" stroke-width="1.4" stroke-dasharray="7 6" opacity=".55" fill="none">
+            <path d="M207 320 V175 M207 85 V0"/><path d="M221 320 V175 M221 85 V0"/>
+            <path d="M259 320 V175 M259 85 V0"/><path d="M273 320 V175 M273 85 V0"/>
+            <path d="M0 107 H190 M290 107 H480"/><path d="M0 121 H190 M290 121 H480"/>
+            <path d="M0 149 H190 M290 149 H480"/><path d="M0 163 H190 M290 163 H480"/>
+          </g>
+          <g stroke="#fbbf24" stroke-width="2" opacity=".7">
+            <path d="M240 320 V175"/><path d="M240 85 V0"/>
+            <path d="M0 135 H190"/><path d="M290 135 H480"/>
+          </g>
+          <g fill="#e5edf2" opacity=".75">
+            <rect x="196" y="180" width="10" height="12"/><rect x="214" y="180" width="10" height="12"/><rect x="232" y="180" width="10" height="12"/><rect x="250" y="180" width="10" height="12"/><rect x="268" y="180" width="10" height="12"/>
+            <rect x="196" y="68" width="10" height="12"/><rect x="214" y="68" width="10" height="12"/><rect x="232" y="68" width="10" height="12"/><rect x="250" y="68" width="10" height="12"/><rect x="268" y="68" width="10" height="12"/>
+          </g>
+          <path class="bevPath on" data-bev-path="0" d="M280 306 V196 Q280 156 320 156 H462"/>
+          <path class="bevPath" data-bev-path="1" d="M266 306 V16"/>
+          <path class="bevPath" data-bev-path="2" d="M252 306 V146 C252 104 228 104 228 146 V282"/>
+          <g class="bevLight on" data-bev-light="0" transform="translate(308,196)">
+            <circle class="halo" r="17"/>
+            <rect x="-7" y="-13" width="14" height="26" rx="3" fill="#0b1118" stroke="#5f7484"/>
+            <circle cy="-8" r="3" fill="#f43f5e"/><circle cy="0" r="3" fill="#3a2f14"/><circle cy="8" r="3" fill="#14301f"/>
+          </g>
+          <g class="bevLight" data-bev-light="1" transform="translate(308,64)">
+            <circle class="halo" r="17"/>
+            <rect x="-7" y="-13" width="14" height="26" rx="3" fill="#0b1118" stroke="#5f7484"/>
+            <circle cy="-8" r="3" fill="#7f1d2d"/><circle cy="0" r="3" fill="#3a2f14"/><circle cy="8" r="3" fill="#14301f"/>
+          </g>
+          <g class="bevLight" data-bev-light="2" transform="translate(172,64)">
+            <circle class="halo" r="17"/>
+            <rect x="-7" y="-13" width="14" height="26" rx="3" fill="#0b1118" stroke="#5f7484"/>
+            <circle cy="-8" r="3" fill="#7f1d2d"/><circle cy="0" r="3" fill="#3a2f14"/><circle cy="8" r="3" fill="#14301f"/>
+          </g>
+          <g class="bevExit on" data-bev-exit="0"><circle cx="448" cy="156" r="7"/><text x="438" y="142" text-anchor="end">出1·右转</text></g>
+          <g class="bevExit" data-bev-exit="1"><circle cx="266" cy="16" r="7"/><text x="280" y="20">出2·直行</text></g>
+          <g class="bevExit" data-bev-exit="2"><circle cx="228" cy="282" r="7"/><text x="214" y="286" text-anchor="end">出3·左掉头</text></g>
+          <circle cx="266" cy="306" r="6" fill="#2ee6c8" stroke="#08131f" stroke-width="2"/>
+          <text x="294" y="310" fill="#2ee6c8" font-size="12">进入点</text>
+          <rect x="28" y="16" width="118" height="46" rx="8" fill="rgba(7,13,20,.92)" stroke="#2a4156"/>
+          <g class="signArrow" data-bev-arrow="2"><path d="M50 54 V40 a7 7 0 0 1 14 0 V48"/><path d="M57 42 L64 51 L71 42"/></g>
+          <g class="signArrow" data-bev-arrow="1"><path d="M87 54 V32"/><path d="M80 40 L87 30 L94 40"/></g>
+          <g class="signArrow" data-bev-arrow="0"><path d="M114 54 V42 Q114 34 122 34 H130"/><path d="M124 27 L133 34 L124 41"/></g>
+          <g id="bevEgo">
+            <rect x="-8" y="-13" width="16" height="26" rx="5" fill="#e8f1f5" stroke="#2ee6c8" stroke-width="1.6"/>
+            <rect x="-6" y="-9" width="12" height="7" rx="2" fill="#38bdf8"/>
+            <rect x="-6" y="5" width="12" height="5" rx="2" fill="#94a3b8"/>
+          </g>
+        </svg>
+        <div class="platLegend" style="padding:12px 2px 0;border-top:none;background:transparent" aria-label="BEV 图例">
+          <span><i style="border-color:#2563eb;background:transparent;height:3px;border-radius:2px"></i>轻图 link</span>
+          <span><i style="border-color:#2ee6c8;background:rgba(46,230,200,.35)"></i>当前方向轨迹</span>
+          <span><i style="border-color:#fbbf24;background:rgba(251,191,36,.25)"></i>退出点 / 灯组</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="trafTableWrap">
+      <div class="trafTableHead">
+        <span id="trafTableTitle">出1：[EXIT-01] 红绿灯（入库）</span><span class="mono" id="trafTableCount">2 处 · 合成数据</span>
+        <div class="dirSummary" aria-label="当前方向作业信息">
+          <span>方向 <b id="trafSumDir">右转</b></span>
+          <span>是否修路 <b>否</b></span>
+          <span>灯序排列 <b>从左到右</b></span>
+          <span>作业结果 <b>正常</b></span>
+        </div>
+      </div>
+      <div class="trafRows" id="trafRows" aria-label="当前方向绑定的红绿灯列表（合成数据）">
+        <div class="trafRow head" aria-hidden="true"><span>灯组编号</span><span>灯型</span><span>灯组类型</span><span>灯序</span><span>方位</span><span>状态</span><span>控制车道</span></div>
+      </div>
+    </div>
+    <div class="trafDesc" id="trafDesc" role="status"></div>
+  </div>
+
+  <div class="pipe" aria-label="项目处理流水线">
+    <div class="step"><div class="idx">S1</div><div class="name">数据接入</div><div class="en">人工导入 / 车端 ADR 打点 / DTS</div></div>
+    <div class="step"><div class="idx">S2</div><div class="name">打点匹配路口</div><div class="en">200m 内路口 / 交换区匹配</div></div>
+    <div class="step"><div class="idx">S3</div><div class="name">轻图提取与 dat 召回</div><div class="en">打点 + dat 提取轻图 · 召回全部 dat 包</div></div>
+    <div class="step"><div class="idx">S4</div><div class="name">进出点对组织</div><div class="en">进入-退出点对 · 左转/直行/右转/掉头</div></div>
+    <div class="step"><div class="idx">S5</div><div class="name">版本差分增量任务</div><div class="en">轻图差分 · 只重编变化部分</div></div>
+    <div class="step"><div class="idx">S6</div><div class="name">编辑绑定</div><div class="en">视频 / BEV / 轨迹同步选帧确认</div></div>
+    <div class="step"><div class="idx">S7</div><div class="name">质检与发布</div><div class="en">规则质检 + 人工质检 → 预生产 → 发布</div></div>
+  </div>
+
+  <div class="taxGrid" aria-label="核心模块">
+    <div class="taxBox modBox"><div class="k">MODULE 01</div><div class="mt">预处理与增量任务</div><p>打点匹配 200m 范围内的路口 / 交换区，组织进入点-退出点对与方向；轻图版本差分生成增量任务——地图无变化不生成、进入点变化只重编该进入点、退出点变化重编关联进入点、数据更新只重编该方向，其余继承已发布数据；简单无歧义路口直接过滤，不进人工作业。</p></div>
+    <div class="taxBox modBox"><div class="k">MODULE 02</div><div class="mt">编辑作业</div><p>前视视频、BEV 地图与轨迹时空同步；选一帧自动填充该方向的红绿灯列表，逐盏确认灯型、灯序、控制车道、方位与灯组类型；作业结果支持保存、无法判断、简单场景与数据异常等状态流转。</p></div>
+    <div class="taxBox modBox"><div class="k">MODULE 03</div><div class="mt">质检、发布与数据管理</div><p>自动规则质检 + 人工质检双重把关，通过后进入预生产测试，再正式发布；发布数据统一管理，并维护试验车白名单，控制新数据的上车验证范围。</p></div>
+  </div>
+
+  <div class="entities">
+    <span class="lab">核心实体</span>
+    <span class="chip">entry_point（进入点）</span><span class="chip">exit_point（退出点）</span><span class="chip">direction（方向）</span>
+    <span class="chip">traffic_light（红绿灯）</span><span class="chip">light_group（灯组）</span><span class="chip">dat_package</span>
+    <span class="chip">light_map（轻图）</span><span class="chip">publish_data（发布数据）</span><span class="chip">whitelist（试验车白名单）</span>
+  </div>
+
+  <div class="caseGrid">
+    <div class="panelBox">
+      <h3>解决的问题</h3>
+      <p>复杂路口里红绿灯很多、方向交错：Y 型交错、多车道多灯控时，感知只看画面很容易把灯匹配错——该看的灯没看、不该看的灯误判，轻则异常制动，重则误判闯红灯。光有灯的坐标不够，必须知道<b>哪个进入方向、走哪条退出路线时，该看哪几盏灯</b>。</p>
+      <p>平台把这件事做成数据生产：车端 ADR 打点或人工导入给出路口位置与轨迹 dat 包，系统提取轻图、召回相关 dat 包，预处理组织成进出点对与方向任务；作业员在同步的视频与 BEV 界面里把灯逐盏绑定到方向上，质检发布后下游直接消费绑定结果。</p>
+      <div class="flow">人工导入 / ADR 打点 / DTS → 200m 匹配路口 → 轻图提取 + dat 召回 → 进出点对与方向 → 版本差分增量任务 → 编辑绑定 → 质检 → 预生产 → 发布</div>
+      <div class="tags"><span class="tag">FastAPI</span><span class="tag">Celery / Redis</span><span class="tag">PostgreSQL / PostGIS</span><span class="tag">HMM 地图匹配</span><span class="tag">Docker</span><span class="tag g">Python</span></div>
+    </div>
+    <div class="panelBox">
+      <h3>我的工作</h3>
+      <ul>
+        <li>2026 年 5 月到 2026 年 12 月，负责平台的预处理流水线、任务调度与后端数据流转。</li>
+        <li>数据接入与打点匹配：人工导入、车端 ADR 打点与 DTS 三种来源统一接入，打点匹配 200m 范围内的路口 / 交换区。</li>
+        <li>轻图提取与 dat 召回：根据打点与 dat 包提取该位置轻图，基于打点召回全部相关 dat 包（复用三维重建 dat 包）。</li>
+        <li>进出点对组织与任务生成：按左转 / 直行 / 右转 / 掉头组织方向任务，简单无歧义路口过滤。</li>
+        <li>轻图版本差分增量任务：只重编变化的进入点 / 方向，其余数据继承已发布结果，避免全量重编。</li>
+        <li>编辑平台后端与数据流转：任务调度、绑定结果存储、质检与发布状态流转，支撑平台上线量产环境。</li>
+      </ul>
+    </div>
+    <div class="panelBox outcomeBox">
+      <h3>项目成果<span class="en">outcome</span></h3>
+      <p>平台已<b>上线量产环境</b>，<b>下游已经有人在使用</b>绑定数据：复杂路口的红绿灯不再是孤立的坐标点，而是与进入 / 退出点、行驶方向明确绑定的灯控数据，车在每个方向上都知道该看哪盏灯。</p>
+      <p>从 ADR 打点、轻图提取、dat 召回到增量任务与编辑质检，整条链路把「复杂路口灯控绑定」做成了可持续生产的数据流水线——地图变化时只重编变化部分，新路口随打点持续进入生产，绑定结果经质检与预生产验证后稳定发布。</p>
+      <div class="outcomePoints" aria-label="成果要点">
+        <div class="outcomePoint"><div class="k">PRODUCTION</div><div class="v">已上线量产环境</div></div>
+        <div class="outcomePoint"><div class="k">DOWNSTREAM</div><div class="v">下游已在使用</div></div>
+        <div class="outcomePoint"><div class="k">BINDING</div><div class="v">复杂路口灯控绑定</div></div>
+      </div>
+    </div>
+  </div>
+ </div><!-- /panel-traffic -->
+
+ <div class="projPanel" id="panel-robotaxi">
+  <div class="secHead"><span class="no">02</span><h2>L4 Robotaxi 导航 - 停车场到停车场的全程路线下发与车辆绑定</h2></div>
+  <div class="projMeta">
+    <span class="chip">2026.10 – 至今</span>
+    <span class="chip">已跑通实车</span>
+    <span class="chip">停车场到停车场</span>
+    <span class="chip">持续对接下游</span>
+  </div>
+  <p class="secSub"><b>一辆车从园区 A 停车场到金融城 B 停车场，全程导航不断档。</b>停车场内部没有公开道路的导航覆盖，用<b>自研导航</b>；出了停车场，公开道路接<b>公开道路导航服务</b>；到了终点停车场，再切回自研导航。多段路线在后端拼成一条完整的组合路线，衔接处去重合并，车端拿到的始终是同一条路线。我负责这套系统的<b>整套后端</b>：路线下发、车辆管理、路线绑定与路线规划。</p>
+
+  <div class="naviDemo">
+    <div class="platBar">
+      <div class="t">交互演示 · 停车场到停车场全程导航<span>parking-to-parking navigation · 合成示意</span></div>
+      <div class="platMetrics" aria-label="项目状态">
+        <div><div class="k">ROUTE</div><div class="v">园区 A → 金融城 B</div></div>
+        <div><div class="k">STATUS</div><div class="v green">已跑通实车</div></div>
+      </div>
+    </div>
+    <div class="naviBody">
+      <div class="naviMap">
+        <div class="viewHead">全程路线<span class="mono">自研导航 + 公开道路导航服务 · 多段合并</span><span class="frameChip" id="naviSegChip">SEGMENT 1 / 3</span></div>
+        <svg viewBox="0 0 640 420" role="img" aria-label="合成路线示意：车辆从园区 A 停车场出发，停车场内为自研导航段，公开道路为第三方导航段，进入金融城 B 停车场后切回自研导航">
+          <rect width="640" height="420" fill="#08131f"/>
+          <g fill="#0d1b29">
+            <rect x="24" y="24" width="150" height="96" rx="8"/><rect x="220" y="24" width="180" height="80" rx="8"/>
+            <rect x="240" y="318" width="170" height="78" rx="8"/><rect x="452" y="238" width="164" height="158" rx="8"/>
+          </g>
+          <!-- parking lots -->
+          <rect x="24" y="262" width="176" height="132" rx="10" fill="#0e1e2e" stroke="#2a4156"/>
+          <rect x="448" y="24" width="168" height="140" rx="10" fill="#0e1e2e" stroke="#2a4156"/>
+          <g stroke="#2a4156" stroke-width="1.6">
+            <path d="M44 262 V300 M74 262 V300 M104 262 V300 M44 394 V372 M74 394 V372 M104 394 V372 M164 394 V372"/>
+            <path d="M472 24 V58 M502 24 V58 M532 24 V58 M562 24 V58 M592 24 V58 M472 164 V140 M592 164 V140"/>
+          </g>
+          <text x="38" y="288" fill="#e8f1f5" font-size="14" font-weight="700">园区 A 停车场</text>
+          <text x="462" y="86" fill="#e8f1f5" font-size="14" font-weight="700">金融城 B 停车场</text>
+          <!-- road beds -->
+          <path d="M66 356 H132 V302 H200" fill="none" stroke="#16283a" stroke-width="20" stroke-linejoin="round"/>
+          <path d="M200 302 C285 302 305 205 375 178 C415 163 430 148 448 132" fill="none" stroke="#16283a" stroke-width="30" stroke-linecap="round"/>
+          <path d="M448 132 H520 V72 H566" fill="none" stroke="#16283a" stroke-width="20" stroke-linejoin="round"/>
+          <path d="M200 302 C285 302 305 205 375 178 C415 163 430 148 448 132" fill="none" stroke="#5f7484" stroke-width="1.6" stroke-dasharray="9 8" opacity=".6"/>
+          <!-- route segments -->
+          <path class="naviSeg self on" id="naviSeg0" d="M66 356 H132 V302 H200"/>
+          <path class="naviSeg pub" id="naviSeg1" d="M200 302 C285 302 305 205 375 178 C415 163 430 148 448 132"/>
+          <path class="naviSeg self" id="naviSeg2" d="M448 132 H520 V72 H566"/>
+          <path id="naviRoutePath" d="M66 356 H132 V302 H200 C285 302 305 205 375 178 C415 163 430 148 448 132 H520 V72 H566" fill="none" stroke="none"/>
+          <!-- gates / handover points -->
+          <circle cx="200" cy="302" r="7" fill="#0b1118" stroke="#fbbf24" stroke-width="2.5"/>
+          <circle cx="448" cy="132" r="7" fill="#0b1118" stroke="#fbbf24" stroke-width="2.5"/>
+          <text class="gateLab" x="200" y="338" text-anchor="middle">衔接点 ① 出场切换</text>
+          <text class="gateLab" x="448" y="108" text-anchor="middle">衔接点 ② 入场切换</text>
+          <!-- segment labels -->
+          <text class="segLab on" id="naviLab0" x="66" y="384" text-anchor="middle">自研导航</text>
+          <text class="segLab" id="naviLab1" x="292" y="252" text-anchor="middle">公开道路导航服务</text>
+          <text class="segLab" id="naviLab2" x="552" y="116" text-anchor="middle">自研导航</text>
+          <!-- start / end -->
+          <circle cx="66" cy="356" r="6" fill="#2ee6c8" stroke="#08131f" stroke-width="2"/>
+          <text x="66" y="338" text-anchor="middle" fill="#2ee6c8" font-size="12">起点</text>
+          <circle cx="566" cy="72" r="6" fill="#a3e635" stroke="#08131f" stroke-width="2"/>
+          <text x="566" y="54" text-anchor="middle" fill="#a3e635" font-size="12">终点</text>
+          <g id="naviEgo">
+            <rect x="-9" y="-14" width="18" height="28" rx="5" fill="#e8f1f5" stroke="#2ee6c8" stroke-width="1.6"/>
+            <rect x="-6.5" y="-10" width="13" height="8" rx="2" fill="#38bdf8"/>
+            <rect x="-6.5" y="5" width="13" height="5" rx="2" fill="#94a3b8"/>
+          </g>
+        </svg>
+        <div class="platLegend" style="padding:12px 2px 0;border-top:none;background:transparent" aria-label="路线图例">
+          <span><i style="border-color:#2ee6c8;background:rgba(46,230,200,.35)"></i>停车场段 · 自研导航</span>
+          <span><i style="border-color:#38bdf8;background:rgba(56,189,248,.35)"></i>公开道路段 · 公开道路导航服务</span>
+          <span><i style="border-color:#fbbf24;background:transparent;border-radius:50%"></i>导航源衔接点</span>
+        </div>
+        <div class="naviCtl">
+          <button type="button" class="playBtn" id="naviPlay" aria-label="播放或暂停全程路线">播放全程</button>
+          <input id="naviSlider" type="range" min="0" max="1000" value="0" aria-label="全程路线进度">
+          <span class="srcChip" id="naviSrcChip">当前导航源：自研导航</span>
+        </div>
+        <div class="naviDesc" id="naviDesc" role="status"></div>
+      </div>
+
+      <div class="naviSide">
+        <h4>车辆与路线绑定<span class="en">vehicle · route binding · 合成编号</span></h4>
+        <p class="sub">选一辆车，对它下发、激活或解绑这条 A → B 路线，看绑定状态如何流转。</p>
+        <div class="vehList" role="group" aria-label="车辆列表（合成编号）">
+          <button type="button" class="vehItem on" data-veh="0" aria-pressed="true"><span class="vid">VEH-SYN-01</span><span>园区 A 待命</span><span class="vst badge b-none" data-veh-badge="0">未绑定</span></button>
+          <button type="button" class="vehItem" data-veh="1" aria-pressed="false"><span class="vid">VEH-SYN-02</span><span>园区 A 待命</span><span class="vst badge b-sent" data-veh-badge="1">已下发</span></button>
+          <button type="button" class="vehItem" data-veh="2" aria-pressed="false"><span class="vid">VEH-SYN-03</span><span>执行中</span><span class="vst badge b-cur" data-veh-badge="2">当前路线</span></button>
+        </div>
+        <div class="bindCard">
+          <div class="rt">园区 A 停车场 → 金融城 B 停车场<span class="mono">ROUTE-SYN-AB-001 · 组合路线（3 段合并）· 产物 proto / geojson</span></div>
+          <div class="bindSteps" aria-label="下发链路">
+            <span data-bind-step="0">① 路线规划</span>
+            <span data-bind-step="1">② 车辆云确认</span>
+            <span data-bind-step="2">③ 绑定写库</span>
+            <span data-bind-step="3">④ 激活当前路线</span>
+          </div>
+          <div class="bindBtns">
+            <button type="button" class="primary" id="btnDispatch">下发路线</button>
+            <button type="button" id="btnActivate">激活为当前路线</button>
+            <button type="button" id="btnUnbind">解绑</button>
+          </div>
+          <div class="bindMsg" id="bindMsg" role="status"></div>
+        </div>
+        <p class="trafSideHint">下发先调<b>车辆云</b>确认车端收到、再写库绑定；重复下发是<b>幂等</b>的；激活是目标态操作，可重复执行；解绑当前激活路线会被<b>拦截</b>。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pipe" aria-label="项目处理流水线">
+    <div class="step"><div class="idx">S1</div><div class="name">车辆建档</div><div class="en">车辆档案 · 激活 / 重置当前路线</div></div>
+    <div class="step"><div class="idx">S2</div><div class="name">分段路线规划</div><div class="en">停车场自研导航 + 公开道路导航服务</div></div>
+    <div class="step"><div class="idx">S3</div><div class="name">组合路线合并</div><div class="en">多段拼接 · 衔接处去重合并</div></div>
+    <div class="step"><div class="idx">S4</div><div class="name">路线下发</div><div class="en">先调车辆云确认车端收到</div></div>
+    <div class="step"><div class="idx">S5</div><div class="name">绑定写库</div><div class="en">确认后落库 · 下发幂等</div></div>
+    <div class="step"><div class="idx">S6</div><div class="name">激活当前路线</div><div class="en">目标态操作 · 可重复执行</div></div>
+  </div>
+
+  <div class="taxGrid" aria-label="核心模块">
+    <div class="taxBox modBox"><div class="k">DOMAIN 01</div><div class="mt">车辆管理</div><p>车辆建档与档案维护，以及当前路线的激活 / 重置。激活做成目标态操作：重复执行结果一致，不依赖调用方记住上一次的状态，联调与重试都更省心。</p></div>
+    <div class="taxBox modBox"><div class="k">DOMAIN 02</div><div class="mt">路线绑定</div><p>批量下发、重绑与解绑。下发幂等——同一条路线重复下发不产生重复绑定；下发时先调车辆云确认车端收到、再写库，避免库里有绑定、车上没路线的假成功；解绑当前激活路线会被拦截，防止把正在执行的路线抽掉。</p></div>
+    <div class="taxBox modBox"><div class="k">DOMAIN 03</div><div class="mt">路线规划</div><p>规划记录与组合路线管理：停车场段与公开道路段分别规划，再多段合并成一条完整路线、衔接处去重；路线产物（proto / geojson / 原始响应）落对象存储，规划记录落 PostgreSQL，可追溯每一次规划的输入与产物。</p></div>
+  </div>
+
+  <div class="entities">
+    <span class="lab">核心实体</span>
+    <span class="chip">vehicle（车辆档案）</span><span class="chip">current_route（当前路线）</span><span class="chip">route_binding（路线绑定）</span>
+    <span class="chip">route_plan（规划记录）</span><span class="chip">composite_route（组合路线）</span>
+    <span class="chip">route_artifact（proto / geojson / 原始响应）</span><span class="chip">object_storage（对象存储）</span>
+  </div>
+
+  <div class="caseGrid">
+    <div class="panelBox">
+      <h3>解决的问题</h3>
+      <p>Robotaxi 的一趟行程，难的不是公开道路那一段，而是<b>两头</b>：停车场内部没有公开道路导航覆盖，公开道路导航服务进不了场；自研导航又只管场内。如果两段各走各的，车在停车场出口和入口就会出现导航断档。</p>
+      <p>后端把园区内部导航与公开道路导航两个 Python 服务统一封装成一个 <b>Spring Boot 聚合服务</b>：分段规划、多段合并成一条组合路线，再通过车辆云下发到车、绑定到车辆档案上。PostgreSQL 存车辆 / 绑定 / 规划记录，对象存储落路线产物（proto / geojson / 原始响应）。</p>
+      <div class="flow">车辆建档 → 分段规划（自研 + 公开道路）→ 组合路线合并 → 车辆云确认 → 绑定写库 → 激活当前路线 → 实车执行</div>
+      <div class="tags"><span class="tag">Java 17</span><span class="tag">Spring Boot</span><span class="tag">MyBatis</span><span class="tag">PostgreSQL</span><span class="tag">对象存储</span><span class="tag">Docker</span><span class="tag g">Python（下游导航服务）</span></div>
+    </div>
+    <div class="panelBox">
+      <h3>我的工作</h3>
+      <ul>
+        <li>2026 年 10 月至今，负责整套后端的设计与实现：接口契约、数据访问、三域业务、车辆云下发链路与测试。</li>
+        <li>接口契约层先行：统一响应信封、错误码与 DTO，OpenAPI 文档随契约走，下游对接有据可依。</li>
+        <li>三域业务落地：车辆管理（建档、激活 / 重置）、路线绑定（批量下发、重绑、解绑、幂等与拦截）、路线规划（规划记录、组合路线合并、产物管理）。</li>
+        <li>下发链路可靠性：先调车辆云确认车端收到再写库；事务内设置锁超时，按 SQLSTATE 分类数据库错误，让失败可定位、可重试。</li>
+        <li>数据访问取舍：用普通 MyBatis 而非 MyBatis-Plus，配合触发器维护 updated_at，避免 ORM 自动填充与数据库触发器互相打架。</li>
+        <li>对象存储多后端适配（本地 / 对象存储），路线产物统一落存；集成测试打真库验证，不靠 mock 自我安慰。</li>
+      </ul>
+    </div>
+    <div class="panelBox outcomeBox">
+      <h3>项目成果<span class="en">outcome</span></h3>
+      <p>这套系统已经<b>跑通实车</b>：一辆车从园区 A 停车场出发、经公开道路、到金融城 B 停车场，<b>停车场到停车场的全程路线已经打通</b>，场内自研导航与公开道路导航服务在衔接点平滑切换，车端执行的始终是后端下发绑定的同一条组合路线。</p>
+      <p>目前仍在<b>陆续对接下游工作</b>中：契约层先行、幂等下发、目标态激活这些设计，都是为持续对接准备的——下游接入时接口稳定、重试安全、状态可查，联调成本压到最低。</p>
+      <div class="outcomePoints" aria-label="成果要点">
+        <div class="outcomePoint"><div class="k">REAL VEHICLE</div><div class="v">已跑通实车</div></div>
+        <div class="outcomePoint"><div class="k">END TO END</div><div class="v">停车场到停车场全程打通</div></div>
+        <div class="outcomePoint"><div class="k">INTEGRATION</div><div class="v">持续对接下游</div></div>
+      </div>
+    </div>
+  </div>
+ </div><!-- /panel-robotaxi -->
+ </div>
+</section>
+
+<!-- ============ CAPABILITY ============ -->
+<section id="capability">
+  <div class="secHead"><span class="no">03</span><h2>能力</h2></div>
+  <div class="capGrid" style="margin-top:22px">
+    <div class="panelBox">
+      <h3>后端<span class="en">backend</span></h3>
+      <p class="desc">Java 与 Python 双栈，熟悉消息队列与异步任务驱动的系统形态。</p>
+      <div class="tags"><span class="tag">Java / Spring Boot</span><span class="tag">MyBatis</span><span class="tag">Python / FastAPI</span><span class="tag">Celery</span><span class="tag">Kafka</span><span class="tag">RabbitMQ</span><span class="tag">对象存储</span></div>
+    </div>
+    <div class="panelBox">
+      <h3>空间数据<span class="en">spatial data</span></h3>
+      <p class="desc">从轨迹点清洗、车道级聚类到车道级拓扑建模，空间数据的存储、查询与资产化。</p>
+      <div class="tags"><span class="tag">PostgreSQL / PostGIS</span><span class="tag">MySQL</span><span class="tag">地图匹配</span><span class="tag">轨迹点处理</span><span class="tag">车道级拓扑</span></div>
+    </div>
+    <div class="panelBox">
+      <h3>工程化<span class="en">engineering</span></h3>
+      <p class="desc">把数据生产做成可部署、可调度、可观测的自动化流水线。</p>
+      <div class="tags"><span class="tag">Docker</span><span class="tag">Linux</span><span class="tag">云服务器部署</span><span class="tag">自动化流水线</span></div>
+    </div>
+    <div class="panelBox">
+      <h3>AI 工程<span class="en">ai engineering</span></h3>
+      <p class="desc">大模型 API 的接入与编排探索，把模型能力接进工程流程。</p>
+      <div class="tags"><span class="tag">大模型 API 接入</span><span class="tag">Agent 编排</span><span class="tag">额度管理</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="secHead"><span class="no">04</span><h2>关于我</h2></div>
+  <p class="secSub">从地理信息科学本科、测绘工程硕士，到自动驾驶与高精地图数据生产——空间数据这条线一直没断过。</p>
+  <div class="about">
+    <div class="panelBox">
+      <p>我是 <b>Will（张）</b>，数据开发工程师 &amp; 后端工程师。目前在<b>头部车企</b>从事自动驾驶与高精地图数据生产相关的数据开发与后端工程工作，方向包括空间数据处理与空间资产管理、自动化数据流水线，以及支撑数据生产的后端系统建设。</p>
+      <p>经历领域覆盖<b>众包地图与车道级拓扑构建、三维重建平台、信号灯数据平台</b>，以及 <b>L4 Robotaxi</b> 相关数据与系统。2022 年 10 月，我接手了第一个项目——众包地图 - 基于车端数据辅助构建道路拓扑结构，从车端采集轨迹点里长出车道级拓扑，这个项目一直做到 2024 年 6 月；紧接着 2024 年 6 月到 2025 年 1 月，做 BEV 地图提取——把类高精地图 cover 到 300m×300m 三维重建大图上，依据 link、feature_point、lane 等属性提取场景，裁剪出 15m×15m 的带标签训练小图，最终生成超过 40 万张交付下游模型训练；2025 年 2 月到 2026 年 2 月，做视觉三维重建全流程自动化平台——从路网更新任务创建、匹配、重建围栏与围栏组，到数据发送产线生产、重建成果管理，平台已上量产线，覆盖全国 300+ 城市；2026 年 5 月到 12 月，做红绿灯编辑平台——通过人工导入与车端 ADR 打点接入路口与轨迹 dat 包，提取轻图、召回相关 dat 包，把复杂路口的红绿灯与进入 / 退出点绑定，平台已上线量产环境，下游已在使用；2026 年 10 月至今，做 L4 Robotaxi 导航——一辆车从园区 A 停车场到金融城 B 停车场，停车场内自研导航、公开道路接公开道路导航服务，多段拼成一条组合路线，我负责整套后端（路线下发、车辆管理、路线绑定与路线规划），已跑通实车，目前仍在陆续对接下游。上面的时间线会按时间把后续项目一个一个补上。</p>
+      <p>日常工作在 Java 与 Python 双栈上展开：用 Spring Boot、FastAPI、Flask 搭后端服务，用 Kafka、Celery 驱动异步数据流水线，数据落在 PostgreSQL / PostGIS、MySQL 与 Redis 里，服务以 Docker 在 Linux 环境部署。</p>
+      <div class="tags" style="margin-top:16px" aria-label="技术栈">
+        <span class="tag">Java / Spring Boot</span><span class="tag">Python / FastAPI / Flask</span><span class="tag">Kafka</span><span class="tag">Celery</span><span class="tag">PostgreSQL / PostGIS</span><span class="tag">MySQL</span><span class="tag">Redis</span><span class="tag">Docker</span><span class="tag">Linux</span>
+      </div>
+    </div>
+    <div class="panelBox facts">
+      <div class="row"><div class="k">CURRENT</div><div class="v">头部车企 · 数据开发工程师 &amp; 后端工程师</div></div>
+      <div class="row"><div class="k">DOMAIN</div><div class="v">自动驾驶 / 高精地图数据生产</div></div>
+      <div class="row"><div class="k">FOCUS</div><div class="v">空间数据与空间资产管理 · 自动化数据流水线 · 后端系统</div></div>
+      <div class="row"><div class="k">AREAS</div><div class="v">众包地图与车道级拓扑 · 三维重建平台 · 信号灯数据平台 · L4 Robotaxi</div></div>
+      <div class="row"><div class="k">GITHUB</div><div class="v mono">coder-will</div></div>
+    </div>
+  </div>
+
+  <div class="aboutExtra">
+    <div class="panelBox">
+      <h3>教育经历<span class="en">education</span></h3>
+      <ul class="aboutList">
+        <li>
+          <div class="t">西南交通大学 · 测绘工程硕士 <span class="mono">2019.09 – 2022.06</span></div>
+          <div class="m">地理信息系统与地图制图技术方向</div>
+          <div class="metaRow"><span class="chip">GPA 4.2</span><span class="chip">专业前 10%</span></div>
+        </li>
+        <li>
+          <div class="t">哈尔滨师范大学 · 地理信息科学本科 <span class="mono">2015.09 – 2019.06</span></div>
+          <div class="metaRow"><span class="chip">GPA 4.4</span><span class="chip">专业前 5%</span></div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="panelBox">
+      <h3>荣誉奖项<span class="en">honors</span></h3>
+      <ul class="aboutList">
+        <li>
+          <div class="t">西南交通大学明诚奖 <span class="mono">2021-2022 学年度</span></div>
+        </li>
+        <li>
+          <div class="t">西南交通大学二等奖学金 ×3</div>
+          <div class="m">硕士在读期间三次获得</div>
+        </li>
+        <li>
+          <div class="t">本科阶段“三好学生”荣誉称号</div>
+          <div class="m">并多次获得奖学金</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="panelBox">
+      <h3>科研经历<span class="en">research</span></h3>
+      <ul class="aboutList">
+        <li>
+          <div class="t">国家重点研发计划课题：城市固废大数据挖掘及全生命周期管控技术</div>
+          <div class="m">负责基于 <b>Cesium</b> 的城市固废遥感智能解译平台开发，获<b>软件著作权</b></div>
+        </li>
+        <li>
+          <div class="t">国家重点研发计划课题：面向地表环境要素的遥感监测平台</div>
+        </li>
+        <li>
+          <div class="t">国家自然科学基金面上项目：高铁接触网数据管理系统</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="panelBox">
+      <h3>实习经历<span class="en">internships</span></h3>
+      <ul class="aboutList">
+        <li>
+          <div class="t">无人机倾斜摄影三维建模</div>
+          <div class="m">ContextCapture / PhotoMesh 生成三维点云、实现三维成像</div>
+        </li>
+        <li>
+          <div class="t">遥感影像处理软件二次开发</div>
+          <div class="m">C# 基于 PIE SDK</div>
+        </li>
+        <li>
+          <div class="t">农业耕地遥感调查</div>
+          <div class="m">ArcMap 影像判读与矢量化</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <div>
+    <div class="big">Will · 张</div>
+    <div class="sub">西南交通大学硕士 · 数据开发工程师 &amp; 后端工程师 — 目前在头部车企从事自动驾驶与高精地图数据生产相关工作</div>
+  </div>
+  <div class="right">
+    GitHub&nbsp; <b>coder-will</b><br>
+    页面中的演示数据均为合成示意
+  </div>
+</div></footer>
+
+<script>
+(function(){
+"use strict";
+var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function rng(seed){var s=seed;return function(){s=(s*1103515245+12345)%2147483648;return s/2147483648;};}
+
+/* ============ lane-level scene (synthetic, unit space 0..100 x 0..62) ============
+   One east-west road: 3 eastbound lanes + 2 westbound lanes with a median.
+   West end: planar intersection with a north-south street (2+2 lanes).
+   South side: a single-lane ramp merging into the outer eastbound lane.
+   East end: an elevated road (2+2 lanes) crossing OVER the main road.
+   Every lane is its own entity: clustering class, topology edge, direction. */
+function hexRgb(hex){
+  return [parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16)];
+}
+function mixRgb(a,b,t){
+  return "rgb("+Math.round(a[0]+(b[0]-a[0])*t)+","+Math.round(a[1]+(b[1]-a[1])*t)+","+Math.round(a[2]+(b[2]-a[2])*t)+")";
+}
+function linePts(x1,y1,x2,y2,n){
+  var pts=[];for(var i=0;i<=n;i++){var t=i/n;pts.push([x1+(x2-x1)*t,y1+(y2-y1)*t]);}return pts;
+}
+function bezierPts(p0,p1,p2,p3,n){
+  var pts=[];
+  for(var i=0;i<=n;i++){
+    var t=i/n,u=1-t;
+    pts.push([u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0],
+              u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]]);
+  }
+  return pts;
+}
+var LANES=[];
+function addLane(id,kind,color,pts,chevrons){
+  var lane={id:id,kind:kind,color:color,rgb:hexRgb(color),pts:pts,chevrons:chevrons||[]};
+  LANES.push(lane);return lane;
+}
+/* main road — eastbound (south side, right-hand traffic), 3 lanes */
+addLane("E1","main","#2ee6c8",linePts(3,36,97,36,80),[0.37,0.65]);
+addLane("E2","main","#22d3ee",linePts(3,39,97,39,80),[0.37,0.65]);
+addLane("E3","main","#a3e635",linePts(3,42,97,42,80),[0.37,0.65]);
+/* main road — westbound (north side), 2 lanes */
+addLane("W1","main","#fbbf24",linePts(97,30,3,30,80),[0.35,0.63]);
+addLane("W2","main","#fb923c",linePts(97,27,3,27,80),[0.35,0.63]);
+/* cross street at the planar intersection — northbound east side, southbound west side */
+addLane("NB1","cross","#22d3ee",linePts(21,59,21,3,56),[0.13,0.84]);
+addLane("NB2","cross","#818cf8",linePts(24,59,24,3,56),[0.13,0.84]);
+addLane("SB1","cross","#fb7185",linePts(17,3,17,59,56),[0.16,0.88]);
+addLane("SB2","cross","#fda4af",linePts(14,3,14,59,56),[0.16,0.88]);
+/* ramp — single lane curving in to merge with E3 at (74,42) */
+var RAMP=addLane("RAMP","ramp","#22d3ee",bezierPts([50,61],[56,49],[63,42.6],[74,42],48),[0.35,0.72]);
+/* elevated road crossing over the main road — separate level, never connects below */
+addLane("OSB2","overpass","#93c5fd",linePts(82,1.5,82,60.5,56),[0.2,0.85]);
+addLane("OSB1","overpass","#7dd3fc",linePts(84.5,1.5,84.5,60.5,56),[0.2,0.85]);
+addLane("ONB1","overpass","#a5b4fc",linePts(87.5,60.5,87.5,1.5,56),[0.15,0.8]);
+addLane("ONB2","overpass","#c4b5fd",linePts(90,60.5,90,1.5,56),[0.15,0.8]);
+
+function lanePointAt(lane,t){
+  var pts=lane.pts,f=Math.max(0,Math.min(0.9999,t))*(pts.length-1);
+  var i=Math.floor(f),u=f-i,a=pts[i],b=pts[i+1];
+  var x=a[0]+(b[0]-a[0])*u,y=a[1]+(b[1]-a[1])*u;
+  var dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;
+  return {x:x,y:y,tx:dx/l,ty:dy/l,nx:-dy/l,ny:dx/l};
+}
+/* turning connections inside the planar intersection: lane -> lane */
+var CONNECTIONS=[
+  [[15,36],[21,36],[21,29]],   /* E1 left  -> NB1 */
+  [[9,42],[14,42],[14,47]],    /* E3 right -> SB2 */
+  [[24,30],[17,30],[17,37]],   /* W1 left  -> SB1 */
+  [[29,27],[24,27],[24,22]],   /* W2 right -> NB2 */
+  [[24,48],[24,42],[29,42]],   /* NB2 right-> E3  */
+  [[21,40],[21,30],[14,30]],   /* NB1 left -> W1  */
+  [[14,21],[14,27],[9,27]],    /* SB2 right-> W2  */
+  [[17,32],[17,39],[24,39]]    /* SB1 left -> E2  */
+];
+var MERGE=[74,42];
+
+/* ---- synthetic trajectory Points: every observation is a Point, never a line ---- */
+var rand=rng(20261231);
+function gauss(){return (rand()+rand()+rand()-1.5)/1.5;} /* -1..1, bell shaped */
+var POINTS=[];   /* normal trajectory points, each belongs to exactly one lane */
+LANES.forEach(function(lane){
+  var density=lane.kind==="ramp"?2.3:(lane.kind==="main"?1.75:1.5);
+  var count=Math.round(lane.pts.length*density*1.15);
+  for(var i=0;i<count;i++){
+    var t=rand(),c=lanePointAt(lane,t);
+    var lat=gauss()*1.05;
+    if(rand()<0.07)lat*=2.1;                 /* positioning jitter outliers */
+    POINTS.push({lane:lane,x:c.x,y:c.y,nx:c.nx,ny:c.ny,tx:c.tx,ty:c.ty,
+                 lat:lat,jit:(rand()-0.5)*0.9,over:lane.kind==="overpass"});
+  }
+});
+var BAD=[];      /* points cleaning must remove */
+[{cx:33,cy:48.6,rx:4.2,ry:1.5,n:95},{cx:68,cy:20.6,rx:3.4,ry:1.25,n:55}].forEach(function(cl){
+  for(var i=0;i<cl.n;i++)                        /* parked-vehicle point clusters, roadside */
+    BAD.push({x:cl.cx+gauss()*cl.rx,y:cl.cy+gauss()*cl.ry,type:"park"});
+});
+for(var i=0;i<46;i++){                           /* GNSS loss: fly points far off the road */
+  var lane=LANES[Math.floor(rand()*9)],c=lanePointAt(lane,rand());
+  var off=(5+rand()*6.5)*(rand()<0.5?-1:1);
+  BAD.push({x:c.x+c.nx*off+(rand()-0.5)*3,y:c.y+c.ny*off+(rand()-0.5)*3,type:"lost"});
+}
+for(var j=0;j<14;j++){                           /* one visible loss-of-lock streak */
+  var u=j/13;
+  BAD.push({x:54+9*u+(rand()-0.5)*0.9,y:9+6.5*u+(rand()-0.5)*0.9,type:"lost"});
+}
+var BASE_RGB=hexRgb("#6fc3ec");
+
+function fitCanvas(cv){
+  var dpr=Math.min(2,window.devicePixelRatio||1);
+  var r=cv.getBoundingClientRect();
+  cv.width=Math.max(300,r.width*dpr); cv.height=Math.max(200,r.height*dpr);
+  return {ctx:cv.getContext("2d"),w:r.width,h:r.height,dpr:dpr};
+}
+function projector(w,h){
+  var pad=18, s=Math.min((w-pad*2)/100,(h-pad*2)/62);
+  var ox=(w-100*s)/2, oy=(h-62*s)/2;
+  var P=function(x,y){return [ox+x*s,oy+y*s];};
+  P.s=s;return P;
+}
+function drawGrid(ctx,P){
+  ctx.strokeStyle="rgba(42,65,86,.32)";ctx.lineWidth=1;ctx.beginPath();
+  for(var gx=0;gx<=100;gx+=10){var a=P(gx,0),b=P(gx,62);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);}
+  for(var gy=0;gy<=60;gy+=10){var c=P(0,gy),d=P(100,gy);ctx.moveTo(c[0],c[1]);ctx.lineTo(d[0],d[1]);}
+  ctx.stroke();
+}
+function rectU(ctx,P,x,y,w,h,fill){
+  var a=P(x,y);ctx.fillStyle=fill;ctx.fillRect(a[0],a[1],w*P.s,h*P.s);
+}
+function segU(ctx,P,x1,y1,x2,y2){
+  var a=P(x1,y1),b=P(x2,y2);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);
+}
+function pathPts(ctx,P,pts){
+  ctx.beginPath();
+  pts.forEach(function(p,i){var q=P(p[0],p[1]);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});
+}
+/* road surfaces at ground level: cross street, main road, ramp */
+function drawRoads(ctx,P,alpha){
+  ctx.save();ctx.globalAlpha=alpha;
+  rectU(ctx,P,11,2,16,58,"#0f1a26");                 /* cross street */
+  rectU(ctx,P,2,24.5,96,20,"#101c28");               /* main road */
+  pathPts(ctx,P,RAMP.pts);                            /* ramp band */
+  ctx.strokeStyle="#101c28";ctx.lineWidth=3.7*P.s;ctx.lineCap="round";ctx.stroke();
+  pathPts(ctx,P,RAMP.pts);
+  ctx.strokeStyle="rgba(147,167,181,.28)";ctx.lineWidth=1;ctx.setLineDash([5,5]);ctx.stroke();
+  ctx.setLineDash([]);
+  /* medians (segmented so they break at the intersection box) */
+  [[2,11],[27,98]].forEach(function(sg){rectU(ctx,P,sg[0],31.6,sg[1]-sg[0],2.8,"#0a121c");});
+  [[2,24.5],[44.5,60]].forEach(function(sg){rectU(ctx,P,18.4,sg[0],1.2,sg[1]-sg[0],"#0a121c");});
+  /* edge lines + lane dividers, also broken at the intersection */
+  ctx.strokeStyle="rgba(70,97,124,.75)";ctx.lineWidth=1.2;ctx.beginPath();
+  [[2,11],[27,98]].forEach(function(sg){segU(ctx,P,sg[0],24.5,sg[1],24.5);segU(ctx,P,sg[0],44.5,sg[1],44.5);});
+  [[2,24.5],[44.5,60]].forEach(function(sg){segU(ctx,P,11,sg[0],11,sg[1]);segU(ctx,P,27,sg[0],27,sg[1]);});
+  ctx.stroke();
+  ctx.strokeStyle="rgba(147,167,181,.34)";ctx.lineWidth=1;ctx.setLineDash([5,5]);ctx.beginPath();
+  [[2,11],[27,98]].forEach(function(sg){
+    [28.5,37.5,40.5].forEach(function(y){segU(ctx,P,sg[0],y,sg[1],y);});
+  });
+  [[2,24.5],[44.5,60]].forEach(function(sg){
+    [15.5,22.5].forEach(function(x){segU(ctx,P,x,sg[0],x,sg[1]);});
+  });
+  ctx.stroke();ctx.setLineDash([]);
+  ctx.restore();
+}
+/* elevated deck: drawn over ground level, occluding what passes underneath */
+function drawDeck(ctx,P,alpha){
+  if(alpha<=0.01)return;
+  ctx.save();ctx.globalAlpha=alpha;
+  rectU(ctx,P,80.8,3.2,13,59,"rgba(0,0,0,.45)");     /* shadow = height cue */
+  rectU(ctx,P,79.5,1.5,13,59,"#182635");
+  rectU(ctx,P,85.4,1.5,1.2,59,"#0d1620");            /* median */
+  var a=P(79.5,1.5);
+  ctx.strokeStyle="#4a6a88";ctx.lineWidth=1.6;
+  ctx.strokeRect(a[0],a[1],13*P.s,59*P.s);
+  ctx.strokeStyle="rgba(147,167,181,.4)";ctx.lineWidth=1;ctx.setLineDash([5,5]);ctx.beginPath();
+  segU(ctx,P,83.25,1.5,83.25,60.5);segU(ctx,P,88.75,1.5,88.75,60.5);
+  ctx.stroke();ctx.setLineDash([]);
+  ctx.restore();
+}
+function arrowHead(ctx,q,tx,ty,color,alpha,size){
+  if(alpha<=0.01)return;
+  var ang=Math.atan2(ty,tx);
+  ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle=color;ctx.beginPath();
+  ctx.moveTo(q[0]+Math.cos(ang)*size,q[1]+Math.sin(ang)*size);
+  ctx.lineTo(q[0]+Math.cos(ang+2.55)*size,q[1]+Math.sin(ang+2.55)*size);
+  ctx.lineTo(q[0]+Math.cos(ang-2.55)*size,q[1]+Math.sin(ang-2.55)*size);
+  ctx.closePath();ctx.fill();ctx.restore();
+}
+function chevron(ctx,q,tx,ty,color,alpha){
+  if(alpha<=0.01)return;
+  var ang=Math.atan2(ty,tx),s=6.5;
+  ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=2.2;ctx.lineCap="round";
+  ctx.beginPath();
+  ctx.moveTo(q[0]+Math.cos(ang+2.6)*s,q[1]+Math.sin(ang+2.6)*s);
+  ctx.lineTo(q[0]+Math.cos(ang)*s*0.7,q[1]+Math.sin(ang)*s*0.7);
+  ctx.lineTo(q[0]+Math.cos(ang-2.6)*s,q[1]+Math.sin(ang-2.6)*s);
+  ctx.stroke();ctx.restore();
+}
+function pill(ctx,P,x,y,text,color,alpha,leader){
+  if(alpha<=0.02)return;
+  var q=P(x,y),fs=P.s<5.4?10:11.5;
+  ctx.save();ctx.globalAlpha=alpha;
+  ctx.font="600 "+fs+"px 'Noto Sans SC',sans-serif";
+  var w=ctx.measureText(text).width+16,h=fs+11;
+  if(leader){
+    var t=P(leader[0],leader[1]);
+    ctx.strokeStyle=color;ctx.lineWidth=1.2;ctx.beginPath();
+    ctx.moveTo(q[0],q[1]);ctx.lineTo(t[0],t[1]);ctx.stroke();
+    ctx.fillStyle=color;ctx.beginPath();ctx.arc(t[0],t[1],2.4,0,7);ctx.fill();
+  }
+  ctx.fillStyle="rgba(7,13,20,.92)";
+  ctx.strokeStyle=color;ctx.lineWidth=1.2;
+  ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(q[0]-w/2,q[1]-h/2,w,h,7);else ctx.rect(q[0]-w/2,q[1]-h/2,w,h);
+  ctx.fill();ctx.stroke();
+  ctx.fillStyle="#e8f1f5";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText(text,q[0],q[1]+0.5);
+  ctx.restore();
+}
+
+/* ============ hero background: the same lane-level scene, ambient ============ */
+var heroCv=document.getElementById("heroCv"), heroT=0;
+function drawHero(){
+  var f=fitCanvas(heroCv),ctx=f.ctx;ctx.scale(f.dpr,f.dpr);
+  var P=projector(f.w*1.18,f.h*1.42);
+  drawGrid(ctx,P);
+  drawRoads(ctx,P,0.55);
+  LANES.forEach(function(lane){
+    if(lane.kind==="overpass")return;
+    pathPts(ctx,P,lane.pts);
+    ctx.strokeStyle=lane.color;ctx.globalAlpha=0.16;ctx.lineWidth=1.6;ctx.stroke();ctx.globalAlpha=1;
+  });
+  ctx.fillStyle="#6fc3ec";
+  POINTS.forEach(function(p,i){
+    if(i%3||p.over)return;
+    var q=P(p.x+p.nx*p.lat,p.y+p.ny*p.lat);
+    ctx.globalAlpha=0.32;ctx.beginPath();ctx.arc(q[0],q[1],1.5,0,7);ctx.fill();
+  });
+  ctx.globalAlpha=1;
+  drawDeck(ctx,P,0.85);
+  LANES.forEach(function(lane,li){
+    for(var d=0;d<2;d++){
+      var t=(heroT*0.0016+li*0.37+d*0.5)%1,c=lanePointAt(lane,t),q=P(c.x,c.y);
+      ctx.fillStyle=lane.color;ctx.beginPath();ctx.arc(q[0],q[1],2.4,0,7);ctx.fill();
+    }
+  });
+}
+function heroLoop(){heroT++;drawHero();if(!reduce)requestAnimationFrame(heroLoop);}
+heroLoop();
+
+/* ============ flagship demo: Point -> lane-level topology, five stages ============ */
+var cv=document.getElementById("demoCv"), slider=document.getElementById("stageSlider");
+var desc=document.getElementById("stageDesc"), legend=document.getElementById("demoLegend");
+var btns=[].slice.call(document.querySelectorAll(".stageBtns button"));
+var progress=0, target=0, animating=false, shownStage=-1;
+var STAGE_TARGETS=[0,0.25,0.5,0.75,1];
+var STAGE_TAGS=["01 · RAW POINTS","02 · CLEANING","03 · LANE CLUSTERING","04 · STRUCTURE RECOGNITION","05 · LANE TOPOLOGY"];
+var DESCS=[
+  "<b>① 原始采集点</b> <span class='mono'>data-ingestion · Point</span><br>采集回传的全部是<b>轨迹点（Point）</b>散点，没有线。正常点之外混着路侧<b>停车点簇</b>、GNSS <b>失锁飞点</b>和定位抖动——同一条车道被跑成一团带宽不定的点云。",
+  "<b>② 清洗</b> <span class='mono'>trajectory-point cleaning</span><br>剔除<b>停车点</b>与<b>失锁点</b>，再压制抖动。剩余点明显<b>平滑很多</b>，沿各条车道的走向成带状分布——但此时还只是点云，没有车道概念。",
+  "<b>③ 车道级聚类</b> <span class='mono'>lane-level clustering · with direction</span><br><b>每个车道是一类，方向参与聚类</b>：同向 3 车道各成一簇，对向 2 车道另成两簇，路口支路、高架与匝道的点也各归其车道。箭头是该簇的行驶方向。",
+  "<b>④ 结构识别</b> <span class='mono'>intersection · interchange · ramp</span><br>构建拓扑之前，先识别<b>平面路口</b>、<b>立交跨线</b>与<b>匝道汇入</b>，判定层级与连通关系：跨线只是空间上交叉，<b>不等于相交连通</b>。",
+  "<b>⑤ 车道级拓扑</b> <span class='mono'>lane topology · directed edges</span><br><b>每条车道一条有向边</b>；平面路口内车道与车道之间以<b>转向连接</b>相连，匝道车道汇入主线车道，立交跨线处<b>没有连接节点</b>。节点是车道端点与连接点，不是道路中心线交点。"
+];
+var LEGENDS=[
+  "<span><span class='dot' style='background:#6fc3ec'></span>正常轨迹点 Point</span>"+
+  "<span><span class='dot' style='background:#facc15'></span>停车点簇</span>"+
+  "<span><span class='dot' style='background:#fb7185'></span>失锁点</span>",
+  "<span><span class='dot' style='background:#6fc3ec'></span>清洗后轨迹点（平滑成带）</span>"+
+  "<span><span class='xmark'>✕</span>剔除：停车点 / 失锁点</span>",
+  "<span><span class='dot' style='background:#2ee6c8'></span><span class='dot' style='background:#38bdf8'></span><span class='dot' style='background:#a3e635'></span>同向 3 车道，各一类</span>"+
+  "<span><span class='dot' style='background:#fbbf24'></span><span class='dot' style='background:#fb923c'></span>对向 2 车道，各一类</span>"+
+  "<span>› 方向参与聚类</span>",
+  "<span><i style='background:#fbbf24'></i>平面路口</span>"+
+  "<span><i style='background:#c084fc'></i>匝道汇入</span>"+
+  "<span><i style='background:#38bdf8'></i>立交跨线（不连通）</span>",
+  "<span><i style='background:#2ee6c8'></i>车道有向边</span>"+
+  "<span><i style='background:#fbbf24'></i>转向 / 汇入连接</span>"+
+  "<span><span class='dot' style='background:#081019;border:2px solid #fbbf24;width:7px;height:7px'></span>车道节点</span>"
+];
+function clamp01(v){return Math.max(0,Math.min(1,v));}
+function stageOf(p){return Math.max(0,Math.min(4,Math.round(p*4)));}
+function syncUI(){
+  var s=stageOf(progress);
+  btns.forEach(function(b,i){b.classList.toggle("on",i===s);});
+  if(s!==shownStage){
+    shownStage=s;
+    desc.innerHTML=DESCS[s];
+    legend.innerHTML=LEGENDS[s]+"<span style='margin-left:auto'>示意图，数据为合成演示</span>";
+  }
+  if(document.activeElement!==slider)slider.value=Math.round(progress*1000);
+}
+function drawPoints(ctx,P,over,clean,cluster,alpha,radius){
+  if(alpha<=0.01)return;
+  LANES.forEach(function(lane){
+    if((lane.kind==="overpass")!==over)return;
+    ctx.fillStyle=mixRgb(BASE_RGB,lane.rgb,cluster);
+    ctx.globalAlpha=alpha;
+    POINTS.forEach(function(p){
+      if(p.lane!==lane)return;
+      var lat=p.lat*(1-clean*0.7), jit=p.jit*(1-clean*0.6);
+      var q=P(p.x+p.nx*lat+p.tx*jit,p.y+p.ny*lat+p.ty*jit);
+      ctx.beginPath();ctx.arc(q[0],q[1],radius,0,7);ctx.fill();
+    });
+  });
+  ctx.globalAlpha=1;
+}
+function drawLaneEdge(ctx,P,lane,alpha){
+  pathPts(ctx,P,lane.pts);
+  ctx.strokeStyle=lane.color;ctx.globalAlpha=alpha;ctx.lineWidth=2.6;ctx.lineCap="round";ctx.stroke();
+  ctx.globalAlpha=1;
+  lane.chevrons.forEach(function(t){
+    var c=lanePointAt(lane,t);
+    arrowHead(ctx,P(c.x,c.y),c.tx,c.ty,lane.color,alpha,6);
+  });
+  var end=lanePointAt(lane,0.995);
+  arrowHead(ctx,P(end.x,end.y),end.tx,end.ty,lane.color,alpha,6);
+}
+function nodeDot(ctx,P,x,y,color,alpha,r){
+  if(alpha<=0.01)return;
+  var q=P(x,y);
+  ctx.save();ctx.globalAlpha=alpha;
+  ctx.fillStyle="#081019";ctx.strokeStyle=color;ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(q[0],q[1],r||3.6,0,7);ctx.fill();ctx.stroke();
+  ctx.restore();
+}
+function drawDemo(){
+  var f=fitCanvas(cv),ctx=f.ctx;ctx.scale(f.dpr,f.dpr);
+  var P=projector(f.w,f.h);
+  drawGrid(ctx,P);
+  var p=progress;
+  var clean=clamp01(p/0.25), cluster=clamp01((p-0.25)/0.25);
+  var struct=clamp01((p-0.5)/0.25), topo=clamp01((p-0.75)/0.25);
+  var conn=clamp01((topo-0.3)/0.7);
+  var pointAlpha=(1-struct*0.72)*(1-topo);
+  var pointR=1.75-struct*0.45;
+
+  drawRoads(ctx,P,1-topo*0.25);
+  drawPoints(ctx,P,false,clean,cluster,pointAlpha*0.85,pointR);
+
+  /* bad points: visible raw, crossed out while cleaning, gone afterwards */
+  if(clean<1){
+    BAD.forEach(function(b){
+      var q=P(b.x,b.y);
+      ctx.globalAlpha=(1-clean)*0.95;
+      ctx.fillStyle=b.type==="park"?"#facc15":"#fb7185";
+      ctx.beginPath();ctx.arc(q[0],q[1],b.type==="park"?1.7:2.1,0,7);ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    var xAlpha=Math.sin(Math.PI*Math.min(1,clean*1.15));
+    if(xAlpha>0.03){
+      ctx.strokeStyle="#fb7185";ctx.lineWidth=1.4;ctx.globalAlpha=xAlpha*0.9;
+      ctx.beginPath();
+      BAD.forEach(function(b,i){
+        if(i%2)return;
+        var q=P(b.x,b.y),s=3.4;
+        ctx.moveTo(q[0]-s,q[1]-s);ctx.lineTo(q[0]+s,q[1]+s);
+        ctx.moveTo(q[0]+s,q[1]-s);ctx.lineTo(q[0]-s,q[1]+s);
+      });
+      ctx.stroke();ctx.globalAlpha=1;
+    }
+  }
+
+  drawDeck(ctx,P,0.96);
+  drawPoints(ctx,P,true,clean,cluster,pointAlpha*0.85,pointR);
+
+  /* direction chevrons appear with clustering */
+  var chevAlpha=cluster*(1-topo)*(1-struct*0.75);
+  if(chevAlpha>0.01){
+    LANES.forEach(function(lane){
+      lane.chevrons.forEach(function(t){
+        var c=lanePointAt(lane,t);
+        chevron(ctx,P(c.x,c.y),c.tx,c.ty,lane.color,chevAlpha);
+      });
+    });
+  }
+
+  /* lane-level topology: ground lanes first, deck occludes, elevated lanes on top */
+  if(topo>0.01){
+    LANES.forEach(function(lane){if(lane.kind!=="overpass")drawLaneEdge(ctx,P,lane,topo);});
+    if(conn>0.01){
+      CONNECTIONS.forEach(function(cn){
+        ctx.beginPath();
+        for(var i=0;i<=20;i++){
+          var t=i/20,u=1-t;
+          var x=u*u*cn[0][0]+2*u*t*cn[1][0]+t*t*cn[2][0];
+          var y=u*u*cn[0][1]+2*u*t*cn[1][1]+t*t*cn[2][1];
+          var q=P(x,y);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);
+        }
+        ctx.strokeStyle="#fbbf24";ctx.globalAlpha=conn*0.92;ctx.lineWidth=1.9;ctx.stroke();ctx.globalAlpha=1;
+        var dx=2*(cn[2][0]-cn[1][0]),dy=2*(cn[2][1]-cn[1][1]),l=Math.hypot(dx,dy)||1;
+        arrowHead(ctx,P(cn[2][0],cn[2][1]),dx/l,dy/l,"#fbbf24",conn,5);
+        nodeDot(ctx,P,cn[0][0],cn[0][1],"#fbbf24",conn,3);
+        nodeDot(ctx,P,cn[2][0],cn[2][1],"#fbbf24",conn,3);
+      });
+    }
+    LANES.forEach(function(lane){
+      if(lane.kind==="overpass")return;
+      var a=lane.pts[0],b=lane.pts[lane.pts.length-1];
+      nodeDot(ctx,P,a[0],a[1],lane.color,topo);
+      if(lane.kind!=="ramp")nodeDot(ctx,P,b[0],b[1],lane.color,topo);
+    });
+    nodeDot(ctx,P,MERGE[0],MERGE[1],"#fbbf24",conn,5);   /* ramp merge node on E3 */
+    drawDeck(ctx,P,topo*0.9);                              /* main-road edges pass underneath */
+    LANES.forEach(function(lane){
+      if(lane.kind!=="overpass")return;
+      drawLaneEdge(ctx,P,lane,topo);
+      var a=lane.pts[0],b=lane.pts[lane.pts.length-1];
+      nodeDot(ctx,P,a[0],a[1],lane.color,topo);
+      nodeDot(ctx,P,b[0],b[1],lane.color,topo);
+    });
+  }
+
+  /* structure recognition highlights */
+  var hl=struct*(1-topo*0.8);
+  if(hl>0.01){
+    ctx.save();ctx.globalAlpha=hl;
+    var ib=P(10.5,24);
+    ctx.strokeStyle="#fbbf24";ctx.lineWidth=2;ctx.setLineDash([6,4]);
+    ctx.strokeRect(ib[0],ib[1],17*P.s,21*P.s);
+    var ob=P(79.5,1.5);
+    ctx.strokeStyle="#22d3ee";
+    ctx.strokeRect(ob[0],ob[1],13*P.s,59*P.s);
+    var xb=P(79.5,24.5);
+    ctx.strokeStyle="#fb7185";
+    ctx.strokeRect(xb[0],xb[1],13*P.s,20*P.s);
+    ctx.setLineDash([]);
+    pathPts(ctx,P,RAMP.pts);
+    ctx.strokeStyle="rgba(192,132,252,.30)";ctx.lineWidth=4.4*P.s;ctx.lineCap="round";ctx.stroke();
+    pathPts(ctx,P,RAMP.pts);
+    ctx.strokeStyle="#22d3ee";ctx.lineWidth=2.4;ctx.stroke();
+    var cq=P(86,34.5),cs=7;
+    ctx.strokeStyle="#fb7185";ctx.lineWidth=2.2;ctx.beginPath();
+    ctx.moveTo(cq[0]-cs,cq[1]-cs);ctx.lineTo(cq[0]+cs,cq[1]+cs);
+    ctx.moveTo(cq[0]+cs,cq[1]-cs);ctx.lineTo(cq[0]-cs,cq[1]+cs);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /* annotations */
+  var rawLabel=(1-clean*0.85)*(1-cluster);
+  pill(ctx,P,33,54,clean>0.15?"剔除停车点":"停车点簇","#facc15",rawLabel,[33,50.2]);
+  pill(ctx,P,58,5,clean>0.15?"剔除失锁点":"失锁飞点","#fb7185",rawLabel,[58.5,11.5]);
+  pill(ctx,P,45,20.3,"轨迹点 Point","#6fc3ec",(1-clean)*(1-cluster),[45,26.2]);
+  pill(ctx,P,42,52.5,"清洗后沿车道成带","#6fc3ec",clean*(1-cluster),[42,43]);
+  var dirLabel=cluster*(1-struct);
+  pill(ctx,P,46,21.3,"← 西行 2 车道","#fbbf24",dirLabel);
+  pill(ctx,P,45,48.2,"东行 3 车道 →","#2ee6c8",dirLabel);
+  var structLabel=struct*(1-topo*0.85);
+  pill(ctx,P,19,20.6,"平面路口","#fbbf24",structLabel,[19,24]);
+  pill(ctx,P,56,56,"匝道汇入","#22d3ee",structLabel,[61,45.8]);
+  pill(ctx,P,86,6,"立交跨线","#22d3ee",structLabel);
+  pill(ctx,P,19,50.8,"转向连接","#fbbf24",topo,[19,45]);
+  pill(ctx,P,65,33,"汇入主线车道","#22d3ee",topo,[73,41.2]);
+  pill(ctx,P,46,21.3,"车道有向边","#2ee6c8",topo);
+  pill(ctx,P,86,50.5,"跨线无连接节点","#fb7185",topo);
+
+  /* lane id tags, from clustering onwards */
+  var tagAlpha=cluster*(1-topo*0.25);
+  if(tagAlpha>0.02){
+    ctx.save();ctx.globalAlpha=tagAlpha;
+    ctx.font="600 10px 'JetBrains Mono',monospace";ctx.textAlign="center";
+    [["E1",5.6,34.6,"#2ee6c8"],["E2",5.6,37.6,"#22d3ee"],["E3",5.6,40.6,"#a3e635"],
+     ["W1",76.8,28.6,"#fbbf24"],["W2",76.8,25.6,"#fb923c"]].forEach(function(tg){
+      var q=P(tg[1],tg[2]);ctx.fillStyle=tg[3];ctx.fillText(tg[0],q[0],q[1]);
+    });
+    ctx.restore();
+  }
+
+  ctx.save();
+  ctx.font="600 11px 'JetBrains Mono',monospace";
+  ctx.fillStyle="rgba(46,230,200,.75)";ctx.textAlign="left";ctx.textBaseline="top";
+  ctx.fillText(STAGE_TAGS[stageOf(p)],14,12);
+  ctx.restore();
+  syncUI();
+}
+function animateTo(t){
+  target=t;
+  if(reduce){progress=t;drawDemo();return;}
+  if(animating)return;animating=true;
+  (function step(){
+    var d=target-progress;
+    if(Math.abs(d)<0.004){progress=target;animating=false;drawDemo();return;}
+    progress+=d*0.07;drawDemo();requestAnimationFrame(step);
+  })();
+}
+btns.forEach(function(b){
+  b.addEventListener("click",function(){ animateTo(STAGE_TARGETS[+b.dataset.stage]); });
+});
+slider.addEventListener("input",function(){
+  target=progress=slider.value/1000;drawDemo();
+});
+var resizeTimer;
+window.addEventListener("resize",function(){
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(function(){drawDemo();if(reduce)drawHero();},120);
+});
+drawDemo();
+
+/* ============ labeling demo: reconstruction tiles -> scene tags (synthetic) ============ */
+var R="#4c0d95",D="#ffffff",W="#ffffff";
+function svgWrap(inner){
+  return "<svg viewBox='0 0 200 130' aria-hidden='true'><rect width='200' height='130' fill='#050505'/>"+inner+"</svg>";
+}
+function arrow(x,y,deg,color){
+  return "<g transform='translate("+x+" "+y+") rotate("+deg+")'><path d='M0 -11 L6 2 L2.4 2 L2.4 11 L-2.4 11 L-2.4 2 L-6 2 Z' fill='"+(color||"#22d3ee")+"'/></g>";
+}
+var TILES=[
+ {name:"大路口",code:"TILE-01",cx:180,cy:200,filters:"intersection",tags:["路口","大路口","停止线","地面箭头"],
+  basis:"类高精 cover 后，link 呈十字交叉、lane 数多，feature_point 含停止线与导向箭头，定位为大路口场景并裁剪小图。",
+  svg:svgWrap("<rect x='76' width='48' height='130' fill='"+R+"'/><rect y='41' width='200' height='48' fill='"+R+"'/>"+
+    "<g fill='#facc15'>"+[82,90,98,106,114].map(function(x){return "<rect x='"+x+"' y='30' width='4' height='9'/>";}).join("")+[82,90,98,106,114].map(function(x){return "<rect x='"+x+"' y='91' width='4' height='9'/>";}).join("")+"</g>"+"<path d='M100 0V36M100 94V130M0 65H70M130 65H200' stroke='"+D+"' stroke-dasharray='6 5'/>"+
+    "<rect x='78' y='36' width='20' height='4' fill='"+W+"'/><rect x='102' y='90' width='20' height='4' fill='"+W+"'/>"+
+    "<rect x='70' y='67' width='4' height='20' fill='"+W+"'/><rect x='126' y='43' width='4' height='20' fill='"+W+"'/>"+
+    arrow(88,108,0)+arrow(112,22,180)+arrow(34,76,90)+arrow(166,54,270))},
+ {name:"小路口 · 掉头",code:"TILE-02",cx:214,cy:297,filters:"intersection",tags:["路口","小路口","掉头"],
+  basis:"支路 Link 以 T 型接入主路且规模小，真值含掉头连接，命中小路口 + 掉头。",
+  svg:svgWrap("<rect y='52' width='200' height='38' fill='"+R+"'/><rect x='86' y='90' width='28' height='40' fill='"+R+"'/>"+
+    "<path d='M0 71H200M100 90V130' stroke='"+D+"' stroke-dasharray='6 5'/>"+
+    "<path d='M58 62 H92 a9 9 0 0 1 0 18 H66' fill='none' stroke='#fbbf24' stroke-width='3'/>"+
+    "<path d='M74 73 L63 80 L65 68 Z' fill='#fbbf24'/>"+arrow(150,80,90,"#22d3ee"))},
+ {name:"匝道汇入",code:"TILE-03",cx:288,cy:252,filters:"ramp",tags:["匝道","匝道汇入","合流"],
+  basis:"单车道 link 斜向并入主线 link，连接关系为汇入，定位匝道汇入 / 合流场景并裁剪小图。",
+  svg:svgWrap("<rect y='78' width='200' height='40' fill='"+R+"'/>"+
+    "<path d='M18 130 C50 96 84 84 128 84 L150 84' fill='none' stroke='"+R+"' stroke-width='20'/>"+
+    "<path d='M18 130 C50 96 84 84 128 84' fill='none' stroke='#ffffff' stroke-width='2.5' stroke-dasharray='6 5'/>"+
+    "<path d='M0 98H200' stroke='"+D+"' stroke-dasharray='6 5'/>"+arrow(168,88,90)+arrow(60,104,55,"#22d3ee"))},
+ {name:"环岛",code:"TILE-04",cx:74,cy:84,filters:"roundabout",tags:["环岛"],
+  basis:"Link 构成闭合环形且多路接入，真值拓扑为环岛，命中环岛标签。",
+  svg:svgWrap("<rect x='88' width='24' height='130' fill='"+R+"'/><rect y='53' width='200' height='24' fill='"+R+"'/>"+
+    "<circle cx='100' cy='65' r='34' fill='"+R+"'/><circle cx='100' cy='65' r='17' fill='#050505' stroke='#ffffff'/>"+
+    "<circle cx='100' cy='65' r='25' fill='none' stroke='"+D+"' stroke-dasharray='6 5'/>"+
+    arrow(125,65,0,"#22d3ee")+arrow(100,40,270,"#22d3ee")+arrow(75,65,180,"#22d3ee"))},
+ {name:"弯道",code:"TILE-05",cx:352,cy:332,filters:"curve",tags:["弯道"],
+  basis:"Link 走向曲率持续偏大且无交叉连接，命中弯道标签。",
+  svg:svgWrap("<path d='M-5 112 C60 112 78 78 104 52 C126 30 158 22 205 24' fill='none' stroke='"+R+"' stroke-width='34'/>"+
+    "<path d='M-5 112 C60 112 78 78 104 52 C126 30 158 22 205 24' fill='none' stroke='"+D+"' stroke-dasharray='7 6'/>"+
+    arrow(66,92,52,"#22d3ee")+arrow(150,30,82,"#22d3ee"))},
+ {name:"待转区",code:"TILE-06",cx:166,cy:258,filters:"intersection waiting",tags:["路口","待转区","停止线"],
+  basis:"路口内 feature_point 划有左转待转区域要素，定位待转区场景（同时属路口）并裁剪小图。",
+  svg:svgWrap("<rect x='78' width='44' height='130' fill='"+R+"'/><rect y='43' width='200' height='44' fill='"+R+"'/>"+
+    "<rect x='84' y='50' width='15' height='30' fill='none' stroke='#fbbf24' stroke-width='2' stroke-dasharray='4 3'/>"+
+    "<g fill='#facc15'>"+[84,92,100,108,116].map(function(x){return "<rect x='"+x+"' y='94' width='4' height='9'/>";}).join("")+"</g>"+"<rect x='80' y='90' width='18' height='4' fill='"+W+"'/>"+
+    "<path d='M89 116 V66 Q89 58 80 58 H58' fill='none' stroke='#fbbf24' stroke-width='2.5'/>"+
+    "<path d='M66 51 L54 58 L66 65 Z' fill='#fbbf24'/>"+arrow(112,20,180))},
+ {name:"车道变化",code:"TILE-07",cx:66,cy:200,filters:"lanechange",tags:["车道变化","变窄车道"],
+  basis:"同一 Link 前后车道数由 3 变 2，车道数差命中车道变化 / 变窄。",
+  svg:svgWrap("<path d='M0 38 H104 L200 52 V96 H0 Z' fill='"+R+"'/>"+
+    "<path d='M0 58 H112 L200 66' stroke='"+D+"' stroke-dasharray='6 5' fill='none'/>"+
+    "<path d='M0 78 H200' stroke='"+D+"' stroke-dasharray='6 5'/>"+
+    "<path d='M104 38 L200 52' stroke='#ef4444' stroke-width='2.5'/>"+
+    arrow(40,48,90)+arrow(40,68,90)+arrow(40,88,90)+arrow(164,60,90)+arrow(164,84,90))},
+ {name:"主辅路出入口",code:"TILE-08",cx:330,cy:86,filters:"aux ramp",tags:["主辅路出入口","匝道汇出"],
+  basis:"主路与辅路平行且有连接 Link 相通，命中主辅路出入口。",
+  svg:svgWrap("<rect y='26' width='200' height='34' fill='"+R+"'/><rect y='88' width='200' height='26' fill='"+R+"'/>"+
+    "<path d='M52 60 C84 60 104 88 140 88' fill='none' stroke='"+R+"' stroke-width='16'/>"+
+    "<path d='M52 60 C84 60 104 88 140 88' fill='none' stroke='#ffffff' stroke-width='2.5' stroke-dasharray='6 5'/>"+
+    "<path d='M0 43H200M0 101H200' stroke='"+D+"' stroke-dasharray='6 5'/>"+arrow(170,36,90)+arrow(170,96,90,"#22d3ee"))},
+ {name:"占道停车场",code:"TILE-09",cx:74,cy:324,filters:"parking",tags:["占道停车场"],
+  basis:"道路边缘真值含停车位要素并占用车道空间，命中占道停车场。",
+  svg:svgWrap("<rect y='34' width='200' height='62' fill='"+R+"'/>"+
+    "<path d='M0 65H200' stroke='"+D+"' stroke-dasharray='6 5'/>"+
+    "<g stroke='#ffffff' fill='none'><path d='M18 34V58M52 34V58M86 34V58M120 34V58M154 34V58M188 34V58M18 58H188'/></g>"+
+    "<g fill='#2e1065' stroke='#c4b5fd'><rect x='24' y='38' width='22' height='15' rx='3'/><rect x='92' y='38' width='22' height='15' rx='3'/><rect x='126' y='38' width='22' height='15' rx='3'/></g>"+
+    arrow(60,82,90)+arrow(150,82,90))}
+];
+var tileGrid=document.getElementById("tileGrid");
+var tileDetail=document.getElementById("tileDetail");
+var cropBox=document.getElementById("cropBox");
+var cropTileSvg=document.getElementById("cropTileSvg");
+var filterBtns=[].slice.call(document.querySelectorAll(".filterChips button"));
+var pickedTile=0;
+function showTile(i){
+  pickedTile=i;
+  var t=TILES[i];
+  [].slice.call(tileGrid.children).forEach(function(el,j){el.classList.toggle("is-picked",j===i);});
+  cropBox.style.left=(t.cx/4)+"%";
+  cropBox.style.top=(t.cy/4)+"%";
+  cropTileSvg.innerHTML=t.svg;
+  tileDetail.innerHTML="<span class='mono'>"+t.code+" · 15m × 15m · SYNTHETIC TILE</span><br><b>"+t.name+"</b> 命中标签：<b>"+t.tags.join(" / ")+"</b>"+
+    "<div class='basis'>判定依据："+t.basis+"</div>"+
+    "<div class='basis'>合成示意（裁剪框为示意比例）：点上方标签，裁剪框在大图上定位对应场景；点下方小图可切换查看。</div>";
+}
+TILES.forEach(function(t,i){
+  var b=document.createElement("button");
+  b.type="button";b.className="tile";b.dataset.filters=t.filters;
+  b.setAttribute("aria-label",t.name+"，标签 "+t.tags.join("、"));
+  b.innerHTML=t.svg+"<span class='cap'><b>"+t.name+"</b><span class='mono'>"+t.code+" · 15m×15m</span>"+
+    "<span class='miniTags'>"+t.tags.map(function(x){return "<span>"+x+"</span>";}).join("")+"</span></span>";
+  b.addEventListener("click",function(){showTile(i);});
+  tileGrid.appendChild(b);
+});
+filterBtns.forEach(function(btn){
+  btn.addEventListener("click",function(){
+    filterBtns.forEach(function(x){x.classList.toggle("on",x===btn);});
+    var f=btn.dataset.filter, firstHit=-1;
+    [].slice.call(tileGrid.children).forEach(function(el,i){
+      var hit=(f==="all"||(" "+el.dataset.filters+" ").indexOf(" "+f+" ")>=0);
+      el.classList.toggle("is-dim",!hit);
+      el.classList.toggle("is-hit",hit&&f!=="all");
+      if(hit&&firstHit<0)firstHit=i;
+    });
+    if(firstHit>=0)showTile(firstHit);
+  });
+});
+showTile(0);
+
+/* ============ reconstruction platform console demo (synthetic data) ============ */
+var PLAT_STAGES=[
+ {name:"路网更新任务创建",badge:"待处理",cls:"",
+  desc:"<span class='mono'>STAGE 1 / 8 · SYNTHETIC CONSOLE</span><br><b>路网更新任务创建</b>：路网发生变化后创建更新任务，任务构建入库并以 batch 批次追踪；地图上的围栏网格处于待处理状态，等待进入匹配。"},
+ {name:"匹配任务",badge:"匹配中",cls:"b-match",
+  desc:"<span class='mono'>STAGE 2 / 8 · SYNTHETIC CONSOLE</span><br><b>匹配任务</b>：更新后的路网与已有数据做匹配，判定哪些区域需要重建；围栏网格逐个点亮为匹配中，覆盖度按数据源阈值评估。"},
+ {name:"重建围栏 / 围栏组",badge:"已成组",cls:"b-group",
+  desc:"<span class='mono'>STAGE 3 / 8 · SYNTHETIC CONSOLE</span><br><b>重建围栏 / 围栏组</b>：预处理产线完成路网解析、切分与围栏生成，围栏按路口、Tile、单围栏等维度成组，围栏组使用全局唯一编码统一管理。"},
+ {name:"产线生产",badge:"生产中",cls:"b-prod",
+  desc:"<span class='mono'>STAGE 4 / 8 · SYNTHETIC CONSOLE</span><br><b>产线生产</b>：数据发送到产线进行三维重建生产，可按城市、围栏、围栏组、Tile 触发，一次制图与二次制图共用同一套流程，状态实时追踪。"},
+ {name:"重建成果管理",badge:"已完成",cls:"b-done",
+  desc:"<span class='mono'>STAGE 5 / 8 · SYNTHETIC CONSOLE</span><br><b>重建成果管理</b>：重建成果回流平台统一管理，批次与工作流版本可追溯；全流程闭环，支撑全国 300+ 城市在量产线上持续生产。"},
+ {name:"围栏管理",badge:"围栏管理",cls:"b-group",
+  desc:"<span class='mono'>STAGE 6 / 8 · SYNTHETIC ADMIN PAGE</span><br><b>围栏管理</b>：围栏全生命周期管理与覆盖度查询——按围栏 ID、地区、数据源、状态筛选，查看每个围栏的覆盖度，支持定位到地图与编辑。"},
+ {name:"围栏组管理",badge:"围栏组管理",cls:"b-group",
+  desc:"<span class='mono'>STAGE 7 / 8 · SYNTHETIC ADMIN PAGE</span><br><b>围栏组管理</b>：围栏组按路口、Tile、单围栏等维度组织，支持定位、编辑与围栏交换；点行可在地图条上看到该组包含的围栏分布。"},
+ {name:"覆盖度更新",badge:"覆盖度更新",cls:"b-match",
+  desc:"<span class='mono'>STAGE 8 / 8 · SYNTHETIC ADMIN PAGE</span><br><b>覆盖度更新</b>：对已完成成组的任务触发覆盖度分析更新，经匹配切分与覆盖度分析，判断围栏是否满足生产阈值，决定能否进入下一轮生产。"}
+];
+var PLAT_GROUPS=[
+ {id:"FENCE-GROUP-001",cov:96,upd:"示例时间 09:41"},
+ {id:"FENCE-GROUP-002",cov:88,upd:"示例时间 09:37"},
+ {id:"FENCE-GROUP-003",cov:79,upd:"示例时间 09:32"},
+ {id:"FENCE-GROUP-004",cov:71,upd:"示例时间 09:26"},
+ {id:"FENCE-GROUP-005",cov:64,upd:"示例时间 09:18"}
+];
+var fenceGrid=document.getElementById("fenceGrid");
+var platRows=document.getElementById("platRows");
+var platDesc=document.getElementById("platStageDesc");
+var platBtns=[].slice.call(document.querySelectorAll("[data-plat-stage]"));
+var TILE_ORDER=[2,7,0,12,5,18,9,3,15,21,6,11,1,17,8,23,4,13,19,10,22,14,20,16];
+var fenceTiles=[];
+for(var ti=0;ti<24;ti++){
+  var td=document.createElement("div");td.className="fenceTile";
+  fenceGrid.appendChild(td);fenceTiles.push(td);
+}
+var platRowEls=PLAT_GROUPS.map(function(g){
+  var r=document.createElement("div");r.className="platRow";
+  r.innerHTML="<span class='gid'>"+g.id+"</span><span class='city'>示例城市</span>"+
+    "<span class='cov'><span class='bar'><i style='width:"+g.cov+"%'></i></span>"+g.cov+"%</span>"+
+    "<span><span class='badge'></span></span><span class='upd'>"+g.upd+"</span>";
+  platRows.appendChild(r);return r;
+});
+/* ---- stages 6-8: synthetic admin pages ---- */
+var FENCES=[
+ {id:"FENCE-001",cov:96,src:"数据源A",st:"已完成",blocks:[1]},
+ {id:"FENCE-002",cov:88,src:"数据源B",st:"已完成",blocks:[4]},
+ {id:"FENCE-003",cov:79,src:"数据源A",st:"生产中",blocks:[6]},
+ {id:"FENCE-004",cov:71,src:"数据源B",st:"生产中",blocks:[9]},
+ {id:"FENCE-005",cov:64,src:"数据源A",st:"待生产",blocks:[11]},
+ {id:"FENCE-006",cov:57,src:"数据源B",st:"待生产",blocks:[14]}
+];
+var GROUPS=[
+ {id:"GROUP-001",n:12,tag:"路口组",st:"已完成",blocks:[0,1,8,9]},
+ {id:"GROUP-002",n:8,tag:"Tile 组",st:"已完成",blocks:[2,3,10,11]},
+ {id:"GROUP-003",n:24,tag:"路口组",st:"生产中",blocks:[4,5,12,13]},
+ {id:"GROUP-004",n:1,tag:"单围栏",st:"已完成",blocks:[6]},
+ {id:"GROUP-005",n:16,tag:"Tile 组",st:"生产中",blocks:[7,14,15]},
+ {id:"GROUP-006",n:6,tag:"单围栏",st:"待生产",blocks:[15]}
+];
+var COV_TASKS=[
+ {id:"TASK-001",src:"数据源A"},{id:"TASK-002",src:"数据源B"},
+ {id:"TASK-003",src:"数据源A"},{id:"TASK-004",src:"数据源B"}
+];
+function badgeCls(st){return st==="已完成"?"b-done":(st==="生产中"?"b-prod":"b-match");}
+document.querySelectorAll("[data-strip]").forEach(function(grid){
+  for(var i=0;i<16;i++){var b=document.createElement("div");b.className="stripBlock";grid.appendChild(b);}
+});
+function lightBlocks(page,blocks,cls){
+  var grid=page.querySelector("[data-strip]");if(!grid)return;
+  [].slice.call(grid.children).forEach(function(el,i){
+    el.classList.toggle(cls,blocks.indexOf(i)>=0);
+  });
+}
+function adminHint(page,html){
+  var h=page.querySelector("[data-admin-hint]");if(h)h.innerHTML=html;
+}
+function selectRow(page,tr){
+  [].slice.call(tr.parentNode.children).forEach(function(r){r.classList.toggle("sel",r===tr);});
+}
+var fenceBody=document.querySelector("[data-admin-rows='fence']");
+FENCES.forEach(function(f,i){
+  var tr=document.createElement("tr");
+  tr.innerHTML="<td>"+(i+1)+"</td><td class='id'>"+f.id+"</td><td>示例城市</td>"+
+    "<td><span class='covBar'><i style='width:"+f.cov+"%'></i></span>"+f.cov+"%</td>"+
+    "<td>"+f.src+"</td><td><span class='badge "+badgeCls(f.st)+"'>"+f.st+"</span></td>"+
+    "<td><button type='button' class='opBtn' data-op='定位'>定位</button><button type='button' class='opBtn' data-op='编辑'>编辑</button></td>";
+  fenceBody.appendChild(tr);
+});
+var groupBody=document.querySelector("[data-admin-rows='group']");
+GROUPS.forEach(function(g,i){
+  var tr=document.createElement("tr");
+  tr.innerHTML="<td>"+(i+1)+"</td><td class='id'>"+g.id+"</td><td>"+g.n+" 个</td><td>示例城市</td>"+
+    "<td>"+g.tag+"</td><td><span class='badge "+badgeCls(g.st)+"'>"+g.st+"</span></td><td>近期创建 / 近期更新</td>"+
+    "<td><button type='button' class='opBtn' data-op='定位'>定位</button><button type='button' class='opBtn' data-op='编辑'>编辑</button><button type='button' class='opBtn' data-op='交换'>交换</button></td>";
+  groupBody.appendChild(tr);
+});
+var covBody=document.querySelector("[data-admin-rows='coverage']");
+COV_TASKS.forEach(function(t,i){
+  var tr=document.createElement("tr");tr.dataset.state="wait";
+  tr.innerHTML="<td>"+(i+1)+"</td><td>示例城市</td><td>示例版本</td><td class='id'>"+t.id+"</td>"+
+    "<td><span class='badge b-done'>已完成</span></td><td>"+t.src+"</td>"+
+    "<td class='covMatch'><span class='stWait'>等待中</span></td>"+
+    "<td class='covAna'><span class='stWait'>等待中</span></td>"+
+    "<td><button type='button' class='opBtn' data-cov-update>更新覆盖度</button></td>";
+  covBody.appendChild(tr);
+});
+function bindAdminRows(pageId,data,cls,label){
+  var page=document.getElementById(pageId);
+  var rows=[].slice.call(page.querySelectorAll("tbody tr"));
+  rows.forEach(function(tr,i){
+    tr.addEventListener("click",function(e){
+      selectRow(page,tr);
+      lightBlocks(page,data[i].blocks,cls);
+      var op=e.target&&e.target.dataset?e.target.dataset.op:null;
+      adminHint(page,"已选中 <b>"+data[i].id+"</b>"+(op?" · 操作「"+op+"」":"")+"，地图条已高亮对应"+label+"（合成示意）。");
+    });
+  });
+}
+bindAdminRows("platAdmin6",FENCES,"lit","围栏块");
+bindAdminRows("platAdmin7",GROUPS,"litGroup","围栏组范围");
+/* coverage update animation: wait -> analysing -> done, click again to reset */
+[].slice.call(covBody.children).forEach(function(tr,i){
+  var btn=tr.querySelector("[data-cov-update]");
+  var mCell=tr.querySelector(".covMatch"),aCell=tr.querySelector(".covAna");
+  var page=document.getElementById("platAdmin8");
+  function setCell(cell,text,cls){cell.innerHTML="<span class='"+cls+"'>"+text+"</span>";}
+  btn.addEventListener("click",function(e){
+    e.stopPropagation();selectRow(page,tr);
+    if(tr.dataset.state==="run")return;
+    if(tr.dataset.state==="done"){
+      tr.dataset.state="wait";
+      setCell(mCell,"等待中","stWait");setCell(aCell,"等待中","stWait");
+      btn.textContent="更新覆盖度";
+      adminHint(page,"<b>"+COV_TASKS[i].id+"</b> 已重置为等待中，可再次点「更新覆盖度」演示。");
+      return;
+    }
+    tr.dataset.state="run";btn.textContent="分析中…";
+    setCell(mCell,"分析中","stRun");
+    adminHint(page,"<b>"+COV_TASKS[i].id+"</b> 正在匹配切分…（合成演示）");
+    var stepMs=reduce?60:750;
+    setTimeout(function(){
+      setCell(mCell,"已完成","stDone");setCell(aCell,"分析中","stRun");
+      adminHint(page,"<b>"+COV_TASKS[i].id+"</b> 匹配切分完成，正在做覆盖度分析…");
+    },stepMs);
+    setTimeout(function(){
+      setCell(aCell,"已完成","stDone");
+      tr.dataset.state="done";btn.textContent="重置演示";
+      adminHint(page,"<b>"+COV_TASKS[i].id+"</b> 覆盖度更新完成：围栏覆盖度已重新评估，可判断是否满足生产阈值。再点一次可重置。");
+    },stepMs*2);
+  });
+  tr.addEventListener("click",function(){selectRow(page,tr);});
+});
+/* admin filters: search applies controls, reset clears */
+document.querySelectorAll(".platAdmin").forEach(function(page){
+  var controls=[].slice.call(page.querySelectorAll(".adminFilters [data-col]"));
+  var rows=[].slice.call(page.querySelectorAll("tbody tr"));
+  function apply(){
+    var visible=0;
+    rows.forEach(function(tr){
+      var show=controls.every(function(c){
+        if(!c.value)return true;
+        var cell=tr.children[parseInt(c.dataset.col,10)];
+        if(!cell)return false;
+        if(c.dataset.covRange){
+          var num=parseFloat(cell.textContent.replace(/[^0-9.]/g,""));
+          var parts=c.value.split(":");
+          return num>=parseFloat(parts[0])&&num<=parseFloat(parts[1]);
+        }
+        return cell.textContent.indexOf(c.value)>=0;
+      });
+      tr.style.display=show?"":"none";if(show)visible++;
+    });
+    adminHint(page,"筛选结果 <b>"+visible+"</b> 条（合成数据）。");
+  }
+  var sBtn=page.querySelector("[data-admin-search]");
+  var rBtn=page.querySelector("[data-admin-reset]");
+  if(sBtn)sBtn.addEventListener("click",apply);
+  if(rBtn)rBtn.addEventListener("click",function(){
+    controls.forEach(function(c){c.value="";});
+    rows.forEach(function(tr){tr.style.display="";});
+    adminHint(page,"筛选已重置，显示全部合成数据。");
+  });
+});
+function showPlatStage(s){
+  var isAdmin=s>=5;
+  document.getElementById("platMapWrap").style.display=isAdmin?"none":"";
+  document.getElementById("platLegend").style.display=isAdmin?"none":"";
+  document.getElementById("platTableWrap").style.display=isAdmin?"none":"";
+  [6,7,8].forEach(function(n){
+    document.getElementById("platAdmin"+n).classList.toggle("is-on",s===n-1);
+  });
+  if(!isAdmin){
+    var litFrac=[0.18,0.5,0.75,0.92,1][s];
+    var stateCls=["","s-match","s-group","s-prod","s-done"][s];
+    fenceTiles.forEach(function(el,i){
+      var rank=TILE_ORDER[i]/24;
+      el.className="fenceTile"+(rank<litFrac&&stateCls?" "+stateCls:"");
+    });
+    platRowEls.forEach(function(r,i){
+      var badge=r.querySelector(".badge");
+      var rowStage=Math.max(0,Math.min(4,s-(i>2?1:0)));
+      if(s===4)rowStage=4;
+      badge.textContent=PLAT_STAGES[rowStage].badge;
+      badge.className="badge"+(PLAT_STAGES[rowStage].cls?" "+PLAT_STAGES[rowStage].cls:"");
+    });
+  }
+  platBtns.forEach(function(b,i){
+    b.classList.toggle("on",i===s);
+    b.classList.toggle("done",i<s);
+    b.setAttribute("aria-pressed",i===s?"true":"false");
+  });
+  platDesc.innerHTML=PLAT_STAGES[s].desc+
+    "<div style='color:var(--muted);margin-top:4px'>合成示意：地图、编号、覆盖度与状态均为演示数据，地区为示例城市。点左侧阶段查看全流程推进，6–8 为管理页面。</div>";
+}
+platBtns.forEach(function(b){
+  b.addEventListener("click",function(){showPlatStage(parseInt(b.dataset.platStage,10));});
+});
+showPlatStage(0);
+
+/* ============ traffic-light editor demo (synthetic data) ============ */
+var TRAF_DIRS=[
+ {name:"出1-右转",dir:"右转",exit:"EXIT-01",
+  lights:[["LIGHT-01","右转灯","机动车灯","1","右","生效","[ 3 ]"],
+          ["LIGHT-02","行人灯","行人灯","2","右","生效","[ 3 ]"]],
+  desc:"当前方向 <b>出1-右转</b>：进入点最右侧车道的轨迹右转汇入东侧退出点，绑定右转灯与行人灯共 2 处。编辑时在前视画面选帧，系统自动填充该方向灯列表，逐盏确认灯型、灯序、方位与控制车道后保存。"},
+ {name:"出2-直行",dir:"直行",exit:"EXIT-02",
+  lights:[["LIGHT-03","直行灯","机动车灯","1","前","生效","[ 2 ]"],
+          ["LIGHT-04","直行灯","机动车灯","2","左","生效","[ 2 ]"],
+          ["LIGHT-05","行人灯","行人灯","3","右","生效","[ 2 ]"]],
+  desc:"当前方向 <b>出2-直行</b>：轨迹直行穿过路口至北侧退出点，绑定远端与近端直行灯、行人灯共 3 处。多灯控时靠进出点绑定区分「这个方向该看哪盏」，避免感知误匹配相邻方向的灯。"},
+ {name:"出3-左掉头",dir:"左掉头",exit:"EXIT-03",
+  lights:[["LIGHT-06","左转+掉头灯","机动车灯","1","左","生效","[ 1 ]"],
+          ["LIGHT-07","左转灯","机动车灯","2","前","生效","[ 1 ]"],
+          ["LIGHT-08","行人灯","行人灯","3","左","生效","[ 1 ]"]],
+  desc:"当前方向 <b>出3-左掉头</b>：轨迹在路口内左转掉头，回到南侧退出点，绑定左转+掉头灯等 3 处。左掉头与对向、横向灯组交错，是复杂路口最容易误匹配的方向，绑定关系必须逐盏确认。"}
+];
+var trafDir=0;
+var trafDirBtns=[].slice.call(document.querySelectorAll("[data-traf-dir]"));
+var trafDatBtns=[].slice.call(document.querySelectorAll("[data-traf-dat]"));
+var trafSlider=document.getElementById("trafSlider");
+var trafPlayBtn=document.getElementById("trafPlay");
+var trafPlaying=false,trafTimer=null;
+function trafLampState(t){return t<20?"red":(t<23?"yellow":"green");}
+function trafLampName(s){return s==="red"?"红灯":(s==="yellow"?"黄灯":"绿灯");}
+function syncTrafTime(){
+  var t=parseFloat(trafSlider.value);
+  document.getElementById("trafTime").textContent=t.toFixed(1);
+  document.getElementById("trafFrameChip").textContent="FRAME "+t.toFixed(1)+"s / 45s";
+  var state=trafLampState(t);
+  document.getElementById("trafLampChip").textContent="当前帧："+trafLampName(state);
+  document.querySelectorAll("[data-front-light]").forEach(function(g){
+    g.dataset.state=(parseInt(g.dataset.frontLight,10)===trafDir)?state:"dim";
+  });
+  var path=document.querySelector("[data-bev-path='"+trafDir+"']");
+  var ego=document.getElementById("bevEgo");
+  if(path&&ego&&path.getTotalLength){
+    var len=path.getTotalLength(),d=len*(t/45);
+    var p=path.getPointAtLength(d);
+    var p2=path.getPointAtLength(Math.min(len,d+2));
+    var ang=Math.atan2(p2.y-p.y,p2.x-p.x)*180/Math.PI+90;
+    ego.setAttribute("transform","translate("+p.x.toFixed(1)+" "+p.y.toFixed(1)+") rotate("+ang.toFixed(1)+")");
+  }
+}
+function showTrafDir(i){
+  trafDir=i;
+  var d=TRAF_DIRS[i];
+  trafDirBtns.forEach(function(b,j){
+    b.classList.toggle("on",j===i);
+    b.setAttribute("aria-pressed",j===i?"true":"false");
+  });
+  ["bev-path","bev-exit","bev-light","bev-arrow","front-arrow"].forEach(function(kind){
+    document.querySelectorAll("[data-"+kind+"]").forEach(function(el){
+      el.classList.toggle("on",parseInt(el.getAttribute("data-"+kind),10)===i);
+    });
+  });
+  document.querySelectorAll("[data-front-light]").forEach(function(g){
+    g.classList.toggle("on",parseInt(g.dataset.frontLight,10)===i);
+  });
+  document.getElementById("trafDatMeta").textContent="进入点 ENTRY-01 · 退出点 "+d.exit;
+  document.getElementById("trafTableTitle").textContent="出"+(i+1)+"：["+d.exit+"] 红绿灯（入库）";
+  document.getElementById("trafTableCount").textContent=d.lights.length+" 处 · 合成数据";
+  document.getElementById("trafSumDir").textContent=d.dir;
+  var rows=document.getElementById("trafRows");
+  [].slice.call(rows.querySelectorAll(".trafRow:not(.head)")).forEach(function(r){r.remove();});
+  var keys=["灯组编号","灯型","灯组类型","灯序","方位","状态","控制车道"];
+  d.lights.forEach(function(l){
+    var r=document.createElement("div");r.className="trafRow";
+    r.innerHTML=l.map(function(v,j){
+      var cls=j===0?" class='lid'":(j===5?" class='stOn'":"");
+      return "<span"+cls+" data-k='"+keys[j]+"'>"+v+"</span>";
+    }).join("");
+    rows.appendChild(r);
+  });
+  document.getElementById("trafDesc").innerHTML=
+    "<span class='mono'>SYNTHETIC EDITOR · 示例路口</span><br>"+d.desc+
+    "<div style='color:var(--muted);margin-top:4px'>合成示意：路口、轨迹、编号与灯组均为演示数据，前视画面为 SVG 示意而非真实视频。点左侧方向切换绑定关系，拖动时间轴看自车沿轨迹移动、当前帧灯态变化。</div>";
+  syncTrafTime();
+}
+trafDirBtns.forEach(function(b){
+  b.addEventListener("click",function(){showTrafDir(parseInt(b.dataset.trafDir,10));});
+});
+trafDatBtns.forEach(function(b){
+  b.addEventListener("click",function(){
+    trafDatBtns.forEach(function(x){
+      x.classList.toggle("on",x===b);
+      x.setAttribute("aria-pressed",x===b?"true":"false");
+    });
+    document.getElementById("trafDatHint").innerHTML=
+      "已选 <b>"+b.dataset.trafDat+"</b>（"+b.dataset.trafSrc+"）：轨迹与前视画面时空同步，拖动时间轴可逐帧核对灯组。";
+  });
+});
+trafSlider.addEventListener("input",syncTrafTime);
+function stopTrafPlay(){
+  trafPlaying=false;
+  if(trafTimer){clearInterval(trafTimer);trafTimer=null;}
+  trafPlayBtn.textContent="播放";
+}
+trafPlayBtn.addEventListener("click",function(){
+  if(trafPlaying){stopTrafPlay();return;}
+  if(parseFloat(trafSlider.value)>=45)trafSlider.value=0;
+  trafPlaying=true;trafPlayBtn.textContent="暂停";
+  trafTimer=setInterval(function(){
+    var t=parseFloat(trafSlider.value)+0.45;
+    if(t>=45){trafSlider.value=45;syncTrafTime();stopTrafPlay();return;}
+    trafSlider.value=t;syncTrafTime();
+  },100);
+});
+showTrafDir(0);
+
+/* ============ L4 Robotaxi navigation demo (synthetic) ============ */
+(function(){
+var path=document.getElementById("naviRoutePath");
+if(!path)return;
+var slider=document.getElementById("naviSlider"), playBtn=document.getElementById("naviPlay");
+var ego=document.getElementById("naviEgo"), desc=document.getElementById("naviDesc");
+var srcChip=document.getElementById("naviSrcChip"), segChip=document.getElementById("naviSegChip");
+var segEls=[0,1,2].map(function(i){return document.getElementById("naviSeg"+i);});
+var labEls=[0,1,2].map(function(i){return document.getElementById("naviLab"+i);});
+var segLens=segEls.map(function(s){return s.getTotalLength();});
+var total=path.getTotalLength();
+var SEGS=[
+ {src:"自研导航",pub:false,html:"<span class='mono'>SEGMENT 1 · 园区 A 停车场内</span><br><b>停车场段走自研导航。</b>车辆从园区 A 停车场车位出发，沿场内路线驶向出口；这一段公开道路导航服务覆盖不到，由自研导航规划。"},
+ {src:"公开道路导航服务",pub:true,html:"<span class='mono'>SEGMENT 2 · 公开道路</span><br><b>出场后在衔接点 ① 切换到公开道路导航服务。</b>后端已把场内段与公开道路段拼成一条组合路线、衔接处去重合并，车端无感知地继续沿同一条路线行驶。"},
+ {src:"自研导航",pub:false,html:"<span class='mono'>SEGMENT 3 · 金融城 B 停车场内</span><br><b>入场时在衔接点 ② 切回自研导航。</b>车辆进入金融城 B 停车场，沿场内路线到达终点——停车场到停车场，全程导航不断档。"}
+];
+var lastSeg=-1;
+function syncNavi(){
+  var t=parseFloat(slider.value)/1000, d=t*total;
+  var pt=path.getPointAtLength(d);
+  var ahead=path.getPointAtLength(Math.min(total,d+2));
+  var ang=Math.atan2(ahead.y-pt.y,ahead.x-pt.x)*180/Math.PI+90;
+  ego.setAttribute("transform","translate("+pt.x+","+pt.y+") rotate("+ang+")");
+  var seg=d<segLens[0]?0:(d<segLens[0]+segLens[1]?1:2);
+  if(seg!==lastSeg){
+    lastSeg=seg;
+    segEls.forEach(function(s,i){s.classList.toggle("on",i===seg);});
+    labEls.forEach(function(s,i){s.classList.toggle("on",i===seg);});
+    segChip.textContent="SEGMENT "+(seg+1)+" / 3";
+    srcChip.textContent="当前导航源："+SEGS[seg].src;
+    srcChip.classList.toggle("pub",SEGS[seg].pub);
+    desc.innerHTML=SEGS[seg].html+
+      "<div style='color:var(--muted);margin-top:4px'>合成示意：路线、停车场与车辆编号均为演示数据。点播放或拖动进度，看车辆在衔接点切换导航源。</div>";
+  }
+}
+slider.addEventListener("input",syncNavi);
+var naviTimer=null;
+function stopNaviPlay(){
+  if(naviTimer){clearInterval(naviTimer);naviTimer=null;}
+  playBtn.textContent="播放全程";
+}
+playBtn.addEventListener("click",function(){
+  if(naviTimer){stopNaviPlay();return;}
+  if(parseFloat(slider.value)>=1000)slider.value=0;
+  playBtn.textContent="暂停";
+  naviTimer=setInterval(function(){
+    var v=parseFloat(slider.value)+5;
+    if(v>=1000){slider.value=1000;syncNavi();stopNaviPlay();return;}
+    slider.value=v;syncNavi();
+  },50);
+});
+syncNavi();
+
+/* vehicle / route binding panel */
+var vehBtns=[].slice.call(document.querySelectorAll("[data-veh]"));
+var vehBadges=[].slice.call(document.querySelectorAll("[data-veh-badge]"));
+var stepEls=[].slice.call(document.querySelectorAll("[data-bind-step]"));
+var bindMsg=document.getElementById("bindMsg");
+var btnDispatch=document.getElementById("btnDispatch");
+var btnActivate=document.getElementById("btnActivate");
+var btnUnbind=document.getElementById("btnUnbind");
+var vehState=["none","sent","current"];
+var vehIds=["VEH-SYN-01","VEH-SYN-02","VEH-SYN-03"];
+var ST={none:{label:"未绑定",cls:"badge b-none"},sent:{label:"已下发",cls:"badge b-sent"},current:{label:"当前路线",cls:"badge b-cur"}};
+var selVeh=0;
+function defaultMsg(){
+  var st=vehState[selVeh], id=vehIds[selVeh];
+  if(st==="none")return "<span class='mono'>"+id+"</span><br><b>尚未绑定路线。</b>点「下发路线」：后端先调车辆云确认车端收到，再把绑定写库。";
+  if(st==="sent")return "<span class='mono'>"+id+"</span><br><b>路线已下发并绑定。</b>点「激活为当前路线」让它成为车辆当前执行的路线；也可以再点一次「下发」看幂等处理。";
+  return "<span class='mono'>"+id+"</span><br><b>这条路线是车辆的当前路线。</b>重复激活结果不变（目标态操作）；解绑当前激活路线会被拦截。";
+}
+function renderBind(msg){
+  vehBtns.forEach(function(b,i){
+    b.classList.toggle("on",i===selVeh);
+    b.setAttribute("aria-pressed",i===selVeh?"true":"false");
+    vehBadges[i].textContent=ST[vehState[i]].label;
+    vehBadges[i].className="vst "+ST[vehState[i]].cls;
+  });
+  var doneCount={none:1,sent:3,current:4}[vehState[selVeh]];
+  stepEls.forEach(function(s,i){s.classList.toggle("done",i<doneCount);});
+  btnActivate.disabled=vehState[selVeh]==="none";
+  btnUnbind.disabled=vehState[selVeh]==="none";
+  bindMsg.innerHTML=msg||defaultMsg();
+}
+vehBtns.forEach(function(b,i){
+  b.addEventListener("click",function(){selVeh=i;renderBind();});
+});
+btnDispatch.addEventListener("click",function(){
+  var id=vehIds[selVeh];
+  if(vehState[selVeh]==="none"){
+    vehState[selVeh]="sent";
+    renderBind("<span class='mono'>DISPATCH · "+id+"</span><br><b>下发成功。</b>车辆云已确认车端收到路线，随后绑定写库——库里有绑定，车上一定有路线。");
+  }else{
+    renderBind("<span class='mono'>DISPATCH · "+id+"</span><br><b>重复下发：幂等处理。</b>这条路线已经绑定在该车辆上，绑定记录不变，不会产生重复数据。");
+  }
+});
+btnActivate.addEventListener("click",function(){
+  var id=vehIds[selVeh];
+  if(vehState[selVeh]==="sent"){
+    vehState[selVeh]="current";
+    renderBind("<span class='mono'>ACTIVATE · "+id+"</span><br><b>已激活为当前路线。</b>车辆接下来执行的，就是这条停车场到停车场的组合路线。");
+  }else if(vehState[selVeh]==="current"){
+    renderBind("<span class='mono'>ACTIVATE · "+id+"</span><br><b>已是当前路线，重复激活结果不变。</b>激活是目标态操作，调用方不需要记住上一次的状态。");
+  }
+});
+btnUnbind.addEventListener("click",function(){
+  var id=vehIds[selVeh];
+  if(vehState[selVeh]==="current"){
+    renderBind("<span class='mono'>UNBIND · "+id+"</span><br><b>解绑被拦截。</b>这条路线正在被车辆执行，不能直接抽掉；先重置当前路线，再解绑。");
+  }else if(vehState[selVeh]==="sent"){
+    vehState[selVeh]="none";
+    renderBind("<span class='mono'>UNBIND · "+id+"</span><br><b>已解绑。</b>该车辆与这条路线的绑定关系解除，可重新下发或绑定其他路线。");
+  }
+});
+renderBind();
+})();
+
+/* ============ timeline (01) -> project detail (02) switch / expand / collapse ============ */
+var projSec=document.getElementById("projects");
+var tlNodes=[].slice.call(document.querySelectorAll(".tlNode[data-project]"));
+var tlHintText=document.getElementById("tlHintText");
+var panels={crowd:document.getElementById("panel-crowd"),labeling:document.getElementById("panel-labeling"),platform:document.getElementById("panel-platform"),traffic:document.getElementById("panel-traffic"),robotaxi:document.getElementById("panel-robotaxi")};
+var NAMES={crowd:"众包地图",labeling:"BEV 地图提取",platform:"视觉三维重建全流程自动化平台",traffic:"红绿灯编辑平台",robotaxi:"L4 Robotaxi 导航"};
+var selected="crowd", projOpen=false, projBusy=false;
+projSec.setAttribute("aria-hidden","true");
+function syncProjUI(){
+  tlNodes.forEach(function(n){
+    var key=n.dataset.project, on=projOpen&&key===selected;
+    n.setAttribute("aria-expanded",on?"true":"false");
+    n.classList.toggle("is-selected",on);
+    n.querySelector(".tlStatus").textContent=on?"已展开":"点击展开";
+    n.querySelector(".tlCta").textContent=on?"收起详情 ↑":"查看详情 ↓";
+  });
+  Object.keys(panels).forEach(function(k){panels[k].classList.toggle("is-current",k===selected);});
+  tlHintText.innerHTML=projOpen
+    ?"02 已展开<b>"+NAMES[selected]+"</b>，点另一个项目可切换，再点同一项目收起 ↑"
+    :"点击时间线上的<b>项目节点</b>，展开 02 项目详情 ↓";
+}
+function scrollToProj(){
+  projSec.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+}
+function openProj(scroll){
+  if(projOpen){ if(scroll)scrollToProj(); return; }
+  projOpen=true; syncProjUI();
+  projSec.removeAttribute("aria-hidden");
+  if(reduce){
+    projSec.classList.add("is-open"); drawDemo();
+    if(scroll)scrollToProj();
+    return;
+  }
+  projBusy=true;
+  projSec.classList.add("is-animating","is-entering");
+  projSec.style.height="0px"; projSec.style.opacity="0";
+  var full=projSec.scrollHeight;
+  drawDemo();
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      projSec.classList.remove("is-entering");
+      projSec.style.height=full+"px"; projSec.style.opacity="1";
+      if(scroll)setTimeout(scrollToProj,90);
+    });
+  });
+  setTimeout(function(){
+    projSec.classList.remove("is-animating");
+    projSec.classList.add("is-open");
+    projSec.style.height=""; projSec.style.opacity="";
+    projBusy=false; drawDemo();
+  },580);
+}
+function closeProj(){
+  if(!projOpen)return;
+  projOpen=false; syncProjUI();
+  projSec.setAttribute("aria-hidden","true");
+  if(reduce){ projSec.classList.remove("is-open"); return; }
+  projBusy=true;
+  projSec.classList.remove("is-open");
+  projSec.classList.add("is-animating");
+  projSec.style.height=projSec.scrollHeight+"px"; projSec.style.opacity="1";
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      projSec.classList.add("is-entering");
+      projSec.style.height="0px"; projSec.style.opacity="0";
+    });
+  });
+  setTimeout(function(){
+    projSec.classList.remove("is-animating","is-entering");
+    projSec.style.height=""; projSec.style.opacity="";
+    projBusy=false;
+  },580);
+}
+tlNodes.forEach(function(n){
+  n.addEventListener("click",function(){
+    if(projBusy)return;
+    var key=n.dataset.project;
+    if(projOpen&&key===selected){closeProj();return;}
+    selected=key; syncProjUI();
+    if(projOpen){drawDemo();scrollToProj();}
+    else openProj(true);
+  });
+});
+document.querySelectorAll('a[href="#projects"]').forEach(function(a){
+  a.addEventListener("click",function(e){
+    e.preventDefault();
+    if(!projBusy)openProj(true);
+    else if(projOpen)scrollToProj();
+  });
+});
+syncProjUI();
+if(location.hash==="#projects")openProj(false);
+
+})();
+</script>
+</body>
+</html>
