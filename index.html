@@ -7,7 +7,7 @@
 <link rel="icon" href="data:,">
 <title>Will · 头部车企软件开发工程师</title>
 <meta name="description" content="Will，头部车企软件开发工程师。西南交通大学硕士学位，工作 4 年，从事自动驾驶与高精地图数据生产，专注空间数据处理、自动化数据流水线与后端系统建设。">
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js');if(location.hash==='#about')document.documentElement.classList.add('view-about');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -34,8 +34,15 @@ nav .wrap{display:flex;align-items:center;gap:26px;height:56px}
 .logo{font-family:var(--mono);font-weight:600;font-size:15px;letter-spacing:.02em;color:var(--ink);text-decoration:none;white-space:nowrap}
 .logo b{color:var(--cyan)}
 nav .links{display:flex;gap:22px;margin-left:auto}
-nav .links a{color:var(--muted);text-decoration:none;font-size:14px;padding:8px 2px}
+nav .links a{position:relative;color:var(--muted);text-decoration:none;font-size:14px;padding:8px 2px}
 nav .links a:hover{color:var(--ink)}
+nav .links a.on{color:var(--cyan);font-weight:700}
+nav .links a.on::after{content:"";position:absolute;left:2px;right:2px;bottom:2px;height:2px;border-radius:2px;background:var(--cyan)}
+/* ---------- page views (home / about, hash-routed) ---------- */
+html.js:not(.view-about) #about{display:none}
+html.view-about .hero,html.view-about #timeline,html.view-about #projects,html.view-about #capability{display:none}
+html.view-about #about{padding-top:56px;padding-bottom:24px}
+html.view-about #about h2{font-size:clamp(32px,4.5vw,44px)}
 @media(max-width:640px){nav .wrap{gap:16px}nav .links{gap:14px}nav .links a{font-size:13px}}
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
@@ -62,7 +69,7 @@ h1 .hl{color:var(--cyan)}
 .heroMeta .k{font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:.12em}
 .heroMeta .v{font-size:15px;font-weight:700;margin-top:2px}
 /* ---------- sections ---------- */
-section{padding:72px 0 8px}
+section{padding:72px 0 8px;scroll-margin-top:64px}
 .secHead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .secHead .no{font-family:var(--sans);color:var(--cyan);font-size:30px;font-weight:900;line-height:1}
 h2{font-size:clamp(26px,3.6vw,36px);margin:0;font-weight:900}
@@ -2701,16 +2708,28 @@ function syncProjUI(){
     ?"· 已展开<b>"+NAMES[selected]+"</b>，点另一个项目可切换，再点同一项目收起 ↑"
     :"点击时间线上的<b>项目节点</b>，展开 · 项目详情 ↓";
 }
-function scrollToProj(){
-  projSec.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+function withInstantScroll(fn){
+  var de=document.documentElement,prev=de.style.scrollBehavior;
+  de.style.scrollBehavior="auto"; fn(); de.style.scrollBehavior=prev;
 }
-function openProj(scroll){
-  if(projOpen){ if(scroll)scrollToProj(); return; }
+function scrollToEl(el,instant){
+  if(instant||reduce)withInstantScroll(function(){el.scrollIntoView({block:"start"});});
+  else el.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function scrollTop(instant){
+  if(instant||reduce)withInstantScroll(function(){window.scrollTo(0,0);});
+  else window.scrollTo({top:0,behavior:"smooth"});
+}
+function scrollToProj(instant){
+  scrollToEl(projSec,instant);
+}
+function openProj(scroll,instant){
+  if(projOpen){ if(scroll)scrollToProj(instant); return; }
   projOpen=true; syncProjUI();
   projSec.removeAttribute("aria-hidden");
   if(reduce){
     projSec.classList.add("is-open"); drawDemo();
-    if(scroll)scrollToProj();
+    if(scroll)scrollToProj(instant);
     return;
   }
   projBusy=true;
@@ -2718,11 +2737,12 @@ function openProj(scroll){
   projSec.style.height="0px"; projSec.style.opacity="0";
   var full=projSec.scrollHeight;
   drawDemo();
+  if(scroll&&instant)scrollToProj(true);
   requestAnimationFrame(function(){
     requestAnimationFrame(function(){
       projSec.classList.remove("is-entering");
       projSec.style.height=full+"px"; projSec.style.opacity="1";
-      if(scroll)setTimeout(scrollToProj,90);
+      if(scroll&&!instant)setTimeout(function(){scrollToProj(false);},90);
     });
   });
   setTimeout(function(){
@@ -2763,15 +2783,76 @@ tlNodes.forEach(function(n){
     else openProj(true);
   });
 });
-document.querySelectorAll('a[href="#projects"]').forEach(function(a){
+syncProjUI();
+
+/* ============ page views: home (hero/timeline/projects/capability) <-> about ============
+   Hash-routed so the single exported file works anywhere: #about is the standalone
+   about page (shareable, refresh-safe, back button returns home); #timeline /
+   #projects / #capability / #top are home sections. */
+var navLinks=[].slice.call(document.querySelectorAll("nav .links a"));
+var ROUTES={"#top":1,"#timeline":1,"#projects":1,"#capability":1,"#about":1};
+var homeTitle=document.title;
+var currentView=document.documentElement.classList.contains("view-about")?"about":"home";
+var clickRoute=false;
+function setNavOn(hash){
+  navLinks.forEach(function(a){
+    var on=a.getAttribute("href")===hash;
+    a.classList.toggle("on",on);
+    if(on)a.setAttribute("aria-current","page");
+    else a.removeAttribute("aria-current");
+  });
+}
+function applyRoute(fromClick,initial){
+  var hash=location.hash||"#top";
+  if(!ROUTES[hash])hash="#top";
+  var toAbout=hash==="#about";
+  var viewChanged=(toAbout&&currentView!=="about")||(!toAbout&&currentView==="about");
+  currentView=toAbout?"about":"home";
+  document.documentElement.classList.toggle("view-about",toAbout);
+  document.title=toAbout?"关于我 · Will · 头部车企软件开发工程师":homeTitle;
+  setNavOn(hash);
+  if(toAbout){ scrollTop(true); return; }
+  /* back on home: canvases were display:none on the about page, redraw at real size */
+  drawHero();
+  if(projOpen)drawDemo();
+  var instant=viewChanged||!fromClick;
+  if(hash==="#projects"){
+    if(projBusy){
+      scrollToProj(true);
+      setTimeout(function(){
+        if(location.hash==="#projects"&&currentView==="home")applyRoute(false,false);
+      },620);
+      return;
+    }
+    openProj(true,instant);
+  }else if(hash==="#top"){
+    if(!initial)scrollTop(instant);
+  }else{
+    var el=document.getElementById(hash.slice(1));
+    if(el)scrollToEl(el,instant);
+  }
+}
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  var hash=a.getAttribute("href");
+  if(!ROUTES[hash])return;
   a.addEventListener("click",function(e){
     e.preventDefault();
-    if(!projBusy)openProj(true);
-    else if(projOpen)scrollToProj();
+    if(location.hash===hash)applyRoute(true,false);
+    else{ clickRoute=true; location.hash=hash; }
   });
 });
-syncProjUI();
-if(location.hash==="#projects")openProj(false);
+window.addEventListener("hashchange",function(){
+  var fromClick=clickRoute; clickRoute=false;
+  applyRoute(fromClick,false);
+});
+var initialHash=location.hash;
+applyRoute(false,true);
+if(initialHash&&ROUTES[initialHash]&&initialHash!=="#top"){
+  /* fragment scroll / late font layout can shift the landing spot; settle once loaded */
+  window.addEventListener("load",function(){
+    if(location.hash===initialHash)applyRoute(false,true);
+  });
+}
 
 })();
 </script>
